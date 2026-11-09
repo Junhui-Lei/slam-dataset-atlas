@@ -8,7 +8,7 @@
 
 页面支持按平台、环境、传感器、真值来源和研究问题筛选，提供模态矩阵、时间线、并排对比、演示模式（快捷键 `P`）和打印讲义。下面是同一份内容的文字版。
 
-> 共 50 个数据集 / 版本，12 个研究问题，资料更新于 2026-11-04。★ 表示近年（2024–2026）至少两篇不同方法的算法论文实际用过；评测列：🟢 可直接评测　🟡 需按说明处理　🔴 无可用 GT / 待核，后面是真值自由度、覆盖范围和上手难度。
+> 共 53 个数据集 / 版本，12 个研究问题，资料更新于 2026-11-09。★ 表示近年（2024–2026）至少两篇不同方法的算法论文实际用过；评测列：🟢 可直接评测　🟡 需按说明处理　🔴 无可用 GT / 待核，后面是真值自由度、覆盖范围和上手难度。
 
 ## 目录
 
@@ -30,7 +30,7 @@
 
 - **可以追问：** 退化如何量化？只在退化方向上补约束是否够用？
 - **建议先看：** [GEODE](https://thisparticle.github.io/geode/) ★，场景类型（楼梯、隧道、水面、越野）标得清楚，且有多种LiDAR可做对照。
-- **相关数据集：** [GEODE](https://thisparticle.github.io/geode/) ★、[Hilti–Oxford 2022](https://hilti-challenge.com/dataset-2022) ★、[Hilti 2023](https://www.hilti-challenge.com/dataset-2023.html)、[SubT-MRS](https://superodometry.com/datasets)、[FAST-LIVO2](https://github.com/hku-mars/FAST-LIVO2)、[R3LIVE](https://github.com/ziv-lin/r3live_dataset)、[M3DGR](https://github.com/sjtuyinjie/M3DGR)、[M2DGR](https://sjtu-visys.github.io/M2DGR/) ★、[BotanicGarden](https://github.com/robot-pesg/BotanicGarden)
+- **相关数据集：** [GEODE](https://thisparticle.github.io/geode/) ★、[Hilti–Oxford 2022](https://hilti-challenge.com/dataset-2022) ★、[Hilti 2023](https://www.hilti-challenge.com/dataset-2023.html)、[SubT-MRS](https://superodometry.com/datasets)、[FAST-LIVO2](https://github.com/hku-mars/FAST-LIVO2)、[R3LIVE](https://github.com/ziv-lin/r3live_dataset)、[M3DGR](https://github.com/sjtuyinjie/M3DGR)、[M2DGR](https://sjtu-visys.github.io/M2DGR/) ★、[BotanicGarden](https://github.com/robot-pesg/BotanicGarden)、[i2Nav-Robot](https://github.com/i2Nav-WHU/i2Nav-Robot)、[Backpack2025](https://github.com/CNITECH-CV-LAB/Backpack2025)
 
 ### 02. 长期变化、跨季节与多会话
 
@@ -46,7 +46,7 @@
 
 - **可以追问：** 雷达噪声如何建模？多普勒速度能否直接约束自车运动？
 - **建议先看：** [Boreas](https://www.boreas.utias.utoronto.ca/) ★，有官方里程计榜单和开发工具，参考轨迹质量较好，四季天气齐全。
-- **相关数据集：** [Boreas](https://www.boreas.utias.utoronto.ca/) ★、[Oxford Radar RobotCar](https://oxford-robotics-institute.github.io/radar-robotcar-dataset/) ★、[MulRan](https://sites.google.com/view/mulran-pr) ★、[ColoRadar](https://arpg.colorado.edu/coloradar/)、[ColoRadar+](https://arpg.colorado.edu/coloradarplus/)、[View of Delft](https://tudelft-iv.github.io/view-of-delft-dataset/)、[OdomBeyondVision](https://github.com/MAPS-Lab/OdomBeyondVision)、[M2DGR](https://sjtu-visys.github.io/M2DGR/) ★、[SubT-MRS](https://superodometry.com/datasets)
+- **相关数据集：** [Boreas](https://www.boreas.utias.utoronto.ca/) ★、[Oxford Radar RobotCar](https://oxford-robotics-institute.github.io/radar-robotcar-dataset/) ★、[MulRan](https://sites.google.com/view/mulran-pr) ★、[ColoRadar](https://arpg.colorado.edu/coloradar/)、[ColoRadar+](https://arpg.colorado.edu/coloradarplus/)、[View of Delft](https://tudelft-iv.github.io/view-of-delft-dataset/)、[OdomBeyondVision](https://github.com/MAPS-Lab/OdomBeyondVision)、[M2DGR](https://sjtu-visys.github.io/M2DGR/) ★、[SubT-MRS](https://superodometry.com/datasets)、[i2Nav-Robot](https://github.com/i2Nav-WHU/i2Nav-Robot)
 
 ### 04. 高速剧烈运动与高动态范围：事件相机
 
@@ -62,7 +62,7 @@
 
 - **可以追问：** 怎样识别并剔除多径观测？紧耦合比松耦合好多少？
 - **建议先看：** [UrbanNav](https://github.com/IPNL-POLYU/UrbanNavDataset)，提供原始RINEX观测和独立的GNSS/INS参考，是GNSS融合方向的常用数据。
-- **相关数据集：** [UrbanNav](https://github.com/IPNL-POLYU/UrbanNavDataset)、[UrbanLoco](https://github.com/weisongwen/UrbanLoco)、[Complex Urban](https://sites.google.com/view/complex-urban-dataset)、[MARS-LVIG](https://mars.hku.hk/dataset.html) ★、[M3DGR](https://github.com/sjtuyinjie/M3DGR)
+- **相关数据集：** [UrbanNav](https://github.com/IPNL-POLYU/UrbanNavDataset)、[UrbanLoco](https://github.com/weisongwen/UrbanLoco)、[Complex Urban](https://sites.google.com/view/complex-urban-dataset)、[MARS-LVIG](https://mars.hku.hk/dataset.html) ★、[M3DGR](https://github.com/sjtuyinjie/M3DGR)、[i2Nav-Robot](https://github.com/i2Nav-WHU/i2Nav-Robot)、[Backpack2025](https://github.com/CNITECH-CV-LAB/Backpack2025)、[IC-GVINS Robot](https://github.com/i2Nav-WHU/IC-GVINS#33-ic-gvins-robot-dataset)
 
 ### 06. 跨平台与异构传感器泛化
 
@@ -78,7 +78,7 @@
 
 - **可以追问：** 辅助测量的误差（如气压漂移）怎样在线估计？
 - **建议先看：** [ADVIO](https://github.com/AaltoVision/ADVIO)，目录中带气压计的数据很少（气压/水压只有ADVIO与AQUALOC），ADVIO还覆盖多楼层与电梯。
-- **相关数据集：** [ADVIO](https://github.com/AaltoVision/ADVIO)、[AQUALOC](https://www.lirmm.fr/aqualoc/)、[NTU VIRAL](https://ntu-aris.github.io/ntu_viral_dataset/) ★、[MCD](https://mcdviral.github.io/)、[Complex Urban](https://sites.google.com/view/complex-urban-dataset)、[NCLT](https://robots.engin.umich.edu/nclt/index.html)、[Boreas](https://www.boreas.utias.utoronto.ca/) ★、[M3DGR](https://github.com/sjtuyinjie/M3DGR)
+- **相关数据集：** [ADVIO](https://github.com/AaltoVision/ADVIO)、[AQUALOC](https://www.lirmm.fr/aqualoc/)、[NTU VIRAL](https://ntu-aris.github.io/ntu_viral_dataset/) ★、[MCD](https://mcdviral.github.io/)、[Complex Urban](https://sites.google.com/view/complex-urban-dataset)、[NCLT](https://robots.engin.umich.edu/nclt/index.html)、[Boreas](https://www.boreas.utias.utoronto.ca/) ★、[M3DGR](https://github.com/sjtuyinjie/M3DGR)、[i2Nav-Robot](https://github.com/i2Nav-WHU/i2Nav-Robot)
 
 ### 08. 低成本与消费级传感器：手机、行人、AR
 
@@ -118,7 +118,7 @@
 
 - **可以追问：** 参考误差有多大？指标对对齐方式和评测区间有多敏感？
 - **建议先看：** [NTU VIRAL](https://ntu-aris.github.io/ntu_viral_dataset/) ★，官方教程把"只有位置、需补偿杆臂"讲得很清楚，适合理解评测细节。
-- **相关数据集：** [NTU VIRAL](https://ntu-aris.github.io/ntu_viral_dataset/) ★、[Hilti 2021](https://hilti-challenge.com/dataset-2021)、[Hilti–Oxford 2022](https://hilti-challenge.com/dataset-2022) ★、[Hilti 2023](https://www.hilti-challenge.com/dataset-2023.html)、[NCLT](https://robots.engin.umich.edu/nclt/index.html)、[Newer College](https://ori-drs.github.io/newer-college-dataset/) ★、[MCD](https://mcdviral.github.io/)、[TUM VI](https://cvg.cit.tum.de/data/datasets/visual-inertial-dataset)、[FAST-LIVO2](https://github.com/hku-mars/FAST-LIVO2)、[DSEC](https://dsec.ifi.uzh.ch/)、[View of Delft](https://tudelft-iv.github.io/view-of-delft-dataset/)
+- **相关数据集：** [NTU VIRAL](https://ntu-aris.github.io/ntu_viral_dataset/) ★、[Hilti 2021](https://hilti-challenge.com/dataset-2021)、[Hilti–Oxford 2022](https://hilti-challenge.com/dataset-2022) ★、[Hilti 2023](https://www.hilti-challenge.com/dataset-2023.html)、[NCLT](https://robots.engin.umich.edu/nclt/index.html)、[Newer College](https://ori-drs.github.io/newer-college-dataset/) ★、[MCD](https://mcdviral.github.io/)、[TUM VI](https://cvg.cit.tum.de/data/datasets/visual-inertial-dataset)、[FAST-LIVO2](https://github.com/hku-mars/FAST-LIVO2)、[DSEC](https://dsec.ifi.uzh.ch/)、[View of Delft](https://tudelft-iv.github.io/view-of-delft-dataset/)、[i2Nav-Robot](https://github.com/i2Nav-WHU/i2Nav-Robot)、[Backpack2025](https://github.com/CNITECH-CV-LAB/Backpack2025)、[IC-GVINS Robot](https://github.com/i2Nav-WHU/IC-GVINS#33-ic-gvins-robot-dataset)
 
 ## 视觉与视觉惯性
 
@@ -179,6 +179,8 @@
 | [MARS-LVIG](https://mars.hku.hk/dataset.html) ★ | 2024 | 工业无人机（下视）<br>机场、海岛、乡镇与山谷的高空下视飞行 | Livox Avia＋全局快门RGB＋IMU＋GNSS原始观测 | 低频RTK位置（约4DoF）；无完整姿态真值 | 🟡 4DoF位置+航向 · 全程<br>进阶 |
 | [MCD](https://mcdviral.github.io/) | 2024 | 全地形车＋手持<br>亚洲与欧洲三个校园，日间与夜间 | 旋转＋非重复扫描LiDAR、双目、IMU、UWB | 测绘地图上的连续时间配准轨迹；与LiDAR/IMU输入同源 | 🟡 6DoF · 全程<br>进阶 |
 | [M3DGR](https://github.com/sjtuyinjie/M3DGR) | 2025 | 轮式地面机器人<br>长廊、电梯与GNSS拒止场景 | 双Livox、RGB-D/全景、IMU、轮速、GNSS | RTK/动捕；退化子集仅ArUco起终相对变换 | 🟡 6DoF · 部分序列<br>进阶 |
+| [i2Nav-Robot](https://github.com/i2Nav-WHU/i2Nav-Robot) | 2025 | Ranger MINI3轮式机器人<br>校园道路、建筑、停车场与室内外切换 | 双目、双LiDAR、IMU、4D雷达、GNSS位置解、轮速/转角 | 室外GNSS/INS；室内AT128地图匹配＋INS，与激光输入同源 | 🟡 6DoF · 全程<br>进阶 |
+| [Backpack2025](https://github.com/CNITECH-CV-LAB/Backpack2025) | 2025 | 人工背包采集平台<br>长廊、隧道、多层建筑、山地与室内外切换 | 双PandarXT-32＋MTi-630 IMU＋RTK-GNSS | RTK锚定的双LiDAR SLAM＋离线BA；与输入同源 | 🟡 6DoF · 全程<br>进阶 |
 
 ## 毫米波雷达
 
@@ -199,18 +201,19 @@
 |---|---|---|---|---|---|
 | [UrbanLoco](https://github.com/weisongwen/UrbanLoco) | 2020 | 香港/旧金山道路车<br>香港与旧金山城市道路 | 激光、相机、IMU、GNSS测量与位置解 | SPAN-CPT RTK-GNSS/INS参考；失锁期间精度须另查。 | 🟡 6DoF · 全程<br>进阶 |
 | [UrbanNav](https://github.com/IPNL-POLYU/UrbanNavDataset) | 2021 | 香港/东京道路车<br>城市峡谷、隧道与道路 | GNSS原始RINEX、激光、IMU；香港含相机 | 香港SPAN-CPT后处理、东京POS LV620；pilot同步/东京标定受限。 | 🟡 6DoF · 全程<br>挑战 |
+| [IC-GVINS Robot](https://github.com/i2Nav-WHU/IC-GVINS#33-ic-gvins-robot-dataset) | 2022 | 轮式地面机器人<br>校园、建筑遮挡、窄通道与动态交通 | 单目相机＋ADIS16465 IMU＋GNSS-RTK位置解 | 导航级GNSS/INS参考；失锁区间及下载包覆盖需按序列核对 | 🟡 6DoF · 依序列核对<br>进阶 |
 
 ## 评测前先检查这几件事
 
 同一个“ATE = 0.1 m”，在动捕真值、RTK 参考和地图配准参考下含义完全不同。
 
-- **参考轨迹与被评输入同源**：参考轨迹由数据集自己的LiDAR、IMU或图像算出来（地图配准、SLAM优化），再用来评测基于同一批数据的算法。建议：论文中写明参考的来源；有条件时换用独立测量（动捕、全站仪）的序列交叉验证。（例：NCLT、Newer College、SubT-MRS、MCD、KITTI-360）
+- **参考轨迹与被评输入同源**：参考轨迹由数据集自己的LiDAR、IMU或图像算出来（地图配准、SLAM优化），再用来评测基于同一批数据的算法。建议：论文中写明参考的来源；有条件时换用独立测量（动捕、全站仪）的序列交叉验证。（例：NCLT、Newer College、SubT-MRS、MCD、KITTI-360、i2Nav-Robot室内序列、Backpack2025）
 - **只有首尾段真值**：动捕只覆盖起点和终点附近的房间，中间长距离段没有真值。建议：按官方协议计算首尾对齐后的累计漂移；不要报告全程ATE。（例：TUM VI、TUM-VIE、TUM monoVO）
 - **只有位置，或只有稀疏点位**：全站仪或RTK只给3D位置，有的只在少数控制点上有真值。建议：只报位置误差；按官方脚本做杆臂补偿；稀疏点位要说明点数与评分规则。（例：NTU VIRAL、Hilti 2021、Hilti–Oxford 2022、Hilti 2023、MARS-LVIG）
 - **降维参考：SE(2)平面位姿**：参考只包含平面内的x、y和航向，高度、横滚、俯仰被固定为零。建议：评测时投影到平面；在论文中说明只评了3个自由度。（例：Oxford Radar RobotCar）
-- **真值信息泄漏进输入**：部分输入数据已经用参考位姿处理过，或输入与参考来自同一套导航系统。建议：VoD雷达点云已做自车运动补偿，应优先用原始速度字段；Boreas应使用imu_raw.csv而非后处理的imu.csv；GNSS输入与RTK参考同源时要排除。（例：View of Delft、Boreas、FusionPortableV2）
-- **版本与硬件配置混淆**：同名或相近数据集的不同版本，传感器和真值方式往往完全不同。建议：写明具体版本和序列名。常见易混：M2DGR与M3DGR、Boreas与Boreas-RT、ColoRadar与ColoRadar+、FusionPortable与V2、Hilti 2021/2022/2023/2026、Newer College 2020与2021扩展。（例：M2DGR、M3DGR、ColoRadar、ColoRadar+、FusionPortable 2022）
-- **坐标系、外参与时间同步**：参考轨迹的参考系（IMU、LiDAR、棱镜、相机）与算法输出不一致；不同传感器频率和时钟不同。建议：评测前把轨迹转换到同一参考系；按时间戳插值而不是按帧号对齐；注意没有硬件同步的序列。（例：NTU VIRAL、Hilti 2023、DSEC、UrbanNav、BotanicGarden）
+- **真值信息泄漏进输入**：部分输入数据已经用参考位姿处理过，或输入与参考来自同一套导航系统。建议：VoD雷达点云已做自车运动补偿，应优先用原始速度字段；Boreas应使用imu_raw.csv而非后处理的imu.csv；GNSS输入与RTK参考同源时要排除。（例：View of Delft、Boreas、FusionPortableV2、i2Nav-Robot、Backpack2025）
+- **版本与硬件配置混淆**：同名或相近数据集的不同版本，传感器和真值方式往往完全不同。建议：写明具体版本和序列名。常见易混：M2DGR与M3DGR、Boreas与Boreas-RT、ColoRadar与ColoRadar+、FusionPortable与V2、Hilti 2021/2022/2023/2026、Newer College 2020与2021扩展、i2Nav-Robot（2025）与IC-GVINS Robot（2022）。（例：M2DGR、M3DGR、ColoRadar、ColoRadar+、FusionPortable 2022）
+- **坐标系、外参与时间同步**：参考轨迹的参考系（IMU、LiDAR、棱镜、相机）与算法输出不一致；不同传感器频率和时钟不同。建议：评测前把轨迹转换到同一参考系；按时间戳插值而不是按帧号对齐；注意没有硬件同步的序列。（例：NTU VIRAL、Hilti 2023、DSEC、UrbanNav、BotanicGarden、i2Nav-Robot、Backpack2025、IC-GVINS Robot）
 - **官方没有轨迹真值**：有些常用数据集本身就不提供轨迹真值，或真值说明尚未公开。建议：只做鲁棒性、失败率、闭环端点误差或地图一致性分析，并写明参考来源。（例：FAST-LIVO2、DSEC、ColoRadar+、R3LIVE）
 
 **基本概念**
