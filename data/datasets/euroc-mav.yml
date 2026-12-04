@@ -1,0 +1,43 @@
+name: EuRoC MAV
+year: 2016
+venue: IJRR
+directions: [vis]
+platform: uav
+platform_label: 微型多旋翼无人机
+sensors: 双目灰度相机＋IMU
+sensor_tags: [相机, IMU]
+scenes: 室内机器大厅与动捕房间
+ground_truth: 公开对齐轨迹；Vicon为6DoF，Leica原测量为3D位置
+saturation: 0
+why: 双目/单目VO、VIO与SLAM的定量轨迹评测。
+url: https://projects.asl.ethz.ch/datasets/euroc-mav/
+institution: 苏黎世联邦理工学院 ASL
+citations: 2605
+applications: [DPV-SLAM · ECCV 2024, MASt3R-SLAM · CVPR 2025；预印本首发2024, MAC-VO · ICRA 2025；预印本首发2024]
+detail:
+  rig: 微型多旋翼无人机（MAV），室内机器大厅和Vicon房间。传感器：双目灰度全局快门相机（WVGA，20Hz）；IMU角速度与加速度（200Hz）；相机/IMU标定与同步。
+  scale:
+  - [序列, 11条]
+  - [获取, 官方转至ETH Research Collection；未逐包核验]
+  ground_truth:
+  - [公开运动GT与标定；Vicon提供6DoF位姿，Leica MS50提供3D位置测量，发布经对齐的轨迹参考。, 见使用注意]
+  tips: [不能把Leica原始3D位置测量写成直接6DoF动捕。, 官网提示高速运动下激光跟踪精度及传感器与GT同步存在限制。, 当前官方入口迁至ETH Research Collection。]
+  paper: https://doi.org/10.1177/0278364915620033
+figures_page: https://projects.asl.ethz.ch/datasets/euroc-mav/
+figures:
+- src: images/euroc-mav/01.jpg
+  caption: 采集平台
+  source: 官网
+  original: https://projects.asl.ethz.ch/assets/datasets/euroc/platform.jpg
+- src: images/euroc-mav/02.png
+  caption: 传感器配置
+  source: 官网
+  original: https://projects.asl.ethz.ch/assets/datasets/euroc/sensor_setup2.png
+- src: images/euroc-mav/03.jpg
+  caption: Machine Hall 场景
+  source: 官网
+  original: https://projects.asl.ethz.ch/assets/datasets/euroc/overview_ml.jpg
+- src: images/euroc-mav/04.png
+  caption: Vicon Room 场景点云
+  source: 官网
+  original: https://projects.asl.ethz.ch/assets/datasets/euroc/vicon_pointcloud_training_crop.png

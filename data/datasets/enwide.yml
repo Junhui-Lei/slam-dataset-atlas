@@ -1,0 +1,54 @@
+name: ENWIDE
+year: 2024
+venue: ICRA 2024（COIN-LIO）
+directions: [robust, lio]
+platform: hand
+platform_label: 手持激光杆
+sensors: Ouster OS0-128（Rev D）与其内置 IMU
+sensor_tags: [LiDAR, IMU]
+scenes: 五类几何退化环境：路口、跑道、田野、隧道、Katzensee 湖畔，各有平稳与剧烈两种运动
+ground_truth: Leica MS60 全站仪跟踪激光雷达顶部棱镜
+saturation: 2
+why: 少数带真值的框架配套数据：几何退化路段长，又区分步行和奔跑两种运动强度，适合研究退化检测和强度信息辅助。
+url: https://projects.asl.ethz.ch/datasets/enwide
+institution: 苏黎世联邦理工 ASL
+citations: 94
+citations_note: 随 COIN-LIO 论文发布，引用数为该论文
+repo: ethz-asl/COIN-LIO
+stars: 528
+applications: [COIN-LIO 论文评测]
+detail:
+  tagline: COIN-LIO 配套的退化场景数据
+  motivation: 随 ICRA 2024 论文 COIN-LIO 发布，专门采集几何退化路段占比很大的环境，用来检验激光惯性里程计在退化场景中的表现。
+  rig: 手持激光杆，激光雷达顶部装有棱镜，供全站仪跟踪。
+  sensors:
+  - [激光雷达, Ouster OS0-128（Rev D）, 每圈 1024×128 点，10 Hz]
+  - [IMU, 激光雷达内置, 100 Hz]
+  - [真值, Leica MS60 全站仪, 跟踪激光雷达顶部的棱镜]
+  scale:
+  - [环境, 5 类：Intersection、Runway、Field、Tunnel、Katzensee]
+  - [每类序列, 平稳（步行、慢速）与剧烈（奔跑、激烈运动）各一条]
+  scenes: 路口、跑道、田野、隧道和湖畔等大片几何退化的环境；文件名中的 s / d 分别表示平稳和剧烈运动，例如 tunnel_d。
+  ground_truth:
+  - [Leica MS60 全站仪跟踪棱镜，时间与传感器数据同步, 官网未给出数值精度；提供由 CAD 得到的 IMU 到棱镜外参]
+  format: rosbag；真值为 TUM 格式的 CSV；托管在 ETH Research Collection（DOI 10.3929/ethz-c-000787551）。
+  tips:
+  - 真值是棱镜位置，评测前要用官方提供的 IMU 到棱镜外参把估计轨迹变换过去。
+  - 同一环境的平稳和剧烈两条序列可以直接对照，看运动强度对退化的影响。
+  - COIN-LIO 仓库提供了对应的启动文件（mapping_enwide.launch），可以直接跑。
+  first_try: 先跑 tunnel_s，再跑 tunnel_d，对比 FAST-LIO2 和 COIN-LIO 在隧道里的漂移。
+  citation: 'Pfreundschuh et al., COIN-LIO: Complementary Intensity-Augmented LiDAR Inertial Odometry, ICRA 2024'
+figures_page: https://projects.asl.ethz.ch/datasets/enwide
+figures:
+- src: images/enwide/01.jpeg
+  caption: 手持激光杆：顶部棱镜供全站仪跟踪
+  source: 官方主页
+  original: https://projects.asl.ethz.ch/assets/datasets/enwide/lidar_pole.jpeg
+- src: images/enwide/02.jpg
+  caption: Intersection 环境
+  source: 官方主页
+  original: https://projects.asl.ethz.ch/assets/datasets/enwide/intersecion_prev.jpg
+- src: images/enwide/03.jpg
+  caption: Runway 环境
+  source: 官方主页
+  original: https://projects.asl.ethz.ch/assets/datasets/enwide/runway_prev.jpg

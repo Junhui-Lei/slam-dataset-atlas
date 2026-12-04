@@ -1,0 +1,51 @@
+name: FoMo
+year: 2026
+venue: IJRR
+directions: [longterm, robust, novel]
+platform: ground
+platform_label: Clearpath Warthog 无人车（冬季换履带）
+sensors: 两台激光雷达、Navtech 雷达、双目 + 单目相机、两台 IMU、三台 GNSS、气压计、麦克风、轮速
+sensor_tags: [LiDAR, 雷达, 相机, IMU, GNSS, 轮速, 气压 / 高度计]
+scenes: 加拿大魁北克北方针叶林：铺装路与越野路段，积雪最深约 2 m，一年 12 次重复采集
+ground_truth: 三台车载 GNSS + 基站的 PPK 后处理（只有位置）
+saturation: 2
+why: 一年四季在同一片森林反复采集，积雪、植被生长和越野地形让定位与重定位都很难；还带有气压计和天气数据。
+url: https://fomo.norlab.ulaval.ca
+institution: 拉瓦尔大学、多伦多大学
+citations: 7 + 14
+citations_note: 2026 年期刊论文 + 2024 年数据集提案
+detail:
+  tagline: 北方森林里的一整年
+  motivation: 已有越野数据集很少同时具备长轨迹、跨季节重复采集和野外地形。FoMo 面向北方针叶林中的长期定位与建图，积雪、植被生长和地形变化都给里程计和 SLAM 带来困难。
+  rig: Clearpath Warthog 无人车加自制传感器架；1–4 月用履带，其余时间用轮子。
+  sensors:
+  - [激光雷达, RoboSense Ruby Plus, 10 Hz]
+  - [激光雷达, Leishen LS128S1, 10 Hz]
+  - [雷达, Navtech CIR-304H（FMCW）, 4 Hz]
+  - [双目相机, ZED X, 10 Hz]
+  - [单目相机, Basler ace2（后向）, 10 Hz]
+  - [IMU, Xsens MTi-30 / VectorNav VN100, 各 200 Hz]
+  - [GNSS, Emlid Reach M2 × 3 + 基站 Reach RS3, 10 Hz]
+  - [气压计, Adafruit DPS310, 100 Hz]
+  - [其他, 轮速（4 Hz）、两只麦克风（16 kHz）, '']
+  scale:
+  - [轨迹, 6 条，单轮合计约 6.35 km]
+  - [采集, 12 次，2024 年 11 月至 2025 年 11 月]
+  - [总里程, 64 km 以上]
+  - [体量, 超过 10 TB，支持按需下载]
+  scenes: 魁北克城以北约 80 km 的 Forêt Montmorency，海拔约 600 m；每年降雪约 6 m，积雪最深约 2 m，路边雪堆超过 3 m；也有雨天、夜间和夏季砂石路扬尘。6 条轨迹从铺装路基线（Red）到陡峭密林越野（Green）和采石场溪流（Magenta）。
+  ground_truth:
+  - [三台车载 GNSS 的 PPK 后处理，基站经 62 km 外的 CORS 站校正, 只有三维位置、没有姿态；开阔林道可达厘米级，林冠下可达数十厘米]
+  format: 按 Boreas 格式组织：图像为 1920×1200 PNG，激光为 .bin，雷达为编码的极坐标图像，IMU 为 CSV，真值为 TUM 格式；时间戳为 UNIX 微秒，PTP + PPS 同步；附每分钟一条的气象站数据。提供 Rust / Python SDK，可转为 ROS2 MCAP。
+  findings:
+  - 作者的结论是：季节变化会严重影响现有方法的定位能力，雪堆和深雪会导致定位失败。
+  - 轮速 + IMU 的漂移通常为 3–5%，在 1 月 29 日的雪天升到 15.3%。
+  - 激光惯性里程计多数情况下准确，但在部分秋季数据上失效；双目惯性 SLAM 借助回环误差常常最低，却在夜间雨天失败。
+  tips:
+  - 做基准建议用 Yellow 轨迹，它的 GNSS 固定解比例从未低于 99%。
+  - 真值协方差被低估了，不要直接当真。
+  - 激光和雷达扫描没有做运动补偿。
+  - 带气压计和天气数据，可用于研究高度约束或环境因素对定位的影响。
+  first_try: 选 Yellow 轨迹的一次夏季和一次冬季采集，用夏季建图、冬季重定位，看定位在哪里失败。
+  citation: 'Boxan et al., FoMo: A Multi-Season Dataset for Robot Navigation in Forêt Montmorency, IJRR 2026'
+  paper: https://arxiv.org/abs/2603.08433

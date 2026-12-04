@@ -1,0 +1,47 @@
+name: Oxford Radar RobotCar
+year: 2020
+venue: ICRA
+directions: [novel]
+platform: car
+platform_label: 汽车
+sensors: Navtech 雷达、LiDAR、相机、GPS/INS
+sensor_tags: [雷达, LiDAR, 相机, GNSS]
+scenes: 牛津市区，约 280 km
+ground_truth: 雷达优化里程计 + GPS/INS
+saturation: 1
+why: 雷达里程计与雷达地点识别的常用基准。
+url: https://oxford-robotics-institute.github.io/radar-robotcar-dataset/
+institution: 牛津大学
+citations: 553
+detail:
+  tagline: 给 RobotCar 加上一台旋转雷达
+  motivation: 毫米波 FMCW 雷达在雾、雨、雪和强光下依然可靠，探测距离也远超车载 3D 激光雷达。该数据集在 RobotCar 平台上加装雷达，支持雷达感知与定位研究。
+  rig: Oxford RobotCar 平台加装 Navtech 雷达。
+  sensors:
+  - [旋转雷达, Navtech CTS350-X, FMCW，4 Hz，每圈 400 个方位，163 m 量程，距离分辨率 4.38 cm]
+  - [3D 激光, Velodyne HDL-32E × 2, 20 Hz，100 m]
+  - [2D 激光, SICK LMS-151 × 2, 50 Hz，50 m]
+  - [相机, Bumblebee XB3（16 Hz）+ Grasshopper2 鱼眼 × 3（11.1 Hz）, '']
+  - [GPS / INS, NovAtel SPAN-CPT, 50 Hz，双天线]
+  scale:
+  - [采集次数, 32 次（2019 年 1 月）]
+  - [里程, 280 km]
+  - [体量, 4.7 TB，24 万帧以上雷达扫描]
+  scenes: 牛津市中心同一路线，天气、交通和光照各不相同。
+  ground_truth:
+  - [Ceres 大规模联合优化的 SE(2) 雷达里程计, 融合视觉里程计、FAB-MAP 回环和 GPS/INS；论文未给出数值精度]
+  format: 雷达为极坐标无损 PNG（400×3768，前 11 列存每个方位的时间戳等元数据）；Velodyne 有原始 PNG 和未做运动补偿的 .bin；真值为 radar_odometry.csv。工具已并入 RobotCar SDK。
+  tips: [用优化后的雷达里程计做运动参考，不要用原始 INS。, 只想用实测方位时，丢弃 valid 标志为 0 的行。, 真值是 SE(2) 的，z、俯仰和横滚都是 0。]
+  first_try: 用 SDK 把极坐标雷达转成笛卡尔图像，跑一个雷达里程计并和真值比较。
+  citation: Barnes et al., The Oxford Radar RobotCar Dataset, ICRA 2020
+  paper: https://arxiv.org/abs/1909.01300
+figures_page: https://oxford-robotics-institute.github.io/radar-robotcar-dataset/
+figures:
+- src: images/oxford-radar-robotcar/01.png
+  caption: 官网数据区配图
+  source: 官方主页
+  original: https://oxford-robotics-institute.github.io/radar-robotcar-dataset/assets/dataset/datasets_fig.png
+- src: images/oxford-radar-robotcar/02.png
+  caption: 数据集的示例用法
+  source: 官方主页
+  original: https://oxford-robotics-institute.github.io/radar-robotcar-dataset/assets/dataset/example_fig.png

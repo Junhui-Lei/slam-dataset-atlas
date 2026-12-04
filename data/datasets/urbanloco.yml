@@ -1,0 +1,47 @@
+name: UrbanLoco
+year: 2020
+venue: ICRA
+directions: [fusion]
+platform: car
+platform_label: 汽车
+sensors: 激光、相机、IMU、GNSS测量与位置解
+sensor_tags: [LiDAR, 相机, IMU, GNSS]
+scenes: 香港与旧金山城市道路
+ground_truth: SPAN-CPT RTK-GNSS/INS参考；失锁期间精度须另查。
+saturation: 1
+why: 用于LiDAR、视觉惯性、GNSS融合以及城市峡谷/隧道场景的轨迹误差比较。
+url: https://github.com/weisongwen/UrbanLoco
+institution: 香港理工大学、加州大学伯克利分校
+citations: 207
+repo: weisongwen/UrbanLoco
+stars: 485
+detail:
+  rig: 道路车辆：香港Honda Fit；旧金山配六相机环视的研究车（仓库加州段沿用了香港平台文字，不据此断言加州也为Honda Fit）。传感器：香港Velodyne HDL-32E；加州Robosense RS-LiDAR-32；香港相机/鱼眼天空相机；加州6相机环视；Xsens MTi-10 IMU；u-blox GNSS接收机测量与位置解；仓库提供从GNSS原始消息转换RINEX的说明；NovAtel SPAN-CPT RTK GNSS/INS参考系统。
+  scale:
+  - [序列, 13条]
+  - [获取, 官方仓库提供下载入口；未逐包下载。]
+  ground_truth:
+  - [NovAtel SPAN-CPT的RTK校正GNSS/INS轨迹；官方仓库列出/novatel_data/inspvax。, 见使用注意]
+  tips:
+  - 不同城市传感器配置不同。
+  - 不能把/ublox_node/fix位置解叫原始GNSS观测，原始数据应查具体话题及RINEX转换说明。
+  - 参考系统在GNSS完全失锁时依靠惯导，不能把理想卫星可见条件下的厘米级精度当作所有帧保证。
+  paper: https://ira.lib.polyu.edu.hk/bitstream/10397/92766/1/Wen_Urbanloco.pdf
+figures_page: https://github.com/weisongwen/UrbanLoco
+figures:
+- src: images/urbanloco/01.png
+  caption: 数据集概览
+  source: GitHub
+  original: https://github.com/weisongwen/UrbanLoco/raw/master/img/ppp1.png
+- src: images/urbanloco/02.png
+  caption: 加州采集车传感器配置
+  source: GitHub
+  original: https://github.com/weisongwen/UrbanLoco/raw/master/img/prius.png
+- src: images/urbanloco/03.png
+  caption: 香港采集车传感器配置
+  source: GitHub
+  original: https://github.com/weisongwen/UrbanLoco/raw/master/img/hongkong_sensor.png
+- src: images/urbanloco/04.png
+  caption: 加州 Market Street 序列
+  source: GitHub
+  original: https://github.com/weisongwen/UrbanLoco/raw/master/img/CAMarketStreet20190828155828.png

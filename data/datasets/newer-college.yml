@@ -1,0 +1,54 @@
+name: Newer College
+year: 2020
+venue: IROS
+directions: [lio]
+platform: hand
+platform_label: 手持
+sensors: 64 线 Ouster LiDAR、红外双目、IMU
+sensor_tags: [LiDAR, 相机, IMU]
+scenes: 牛津新学院与公园
+ground_truth: 与 Leica 测绘级地图 ICP 配准，厘米级
+saturation: 1
+why: 手持晃动大、真值精度高；后续扩展版加入了多相机。
+url: https://ori-drs.github.io/newer-college-dataset/
+institution: 牛津大学
+citations: 346
+applications: [KISS-ICP 论文评测, COIN-LIO、iG-LIO 提供启动文件]
+detail:
+  tagline: 手持激光 SLAM 的高精度标尺
+  motivation: 重走 2009 年 New College 数据集的路线（原数据集没有真值），并提供厘米级 6D 真值，用来评测激光与视觉的定位、建图和重建。
+  rig: 手持设备举过肩，步行速度约 1 m/s，运动方式接近无人机或四足机器人。
+  sensors:
+  - [激光雷达, Ouster OS1-64, 10 Hz，64 线，120 m，垂直视场 45°]
+  - [双目, Intel RealSense D435i, 红外全局快门，848×480，30 Hz]
+  - [激光雷达 IMU, ICM-20948, 100 Hz]
+  - [相机 IMU, Bosch BMI055, 650 Hz]
+  scale:
+  - [路线, Quad、Mid-Section、Parkland 三段]
+  - [总长, 约 2.2 km，约 38 分钟]
+  scenes: 重复的古典建筑、光照快速变化的隧道、开阔草坪和泥泞的花园小路。
+  ground_truth:
+  - [每帧点云与 47 站 Leica BLK360 扫描地图做 ICP 配准, 优于 1 cm；10 Hz，插值到 30 Hz 给相机使用]
+  format: 原始 ROS bag，以及 PNG、CSV 等平铺文件；另附 Kalibr 标定文件。
+  tips: [设备没有硬件同步，视觉与惯性是软同步，官方提供时空标定。, 植被区和 Parkland 结构少，对视觉方法更难。, 后续的扩展版加入了多相机。]
+  first_try: 先跑 Quad 的短序列，再跑包含 Parkland 的长序列，比较 FAST-LIO2 与 KISS-ICP。
+  citation: 'Ramezani et al., The Newer College Dataset: Handheld LiDAR, Inertial and Vision with Ground Truth, IROS 2020'
+  paper: https://arxiv.org/abs/2003.05691
+figures_page: https://arxiv.org/abs/2003.05691
+figures:
+- src: images/newer-college/01.jpg
+  caption: 新学院三维模型鸟瞰图，叠加真值轨迹
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2003.05691/assets/figures/teaser.jpg
+- src: images/newer-college/02.png
+  caption: 手持设备 CAD 模型与各传感器坐标系
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2003.05691/assets/figures/rooster-v3.png
+- src: images/newer-college/03.jpg
+  caption: 单帧点云与先验地图配准的俯视图
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2003.05691/assets/figures/gt-top-view.jpg
+- src: images/newer-college/04.jpg
+  caption: 用于构建先验地图的 Leica BLK360 扫描仪
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2003.05691/assets/figures/leica-blk-resize.jpg

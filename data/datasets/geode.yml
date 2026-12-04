@@ -1,0 +1,75 @@
+name: GEODE
+year: 2025
+venue: IJRR
+directions: [robust, lio]
+platform: multi
+platform_label: 手持 / 无人车 / 帆船 / 汽车
+sensors: 三种不同 LiDAR（VLP-16、OS1-64、Livox Avia）、双目、IMU
+sensor_tags: [LiDAR, 相机, IMU]
+scenes: 平地、楼梯、地铁隧道、越野、内河航道、城市隧道、桥梁
+ground_truth: 动捕 / 全站仪 / RTK-INS / 地图定位（按场景）
+saturation: 2
+why: 64 条轨迹、64 km，专为几何退化设计；同一场景可比较不同视场角和扫描方式的 LiDAR。
+url: https://thisparticle.github.io/geode/
+institution: 中山大学、香港大学、香港科技大学、北京科技大学
+citations: 69
+repo: PengYu-Team/GEODE_dataset
+stars: 243
+applications: [论文中评测 FAST-LIO2、LIO-SAM、DLIO、COIN-LIO 等 7 种方法]
+detail:
+  tagline: 隧道、桥梁、航道：专为几何退化而建
+  motivation: 开源激光 SLAM 数据大多来自校园、公园和街道，很少有隧道、地铁和开阔地这类几何退化场景；已有的退化数据又往往只用一种激光雷达、场景少、退化程度单一。
+  rig: 同一套传感器先后装在手持设备、无人车、帆船和汽车上；三台设备分别配不同的激光雷达。
+  sensors:
+  - [IMU（共用）, Xsens MTi-30, 100 Hz]
+  - [双目（共用）, HikRobot MV-CS050-10GC, 全局快门，1224×1024，10 Hz]
+  - [设备 α, Velodyne VLP-16, 16 线，10 Hz]
+  - [设备 β, Ouster OS1-64, 64 线，10 Hz，内置 IMU 100 Hz]
+  - [设备 γ, Livox Avia, 非重复扫描，10 Hz，内置 IMU 200 Hz]
+  scale:
+  - [序列, 64 条]
+  - [路程, 约 64.5 km]
+  - [时长, 约 7.1 小时]
+  - [体量, 约 494 GB]
+  scenes: 平地（2 条）、楼梯（3）、地铁隧道（23）、越野（21）、内河航道（9，帆船）、城市隧道（3）、桥梁（3）；论文按平移和旋转方向标注了每类场景的退化维度。
+  ground_truth:
+  - [平地：Vicon 动捕, 1 mm]
+  - [地铁隧道：Leica MS60 全站仪, 1 mm，但只有 3 自由度位置]
+  - [室外：CHCNAV CG610 RTK-INS, 1 cm，6 自由度]
+  - [楼梯：在 Leica RTC360 地图中做定位, 另提供真值地图]
+  format: ROS bag（设备 α 为 ROS2，β、γ 为 ROS1）和原始文件；开发包含轨迹转换、误差计算和可视化的 Python 脚本，以及 C++ 的数据提取工具。
+  findings:
+  - 作者测试了 FAST-LIO2、LIO-SAM、DLIO、COIN-LIO、R3LIVE、LVI-SAM、RELEAD 七种方法：在隧道、桥梁和楼梯中很多方法误差超过 100 m 或发散。
+  - 基于特征的方法在稀疏退化场景中会丢掉有用的点；越野场景中直接法表现更好。
+  - 现有方法不会自适应地挑选有信息量的观测，融合方法在一个传感器退化时也常常不会切换。
+  - 失效检测与恢复能力普遍不足，RELEAD 在隧道中最好，但仍不够鲁棒。
+  tips: [相机固定曝光，地下场景可能欠曝。, 每台设备只标定了一次，跨一周采集可能有漂移，必要时做在线标定。, 地铁隧道的真值只有 3 自由度，评估 β、γ 时要借助标定结果转换。]
+  first_try: 选一条城市隧道序列，比较三种激光雷达下 FAST-LIO2 的表现，并画出退化指标曲线。
+  citation: Chen et al., Heterogeneous LiDAR Dataset for Benchmarking Robust Localization in Diverse Degenerate Scenarios, IJRR 2025
+  paper: https://arxiv.org/abs/2409.04961
+figures_page: https://arxiv.org/abs/2409.04961
+figures:
+- src: images/geode/01.png
+  caption: 三台设备的传感器机架模型
+  source: 论文
+  original: https://arxiv.org/html/2409.04961v2/device.png
+- src: images/geode/02.png
+  caption: 多种退化场景下的点云：箭头标出平移与旋转方向的退化
+  source: 论文
+  original: https://arxiv.org/html/2409.04961v2/geode.png
+- src: images/geode/03.png
+  caption: 越野、内河航道、城市隧道和桥梁序列的卫星图轨迹
+  source: 论文
+  original: https://arxiv.org/html/2409.04961v2/Outdoor_sequences.png
+- src: images/geode/04.png
+  caption: 装在帆船上的传感器
+  source: 论文
+  original: https://arxiv.org/html/2409.04961v2/Boat.png
+- src: images/geode/05.png
+  caption: 地铁盾构隧道
+  source: 论文
+  original: https://arxiv.org/html/2409.04961v2/Shield_tunnel_sub1.png
+- src: images/geode/06.png
+  caption: 真值设备：CHCNAV RTK-INS、Vicon、Leica MS60 与 RTC360
+  source: 论文
+  original: https://arxiv.org/html/2409.04961v2/GT_devices.png

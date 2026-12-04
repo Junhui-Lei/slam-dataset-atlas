@@ -1,0 +1,43 @@
+name: UTBM Robocar
+year: 2020
+venue: IROS
+directions: [longterm, lio]
+platform: car
+platform_label: 汽车
+sensors: 多LiDAR＋相机＋毫米波/IMU/GNSS（依序列）
+sensor_tags: [LiDAR, 相机, 雷达, IMU, GNSS]
+scenes: 长期道路采集与路线变化
+ground_truth: GPS-RTK位置参考；仅部分序列/区间有效
+saturation: 1
+why: 车载LO/融合里程计与长期变化场景；官方给出激光里程计基线。
+url: https://epan-utbm.github.io/utbm_robocar_dataset/
+institution: 法国贝尔福-蒙贝利亚尔技术大学（UTBM）
+citations: 150
+repo: epan-utbm/utbm_robocar_dataset
+stars: 248
+detail:
+  rig: 有人驾驶汽车。传感器：双HDL-32E、ibeo四线、SICK二维激光、ARS308毫米波雷达、前后双目、侧向鱼眼、IMU、GPS-RTK；并非每条序列都具备全套输入。
+  scale:
+  - [获取, 官方数据入口与镜像；未逐包下载核验]
+  ground_truth:
+  - [GPS-RTK位置参考；需筛选有效RTK序列，官方提供LO基线。, 见使用注意]
+  tips: [逐序列核对模态和RTK有效区间。, 2018-07-18仅部分GPS-RTK，2018-07-19为官方推荐评测序列。, 不要默认毫米波雷达及全部相机在每个bag中均有。]
+  paper: https://arxiv.org/abs/1909.03330
+figures_page: https://ar5iv.labs.arxiv.org/html/1909.03330
+figures:
+- src: images/utbm-robocar/01.jpg
+  caption: 传感器及其安装位置（论文图 2）
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/1909.03330/assets/sensors_new.jpg
+- src: images/utbm-robocar/02.png
+  caption: 各车载传感器的视场范围（论文图 3）
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/1909.03330/assets/visual_scope.png
+- src: images/utbm-robocar/03.jpg
+  caption: 标定后各传感器数据在 Rviz 中的显示（论文图 5）
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/1909.03330/assets/sensor_calibration.jpg
+- src: images/utbm-robocar/04.jpg
+  caption: 长期采集路线（论文图 8）
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/1909.03330/assets/itinerary_longterm.jpg

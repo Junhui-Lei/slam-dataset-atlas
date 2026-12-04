@@ -1,0 +1,65 @@
+name: CAVERS
+year: 2026
+venue: RA-L
+directions: [robust, novel]
+platform: multi
+platform_label: 手持 / DIABLO 轮式机器人
+sensors: RealSense D435i（RGB-D + IMU）、Optris PI640i 热红外、Velodyne VLP-16
+sensor_tags: [RGB-D, 相机, IMU, 热红外, LiDAR]
+scenes: 西班牙马拉加 Victoria 溶洞的两个洞室：全黑、LED 手电或洞内照明
+ground_truth: 洞内 OptiTrack 动捕（10 台），约 120 Hz，毫米级；少数序列缺失
+saturation: 2
+why: 天然溶洞几何不规则、表面湿滑反光、几乎全黑，而且难得在洞内装了动捕，真值精度高。
+url: https://github.com/spaceuma/cavers
+institution: 马拉加大学、都灵理工大学
+citations: 0
+detail:
+  tagline: 天然溶洞里的动捕真值
+  motivation: 天然溶洞的公开 SLAM 数据很少，已有数据大多来自矿井、隧道或熔岩管，几何比溶洞规则得多。CAVERS 补上了多模态感知、多种照明与平台，以及洞内高频动捕真值。
+  rig: 同一套传感器既手持使用，也装在遥控的 Direct Drive Tech DIABLO 轮式平台上（会带来振动和俯仰变化）。
+  sensors:
+  - [RGB-D + IMU, Intel RealSense D435i, RGB 与深度 15 Hz；陀螺 200 Hz]
+  - [热红外, Optris PI640i, 约 6 Hz，VGA，视场 60°×45°]
+  - [激光雷达, Velodyne VLP-16, 300 rpm，垂直视场 30°]
+  scale:
+  - [序列, 24 条，约 335 GB]
+  - [图像, 近 5.5 万帧 RGB、深度与热红外]
+  - [分组, loc（定位）与 rec（重建）两类]
+  scenes: 西班牙马拉加 Cueva de la Victoria 的 Sala del Dosel（约 30 m，带分支洞穴）和 Sala de las Conchas（约 50 m）；照明分 LED 手电、全黑和洞内灯光三种。
+  ground_truth:
+  - [洞内安装的 OptiTrack 动捕（10 台红外相机）, 约 120 Hz，6 自由度位姿与速度，标定误差约 5 mm]
+  - [缺失真值的序列, loc_handheld_5、6，以及除 rec_handheld_1 外的所有 rec 序列；作者建议用激光轨迹作参考]
+  format: ROS 2 bag（MCAP），另附与 ROS 无关的原始数据：RGB 为 8 位 PNG，深度和热红外为 16 位 PNG，点云为 PCD；IMU、真值和坐标变换为 CSV。
+  findings:
+  - 作者测试了 ORB-SLAM3、RTAB-Map、DROID-SLAM、ROVTIO、KISS-ICP、GENZ-ICP 和 FAST-LIO2：所有场景中激光方法都优于视觉方法。
+  - 在机器人序列上，KISS-ICP 和 GENZ-ICP 的匀速去畸变失效而出现振荡，FAST-LIO2 和 RTAB-Map 借助高频 IMU 保持稳定。
+  - ORB-SLAM3 RGB-D 在机器人序列上无法初始化；单目 DROID-SLAM 在所有序列上失败。
+  tips:
+  - 传感器共用时间基准但没有硬件同步，紧耦合融合方法的效果可能受影响。
+  - LED 照明下反光表面会缺失深度；全黑时视觉前端只能依靠热红外和深度。
+  - 部分画面里能看到动捕设备和线缆，热图中有相机自身发热，激光扫描后方有时会出现操作员。
+  first_try: 先在有真值的 loc 手持序列上对比 FAST-LIO2 和 KISS-ICP，再换到 DIABLO 机器人序列看去畸变的影响。
+  citation: 'Franchini et al., CAVERS: Multimodal SLAM Data from a Natural Karstic Cave with Ground Truth Motion Capture, RA-L 2026'
+  paper: https://arxiv.org/abs/2604.15052
+figures_page: https://arxiv.org/abs/2604.15052
+figures:
+- src: images/cavers/01.png
+  caption: 数据概览：传感器、手持与机器人两种配置、洞内动捕系统
+  source: 论文
+  original: https://arxiv.org/html/2604.15052v2/images/section1/victoria-cave-dataset-intro-v3.png
+- src: images/cavers/02.png
+  caption: 洞内灯光下的 RGB 图像
+  source: 论文
+  original: https://arxiv.org/html/2604.15052v2/images/section2/rec_handheld_1_rgb_comp.png
+- src: images/cavers/03.png
+  caption: 机器人序列：LED 手电照明下的 RGB 图像
+  source: 论文
+  original: https://arxiv.org/html/2604.15052v2/images/section2/loc_diablo_1_rgb_comp.png
+- src: images/cavers/04.png
+  caption: 同一序列的热红外图像
+  source: 论文
+  original: https://arxiv.org/html/2604.15052v2/images/section2/loc_diablo_1_thermal.png
+- src: images/cavers/05.png
+  caption: 各算法估计的轨迹与高斯泼溅重建截图
+  source: 论文
+  original: https://arxiv.org/html/2604.15052v2/dataset-evaluation-v3.png

@@ -1,0 +1,50 @@
+name: i2Nav-Robot
+year: 2025
+venue: arXiv
+directions: [fusion, lio]
+platform: ground
+platform_label: 轮式机器人
+sensors: 双目、双LiDAR、IMU、4D雷达、GNSS位置解、轮速/转角
+sensor_tags: [相机, LiDAR, IMU, 雷达, GNSS, 轮速]
+scenes: 校园道路、建筑、停车场与室内外切换
+ground_truth: 室外GNSS/INS；室内AT128地图匹配＋INS，与激光输入同源
+saturation: 2
+why: 比较VIO、LIO、LVIO、4D雷达和轮速辅助融合在室内外切换与GNSS遮挡下的表现。
+url: https://github.com/i2Nav-WHU/i2Nav-Robot
+institution: 武汉大学 i2Nav 团队
+repo: i2Nav-WHU/i2Nav-Robot
+stars: 255
+detail:
+  rig: AgileX Ranger MINI3轮式机器人，采集校园道路、建筑内部、停车场及室内外连续路线。传感器：AVT双目彩色相机（10Hz）、Hesai AT128与Livox Mid360（各10Hz）、ADIS16465及Mid360内置IMU（200Hz）、ARS548 4D毫米波雷达（20Hz）、F9P单点与OEM719 RTK位置解（1Hz）、四轮轮速和转角（50Hz）。
+  scale:
+  - [序列, 10条，约17km / 14200s]
+  - [许可, 官方注明GPLv3，仅限学术用途]
+  - [获取, 官方提供百度网盘与OneDrive下载、标定和基线配置；全量约450GB，未逐包下载。]
+  ground_truth:
+  - - 室外良好GNSS条件下用导航级IMU与OEM719进行IE后处理；室内及GNSS困难区用AT128在预建地图上匹配，再与导航级IMU融合。参考位姿和速度投影至ADIS16465中心，提供导航文件与TUM格式轨迹。
+    - 10条序列均提供位姿参考；building00/01、parking00/01/02用地图匹配/INS，其余用GNSS/INS。
+  tips:
+  - 室内参考使用AT128输入，室外参考使用OEM719，评测同源输入时须说明。
+  - 未公开GNSS原始观测与预建地图。
+  - ROS bag轮速消息的左右轮顺序须按官方说明交换，或使用官方ODO_SPEED文件。
+  - 文本时间为GPS周内秒，ROS时间为UNIX秒，须转换。
+  - 相机时间戳为曝光开始时刻，室内外切换时应估计曝光时延。
+  paper: https://arxiv.org/abs/2508.11485
+figures_page: https://github.com/i2Nav-WHU/i2Nav-Robot
+figures:
+- src: images/i2nav-robot/01.png
+  caption: 机器人平台与传感器布置
+  source: GitHub
+  original: https://github.com/i2Nav-WHU/i2Nav-Robot/raw/main/resources/robot_sensor.png
+- src: images/i2nav-robot/02.png
+  caption: 各序列的场景与轨迹总览
+  source: GitHub
+  original: https://github.com/i2Nav-WHU/i2Nav-Robot/raw/main/resources/map/map_overview.png
+- src: images/i2nav-robot/03.png
+  caption: 传感器时间同步流程
+  source: GitHub
+  original: https://github.com/i2Nav-WHU/i2Nav-Robot/raw/main/resources/time-sync-flow.png
+- src: images/i2nav-robot/04.png
+  caption: 室内真值使用的预建点云地图
+  source: GitHub
+  original: https://github.com/i2Nav-WHU/i2Nav-Robot/raw/main/resources/pointcloud-map.png

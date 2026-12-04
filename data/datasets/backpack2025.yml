@@ -1,0 +1,38 @@
+name: Backpack2025
+year: 2025
+venue: RA-L
+directions: [lio, robust]
+platform: hand
+platform_label: 背包
+sensors: 双PandarXT-32＋MTi-630 IMU＋RTK-GNSS
+sensor_tags: [LiDAR, IMU, GNSS]
+scenes: 长廊、隧道、多层建筑、山地与室内外切换
+ground_truth: RTK锚定的双LiDAR SLAM＋离线BA；与输入同源
+saturation: 2
+why: 测试长距离LIO在走廊、隧道、楼梯与室内外切换中的退化、累积漂移及建图一致性。
+url: https://github.com/CNITECH-CV-LAB/Backpack2025
+institution: 中科院宁波工业技术研究院、米兰理工大学
+citations: 2
+repo: CNITECH-CV-LAB/Backpack2025
+stars: 71
+detail:
+  rig: 人工背负双LiDAR采集平台，覆盖多层建筑、室内外连续路线、山地和地下隧道。传感器：水平与垂直安装的两台Hesai PandarXT-32（各10Hz）、Xsens MTi-630 IMU（400Hz）、RTK-GNSS（1Hz）。提供ROS bag、去畸变PCD、TUM格式参考轨迹与标定文件。
+  scale:
+  - [序列, 8条，单条约0.8–1.8km]
+  - [获取, 官方仓库按序列提供百度网盘链接、目录结构和标定用法；未逐包下载。]
+  ground_truth:
+  - - 双LiDAR SLAM结合RTK锚定初始轨迹，再通过离线回环和LiDAR BA获得连续6DoF参考；使用无人机倾斜摄影测量地图检查地图一致性。
+    - 8条序列提供连续6DoF参考轨迹；官方目录为gt/GT_pose.txt（TUM格式）。
+  tips:
+  - 参考依赖同一套LiDAR与RTK输入。
+  - 摄影测量地图对齐残差不等同于独立逐帧位姿误差。
+  - IMU时间采用主机接收时间，须按标定补偿LiDAR–IMU时延。
+  - 同时处理双雷达外参与GNSS杆臂。
+  - PCD已去畸变，评估原始LIO时应使用ROS bag并明确输入处理方式。
+  paper: https://arxiv.org/abs/2507.20516
+figures_page: https://github.com/CNITECH-CV-LAB/Backpack2025
+figures:
+- src: images/backpack2025/01.png
+  caption: 数据集概览（演示视频封面）
+  source: GitHub
+  original: https://github.com/CNITECH-CV-LAB/Backpack2025/raw/main/images/abstract.png

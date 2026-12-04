@@ -1,0 +1,65 @@
+name: HeLiPR
+year: 2024
+venue: IJRR
+directions: [longterm, novel]
+platform: car
+platform_label: 汽车
+sensors: Ouster 128 线、Velodyne 16 线、Livox Avia、Aeva FMCW LiDAR
+sensor_tags: [LiDAR]
+scenes: 韩国多个城区，部分轨迹与 MulRan 重合（相隔约 4 年）
+ground_truth: 每个 LiDAR 的全局位姿（UTM）
+saturation: 2
+why: 四种异构 LiDAR 同时采集，专门研究换一种 LiDAR 后还能否认出同一地点。
+url: https://sites.google.com/view/heliprdataset
+institution: 首尔国立大学、Naver
+citations: 111
+repo: minwoo0611/HeLiPR-File-Player
+stars: 55
+detail:
+  tagline: 换一种激光雷达，还认得出这里吗？
+  motivation: 已有激光地点识别数据大多只用旋转式激光雷达，很少支持跨激光雷达、跨时段的评测。HeLiPR 同时采集四种异构激光雷达，并加入时空变化。
+  rig: 汽车搭载四台激光雷达、IMU 和组合导航；Ouster 居中，Velodyne 靠近前部，存在自遮挡。
+  sensors:
+  - [旋转式, Ouster OS2-128, 128 线，360°×22.5°，200 m，10 Hz]
+  - [旋转式, Velodyne VLP-16, 16 线，360°×30°，100 m，10 Hz]
+  - [固态, Livox Avia, 70°×77°，450 m，10 Hz]
+  - [FMCW, Aeva Aeries II, 64 线，120°×19.2°，150 m，提供径向速度]
+  - [IMU, Xsens MTi-300, 100 Hz]
+  - [组合导航, NovAtel SPAN-CPT7 双天线, 50 Hz，RTK GPS/INS]
+  scale:
+  - [地点, Roundabout、Town、Bridge，以及与 MulRan 重合的 KAIST、DCC、Riverside]
+  - [总路程, 约 164 km]
+  - [时间跨度, 新序列约 37 天采集；部分序列与 MulRan 相隔约 4 年]
+  scenes: 韩国城区；Bridge 场景高度相似、动态物体多，是最难的环境，其中 01、04 与 02、03 方向相反。
+  ground_truth:
+  - [以 INS 为基准，B 样条插值到每台激光雷达各自的扫描时刻，再经外参变换, UTM 坐标；论文未给出数值精度]
+  format: 点云按激光雷达分文件夹存 .bin（含时间偏移、线号及各传感器特有通道）；INS、IMU 为 CSV；每台激光雷达单独提供真值；ROS 文件播放器可将数据发布为话题。
+  tips:
+  - 用每台激光雷达自己的真值，而不是统一的参考轨迹。
+  - Livox 点云稀疏，基准中按 20 帧一组累积。
+  - 序列 04 没有 IMU 数据。
+  - Scan Context、RING++ 等基于模型的方法在视场角不同的跨雷达配对中明显退化；Aeva 的径向速度可用于检测动态物体。
+  first_try: 用 Ouster 建库、Livox 查询，测 Scan Context 的 Recall@1 下降多少。
+  citation: 'Jung et al., HeLiPR: Heterogeneous LiDAR Dataset for inter-LiDAR Place Recognition under Spatiotemporal Variations, IJRR 2024'
+  paper: https://arxiv.org/abs/2309.14590
+figures_page: https://github.com/minwoo0611/HeLiPR-File-Player
+figures:
+- src: images/helipr/01.jpg
+  caption: 采集车与四台激光雷达的布置
+  source: GitHub
+  original: https://github.com/minwoo0611/HeLiPR-File-Player/raw/master/cfg/setup.jpg
+- src: https://github.com/minwoo0611/HeLiPR-File-Player/raw/master/cfg/helipr_dataset.gif
+  caption: 四种激光雷达的点云对比
+  source: GitHub
+- src: images/helipr/03.jpg
+  caption: 异构激光雷达给地点识别带来的难题
+  source: GitHub
+  original: https://github.com/minwoo0611/HeLiPR-File-Player/raw/master/cfg/problem.jpg
+- src: images/helipr/04.png
+  caption: 各序列与环境的轨迹
+  source: GitHub
+  original: https://github.com/minwoo0611/HeLiPR-File-Player/raw/master/cfg/trajectory.png
+- src: images/helipr/05.jpg
+  caption: 与 MulRan 重合的路线，用于长期地点识别
+  source: GitHub
+  original: https://github.com/minwoo0611/HeLiPR-File-Player/raw/master/cfg/Mulran.jpg

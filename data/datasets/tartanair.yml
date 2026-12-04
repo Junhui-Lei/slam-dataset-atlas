@@ -1,0 +1,62 @@
+name: TartanAir
+year: 2020
+venue: IROS
+directions: [vis, robust]
+platform: sim
+platform_label: 仿真
+sensors: 双目、深度、光流、分割（仿真）
+sensor_tags: [相机]
+scenes: AirSim 仿真，含烟雾、夜晚、季节变化等极端场景
+ground_truth: 仿真真值
+saturation: 1
+why: 规模大、运动激进，常用来训练学习型 VO / SLAM，例如 DROID-SLAM。
+url: https://theairlab.org/tartanair-dataset/
+institution: 卡内基梅隆大学（CMU），合作方含港中文、同济、微软
+citations: 971
+repo: castacks/tartanair_tools
+stars: 440
+applications: [DROID-SLAM 用它训练]
+detail:
+  tagline: 把 SLAM 推到极限的仿真数据
+  motivation: 真实数据场景和运动模式有限，真值也贵。TartanAir 用仿真获得可靠真值，并通过大量随机化来缩小仿真与真实之间的差距。
+  rig: Unreal Engine + AirSim 插件。
+  sensors:
+  - [双目 RGB, 仿真, 同步输出]
+  - [深度 / 分割, 仿真, 逐像素]
+  - [光流 / 视差, 由仿真数据推导, 含遮挡与出视野掩码]
+  - [激光雷达, 仿真 32 线, 由深度推导]
+  scale:
+  - [环境, 30 个]
+  - [序列, 1037 条长序列，每条 500–4000 帧]
+  - [总量, 100 万帧以上，约 4 TB]
+  scenes: 光照变化与低光、阴影、过曝、反光、雨雪雾、季节变化，以及行人、车辆、机械和摇动的植被。
+  ground_truth:
+  - [仿真真值, 相机位姿、深度、分割、光流、视差、点云和占据地图]
+  metric: 运动按难度分为 easy / medium / hard；easy 固定俯仰和横滚，接近地面机器人。
+  findings:
+  - 作者的结论是视觉 SLAM 远没有解决：运动难度上升时成功率急剧下降。
+  - 雨天和暴风雨让单目 ORB-SLAM 的成功率下降一半以上。
+  - 夜间场景显著增大单目 ORB-SLAM 的轨迹误差；DSO 在低光的日式小巷环境表现最好。
+  - 动态物体主要影响精度，尤其当它们占据画面较大比例时。
+  tips: [主要用途是训练学习型 VO / SLAM（如 DROID-SLAM），而不是作为最终评测。, 报告结果时要说明用的是哪个难度等级。]
+  first_try: 挑 abandonedfactory 等环境的 easy 与 hard 各一条，对比同一算法的成功率。
+  citation: 'Wang et al., TartanAir: A Dataset to Push the Limits of Visual SLAM, IROS 2020'
+  paper: https://arxiv.org/abs/2003.14338
+figures_page: https://theairlab.org/tartanair-dataset/
+figures:
+- src: images/tartanair/01.png
+  caption: 仿真环境一览：室内外、城乡、写实与科幻
+  source: 官方主页
+  original: https://theairlab.org/img/posts/2020-02-29-tartanair/environments.png
+- src: images/tartanair/02.png
+  caption: 光照、天气、季节等极端视觉效果
+  source: 官方主页
+  original: https://theairlab.org/img/posts/2020-02-29-tartanair/visual_effects.png
+- src: images/tartanair/03.png
+  caption: 提供的数据与真值标签
+  source: 官方主页
+  original: https://theairlab.org/img/posts/2020-02-29-tartanair/multimodal_data_20200301.png
+- src: images/tartanair/04.png
+  caption: 自动化数据采集流程
+  source: 官方主页
+  original: https://theairlab.org/img/posts/2020-02-29-tartanair/pipeline_20200301.png

@@ -1,0 +1,61 @@
+name: NTU VIRAL
+year: 2022
+venue: IJRR
+directions: [fusion, lio]
+platform: uav
+platform_label: 无人机
+sensors: 2 × 16 线 Ouster LiDAR、双目、IMU、UWB
+sensor_tags: [LiDAR, 相机, IMU, UWB]
+scenes: 南洋理工大学校园室内外
+ground_truth: Leica 激光跟踪仪
+saturation: 1
+why: 一横一竖两个 LiDAR 加 UWB 测距，适合多 LiDAR 与 UWB 融合。注意：真值测在棱镜处，与 IMU 有 0.4 m 偏移。
+url: https://ntu-aris.github.io/ntu_viral_dataset/
+institution: 南洋理工大学
+citations: 259
+repo: ntu-aris/ntu_viral_dataset
+stars: 236
+applications: [FAST-LIVO2 论文定量评测]
+detail:
+  tagline: 无人机上的双激光 + UWB
+  motivation: 相比自动驾驶和地面机器人，空中机器人的公开数据少。数据集面向工业巡检：无人机贴近结构物飞行，并可以布设 UWB 锚点。
+  rig: DJI M600 Pro 六旋翼，机载电脑 DJI Manifold 2C；滚转、俯仰和垂直运动比车辆剧烈得多。
+  sensors:
+  - [IMU, VectorNav VN100, 配置 400 Hz，实际约 385 Hz]
+  - [激光雷达, Ouster OS1-16 Gen1 × 2（一横一竖）, 10 Hz；内置 IMU 100 Hz]
+  - [双目, IDS uEye 1221 LE × 2, 单色全局快门，752×480，10 Hz，硬件触发]
+  - [UWB, Humatics P440, 机载 4 个节点、3 个锚点]
+  - [真值, Leica Nova MS60 全站仪, 跟踪棱镜，20 Hz]
+  scale:
+  - [序列, 9 条（eee、sbs、nya 各 3 条）]
+  - [总时长, 约 54 分钟]
+  - [总路程, 约 1.85 km]
+  scenes: 均在南洋理工校园：eee 是高楼环绕的室外停车场，sbs 是低矮玻璃建筑旁的开阔广场（视觉特征远、深度噪声大），nya 是室内礼堂（半透明表面、低光、UWB 多径）。
+  ground_truth:
+  - [Leica 全站仪跟踪机顶棱镜, 论文未给出数值精度；与机载传感器的时间对齐误差估计在 0.1 s 以内]
+  format: 每次飞行一个 ROS bag，真值已合并；各传感器标定 YAML；附 MATLAB 评测脚本，以及 OpenVINS、VINS-Fusion、A-LOAM、LIO-SAM、M-LOAM 的示例配置。
+  tips:
+  - 棱镜与机体相距约 0.4 m，评测前要把机体轨迹变换到棱镜位置，否则会有最多 0.4 m 的偏差。
+  - sbs 序列中全站仪有时丢失棱镜。
+  - 相机为固定曝光，图像偏暗。
+  - Kalibr 估计相机与 IMU 有约 20 ms 偏移，但时间戳没有修正。
+  first_try: eee_01 先调通 LIO，再在 nya 序列上加入 UWB 观察多径影响。
+  citation: 'Nguyen et al., NTU VIRAL: A visual-inertial-ranging-lidar dataset, from an aerial vehicle viewpoint, IJRR 2022'
+  paper: https://arxiv.org/abs/2202.00379
+figures_page: https://arxiv.org/abs/2202.00379
+figures:
+- src: images/ntu-viral/01.png
+  caption: DJI M600 载荷：IMU、两台激光雷达、相机、UWB 节点与真值棱镜
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2202.00379/assets/figs/hardware.png
+- src: https://ar5iv.labs.arxiv.org/html/2202.00379/assets/figs/eee.jpg
+  caption: eee：高楼环绕的停车场
+  source: 论文
+- src: images/ntu-viral/03.jpg
+  caption: sbs：低矮玻璃建筑旁的开阔广场
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2202.00379/assets/figs/sbs.jpg
+- src: images/ntu-viral/04.png
+  caption: nya：室内礼堂
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2202.00379/assets/figs/nya.png

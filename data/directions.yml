@@ -1,0 +1,56 @@
+- id: vis
+  name: 视觉 / 视觉惯性
+  en: Visual & Visual-Inertial SLAM
+  q: [尺度恢复与初始化, 快速运动、弱纹理与光照变化, 相机-IMU 标定与时间同步]
+  base: ORB-SLAM3、VINS-Fusion、OpenVINS、DM-VIO
+  met: ATE / RPE（evo）
+  start: 在 TUM-VI 的 room 序列上跑 VINS-Fusion，用 evo 画出轨迹并算 ATE；再换到 4Seasons 的夜间或雪天序列，看它先在哪里失效。
+- id: lio
+  name: LiDAR / LiDAR-惯性
+  en: LiDAR & LiDAR-Inertial Odometry
+  q: [运动畸变补偿与实时地图管理, 旋转式与非重复扫描 LiDAR 的适配, 回环检测与全局一致性]
+  base: FAST-LIO2、LIO-SAM、KISS-ICP、Point-LIO
+  met: ATE、KITTI 相对漂移（%）
+  start: 在 Newer College 上分别跑 FAST-LIO2 和 KISS-ICP，比较有无 IMU 时在手持晃动段的差别。
+- id: robust
+  name: 退化与鲁棒性
+  en: Degeneracy & Robustness
+  q: [走廊、隧道、平地等几何退化的检测与处理, 烟尘、黑暗、雨雪下的感知失效, 失效后的快速恢复]
+  base: FAST-LIO2（对照）、X-ICP、Super Odometry
+  met: ATE、完整跑通的序列比例
+  start: 在 GEODE 的隧道序列上跑 FAST-LIO2，把每帧配准 Hessian 的最小特征值画成曲线，对照轨迹看退化发生在哪里。
+- id: fusion
+  name: 多源融合
+  en: Multi-Sensor Fusion
+  q: [GNSS / RTK、轮速、UWB、气压计等辅助约束的建模, 外参标定与时间同步, 松耦合、紧耦合与因子图设计]
+  base: LVI-SAM、FAST-LIVO2、GVINS、Ground-Fusion
+  met: ATE，按场景分段统计
+  start: 在 UrbanNav 上对比纯 LIO 与加入 GNSS 因子后的轨迹，观察高楼区 GNSS 质量变差时融合结果如何变化。
+- id: novel
+  name: 新型传感器
+  en: Event / Thermal / Radar / FMCW
+  q: [事件相机的高速与高动态范围, 热红外在黑暗和烟雾中的可用性, 毫米波雷达与 FMCW LiDAR 的多普勒测速]
+  base: ESVO / ESVO2、Ultimate SLAM、CFEAR（雷达里程计）
+  met: ATE；雷达常用 KITTI 式漂移
+  start: 在 Boreas 上分别用雷达和 LiDAR 做里程计，对比晴天与雪天序列的漂移。
+- id: neural
+  name: 神经隐式 / 3DGS SLAM
+  en: Neural & Gaussian Splatting SLAM
+  q: [跟踪精度与渲染质量的兼顾, 实时性与显存占用, 从房间扩展到大场景]
+  base: NICE-SLAM、SplaTAM、MonoGS、Photo-SLAM
+  met: ATE + PSNR / SSIM / LPIPS、帧率
+  start: 在 ScanNet++ 某个场景的 iPhone 序列上跑 SplaTAM，用同场景的单反图像评估渲染质量，分析运动模糊和自动曝光带来的影响。
+- id: semantic
+  name: 语义与动态场景
+  en: Semantic & Dynamic SLAM
+  q: [动态物体检测与剔除, 语义地图构建, 点云语义分割在不同 LiDAR 间的泛化]
+  base: DynaSLAM、SuMa++、RangeNet++
+  met: 动态序列 ATE、mIoU
+  start: 在 Bonn 数据集的 crowd 与 moving_obstructing_box 序列上对比 ORB-SLAM3 和 DynaSLAM。
+- id: longterm
+  name: 长期定位与多机协同
+  en: Place Recognition, Long-term & Multi-robot
+  q: [跨季节、跨传感器的地点识别, 多会话地图融合, 通信受限下的多机协同建图]
+  base: Scan Context、OverlapTransformer、NetVLAD、Swarm-SLAM、Kimera-Multi
+  met: Recall@1、PR-AUC；协同场景用 ATE
+  start: 在 MulRan 上跑 Scan Context，再用 HeLiPR 测试：换成 Livox 或 Aeva 之后召回率掉了多少。

@@ -1,0 +1,34 @@
+name: RPG Event-Camera
+year: 2017
+venue: IJRR
+directions: [novel]
+platform: multi
+platform_label: 手持 / 线性滑台 / 仿真
+sensors: 单目事件＋灰度帧＋IMU；另有仿真
+sensor_tags: [事件相机, 相机, IMU]
+scenes: 手持、线性滑台及仿真
+ground_truth: 手持序列公开6DoF动捕；滑台与合成另列
+saturation: 1
+why: 数据集明确面向位姿估计、视觉里程计与SLAM，可按6DoF序列评估事件相机VO/VIO。
+url: https://rpg.ifi.uzh.ch/davis_data.html
+institution: 苏黎世大学 RPG
+citations: 839
+detail:
+  rig: 真实手持DAVIS相机和电动线性滑台；另有虚拟相机仿真序列。传感器：DAVIS240C单目事件流、同像素阵列灰度帧、IMU；标定参数。滑台序列无IMU。
+  scale:
+  - [许可, CC BY-NC-SA 3.0]
+  - [获取, 官方入口；未逐包下载核验]
+  ground_truth:
+  - [手持实验公开动捕6DoF相机位姿groundtruth.txt/ROS PoseStamped；滑台序列由滑台位置给参考；合成序列有仿真GT。, 见使用注意]
+  tips: [须按序列选择真实6DoF动捕、滑台或合成数据。, 滑台不能等同一般6DoF VIO。, 许可CC BY-NC-SA 3.0。]
+  paper: https://arxiv.org/abs/1610.08336
+figures_page: https://rpg.ifi.uzh.ch/davis_data.html
+figures:
+- src: images/rpg-event-camera/01.jpg
+  caption: DAVIS 240C 事件相机数据示例
+  source: 官网
+  original: https://rpg.ifi.uzh.ch/img/projects/davis_dataset/teaser4.jpg
+- src: images/rpg-event-camera/02.jpg
+  caption: DAVIS 240C 相机
+  source: 官网
+  original: https://rpg.ifi.uzh.ch/img/projects/davis_dataset/davis.jpg

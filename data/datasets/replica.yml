@@ -1,0 +1,44 @@
+name: Replica
+year: 2019
+venue: arXiv
+directions: [neural]
+platform: sim
+platform_label: 仿真
+sensors: 渲染RGB＋深度
+sensor_tags: [RGB-D]
+scenes: 合成室内办公室与公寓
+ground_truth: 渲染轨迹即真值；另可评重建
+saturation: 0
+why: RGB-D稠密SLAM、NeRF/3DGS SLAM的跟踪ATE与重建质量（Depth L1、完整度等）评测。
+url: https://github.com/facebookresearch/Replica-Dataset
+institution: Meta（Facebook Reality Labs）
+citations: 1733
+repo: facebookresearch/Replica-Dataset
+stars: 1355
+applications: [NeuV-SLAM · 2024预印本, NIS-SLAM · 2024预印本]
+detail:
+  rig: 高质量真实室内三维重建模型中的虚拟相机轨迹（5个办公室、3个公寓）。传感器：渲染RGB图像与深度图；每段约2000帧（iMAP设置）。无IMU、无真实传感器噪声建模。
+  scale:
+  - [序列, 8个场景]
+  - [获取, 原始场景见官方仓库；SLAM序列多从NICE-SLAM等项目的打包入口下载。未逐包下载。]
+  ground_truth:
+  - [轨迹由渲染设定直接给出，为无误差相机位姿；另有场景网格可评重建精度。, 见使用注意]
+  tips:
+  - 完全合成，跟踪误差通常只有厘米甚至亚厘米量级，不能说明真实传感器下的表现。
+  - 应与TUM RGB-D、ScanNet等真实数据一起报告。
+  - 不同论文使用的渲染版本需对齐（多数沿用NICE-SLAM打包的序列）。
+  paper: https://arxiv.org/abs/1906.05797
+figures_page: https://github.com/facebookresearch/Replica-Dataset
+figures:
+- src: images/replica/01.png
+  caption: 数据集提供的各类模态
+  source: GitHub
+  original: https://github.com/facebookresearch/Replica-Dataset/raw/main/assets/ReplicaModalities.png
+- src: images/replica/02.png
+  caption: 首批发布的场景
+  source: GitHub
+  original: https://github.com/facebookresearch/Replica-Dataset/raw/main/assets/ReplicaDataset.png
+- src: images/replica/03.png
+  caption: 采集原始数据用的设备（论文图 4）
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/1906.05797/assets/figures/rig/rig.png

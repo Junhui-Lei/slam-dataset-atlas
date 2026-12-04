@@ -1,0 +1,50 @@
+name: OdomBeyondVision
+year: 2022
+venue: IROS
+directions: [novel, robust]
+platform: multi
+platform_label: 无人车 / 无人机 / 手持
+sensors: 毫米波雷达、LWIR热像、RGB-D、激光、IMU
+sensor_tags: [雷达, 热红外, RGB-D, LiDAR, IMU, 轮速]
+scenes: 室内多平台退化环境
+ground_truth: UAV用Vicon；UGV用轮速、手持用A-LOAM伪GT；原仓库404。
+saturation: 2
+why: 论文提供雷达、雷达惯性、热惯性估计与ATE/RPE实验，直接面向里程计方法。
+url: https://github.com/MAPS-Lab/OdomBeyondVision
+institution: 牛津大学、爱丁堡大学、利物浦大学等
+citations: 23
+detail:
+  rig: 室内UGV、UAV和手持rig；各平台配置不同。传感器：TI AWR1843BOOST毫米波雷达：UGV三个、手持/UAV各一个；FLIR Boson 640长波红外热像仪（LWIR影像，不是独立环境温度探头）；手持/UGV Intel RealSense D435i RGB-D/双目；手持Velodyne VLP-16，UGV HDL-32E；UAV使用Intel RealSense L515 RGB/深度固态激光模组，不能同时给UAV填VLP-16/HDL-32E；Xsens MTi IMU；UGV轮里程计。
+  scale:
+  - [获取, 原论文官方仓库2026-10-29访问返回404；现行官方数据下载入口待核。未下载原始数据。]
+  ground_truth:
+  - [UAV：Vicon 100Hz外部动捕；UGV：轮里程计伪真值；手持：A-LOAM LiDAR里程计伪真值。, 见使用注意]
+  tips:
+  - 不同平台的参考质量不可等同。
+  - UGV/手持的pseudo-GT不是独立测量系统。
+  - 热像提供图像而非单点环境温度。
+  - 原论文指向的MAPS-Lab仓库2026-10-29访问返回404。
+  - 公开历史成立，但当前可获取性待核，不能当作无障碍可下载推荐。
+  paper: https://arxiv.org/abs/2206.01589
+figures_page: https://ar5iv.labs.arxiv.org/html/2206.01589
+figures:
+- src: images/odombeyondvision/01.png
+  caption: 低光照下多模态数据示例（论文图 1）
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2206.01589/assets/openfig-compressed.png
+- src: images/odombeyondvision/02.png
+  caption: 无人机、无人车与手持三种平台的传感器配置（论文图 2）
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2206.01589/assets/platform-new-compressed.png
+- src: images/odombeyondvision/03.png
+  caption: 黑暗场景的 RGB 图像（论文图 3）
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2206.01589/assets/fig/scene_dark_rgb-min.png
+- src: images/odombeyondvision/04.png
+  caption: 同一场景的热红外图像（论文图 3）
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2206.01589/assets/fig/scene_dark_thermal-min.png
+- src: images/odombeyondvision/05.png
+  caption: 三种平台上热红外和雷达惯性里程计的轨迹示例（论文图 5）
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2206.01589/assets/fig/rio-all.png

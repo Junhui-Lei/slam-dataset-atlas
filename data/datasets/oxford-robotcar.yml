@@ -1,0 +1,45 @@
+name: Oxford RobotCar
+year: 2017
+venue: IJRR
+directions: [longterm, vis]
+platform: car
+platform_label: 汽车
+sensors: 多相机、2D / 3D LiDAR、GPS/INS
+sensor_tags: [相机, LiDAR, GNSS]
+scenes: 牛津市区，一年内重复同一路线 100 多次
+ground_truth: GPS/INS；2020 年补充 RTK 真值
+saturation: 1
+why: 天气、光照、季节变化丰富，是视觉长期定位与地点识别的经典数据。官网 2026 年 10 月公告称数据集暂时下线，使用前先确认。
+url: https://robotcar-dataset.robots.ox.ac.uk/
+institution: 牛津大学
+citations: 2015
+detail:
+  tagline: 一年、一千公里、同一条路
+  motivation: 在牛津的同一条路线上反复采集一年多，记录天气、交通、行人以及施工等长期变化，用于长期自动驾驶研究。
+  rig: 自动驾驶研究车。
+  sensors:
+  - [双目相机, Point Grey Bumblebee XB3, 三目立体]
+  - [鱼眼相机, Point Grey Grasshopper2 × 3, 180° 水平视场]
+  - [2D 激光, SICK LMS-151 × 2, '']
+  - [3D 激光, SICK LD-MRS, '']
+  - [GPS / INS, NovAtel SPAN-CPT, '']
+  scale:
+  - [重复次数, 100 次以上]
+  - [时间跨度, 一年以上]
+  - [里程, 约 1000 km]
+  scenes: 牛津市区，涵盖各种天气、交通和行人组合，以及施工、道路维修等长期变化。
+  ground_truth:
+  - [GPS/INS, 原始数据集]
+  - [RTK 真值, 2020 年 2 月发布，用于长期自主性基准]
+  format: 需注册下载，许可为 CC BY-NC-SA 4.0，仅限非商业学术用途；官方 SDK 提供读取工具。
+  tips: [官网 2026 年 10 月 22 日的公告称数据集暂时下线，规划工作前先确认能否下载。, 使用 RTK 真值时，除 IJRR 论文外还要引用 2020 年的 RTK 论文。]
+  first_try: 如果仍可下载：挑晴天、雨天、夜间各一次同路线采集，测视觉地点识别。
+  citation: 'Maddern et al., 1 Year, 1000km: The Oxford RobotCar Dataset, IJRR 2017'
+figures_page: https://robotcar-dataset.robots.ox.ac.uk/
+figures:
+- src: https://robotcar-dataset.robots.ox.ac.uk/images/sensors-small.png
+  caption: 官网文档区配图（传感器）
+  source: 官方主页
+- src: https://robotcar-dataset.robots.ox.ac.uk/images/broad_st.png
+  caption: 官网数据区配图
+  source: 官方主页

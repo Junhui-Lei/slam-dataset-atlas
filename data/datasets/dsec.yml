@@ -1,0 +1,59 @@
+name: DSEC
+year: 2021
+venue: RA-L
+directions: [novel]
+platform: car
+platform_label: 汽车
+sensors: 双目事件相机、双目 RGB、LiDAR、RTK-GNSS
+sensor_tags: [事件相机, 相机, LiDAR, GNSS]
+scenes: 瑞士城区与乡村驾驶，含夜间
+ground_truth: 视差与光流真值
+saturation: 1
+why: 更偏向事件视觉的立体匹配和光流，而非完整 SLAM 评测。
+url: https://dsec.ifi.uzh.ch/
+institution: 苏黎世大学、苏黎世联邦理工
+citations: 716
+repo: uzh-rpg/DSEC
+stars: 176
+detail:
+  tagline: 高分辨率事件相机上路
+  motivation: 自动驾驶在夜间、日出日落等高动态范围场景中表现不佳。MVSEC 分辨率低、基线只有 10 cm，DSEC 提供高分辨率、大规模的双目事件相机驾驶数据。
+  rig: 车顶传感器套件，在苏黎世、因特拉肯和图恩的城区、郊区和乡村采集；每个事件相机旁边约 4.5 cm 处放一个帧相机，视差很小。
+  sensors:
+  - [事件相机, Prophesee Gen3.1 × 2, 640×480，动态范围 ≥120 dB，基线 60 cm]
+  - [帧相机, FLIR Blackfly S × 2, 1440×1080 彩色，20 Hz，基线 51 cm]
+  - [激光雷达, Velodyne VLP-16, 10 Hz]
+  - [RTK GNSS, u-blox ZED-F9P, ±1 cm，10 Hz]
+  scale:
+  - [序列, 53 条（训练 41、测试 12）]
+  - [时长, 共约 3193 s]
+  scenes: 白天、夜间、阳光直射与镜头眩光、黄昏黎明和闪烁的路灯。
+  ground_truth:
+  - [视差：累积激光点投影到相机, 10 Hz，用 SGM 过滤动态物体和遮挡]
+  - [位姿：RTK GPS, 激光位姿由 LIO-Mapping 估计，用于生成视差]
+  format: 所有传感器由与 GPS PPS 锁定的硬件触发打时间戳；标定用 Kalibr（事件相机借助 E2VID 重建图像）。
+  findings:
+  - 在 MVSEC 上训练的立体匹配模型在 DSEC 测试集上 D1 误差高达 85.9%，重新在 DSEC 上训练后约 10.9%。
+  - 夜间 D1 误差比白天高约 50%；夜间闪烁的灯光会产生大量事件。
+  tips: [更偏向事件视觉的立体匹配和光流，而不是完整的 SLAM 评测。]
+  first_try: 用官方基线在白天和夜间序列上分别算 D1 误差。
+  citation: 'Gehrig et al., DSEC: A Stereo Event Camera Dataset for Driving Scenarios, RA-L 2021'
+  paper: https://arxiv.org/abs/2103.06011
+figures_page: https://arxiv.org/abs/2103.06011
+figures:
+- src: images/dsec/01.png
+  caption: 采集套件：GPS、激光雷达、同步单片机、两台事件相机与两台彩色相机
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2103.06011/assets/imgs/pcds/synchronization_rebuttal.png
+- src: images/dsec/02.png
+  caption: 因特拉肯序列的事件相机输出
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2103.06011/assets/imgs/new_gt/interlaken_00_b_1574/events.png
+- src: images/dsec/03.png
+  caption: 同一时刻的彩色图像
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2103.06011/assets/imgs/new_gt/interlaken_00_b_1574/frame.png
+- src: images/dsec/04.png
+  caption: 叠加了激光生成的视差真值
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2103.06011/assets/imgs/new_gt/interlaken_00_b_1574/frame_gt_rgb.png

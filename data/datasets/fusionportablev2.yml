@@ -1,0 +1,68 @@
+name: FusionPortableV2
+year: 2025
+venue: IJRR
+directions: [fusion, novel]
+platform: multi
+platform_label: 手持、四足、无人车、汽车
+sensors: LiDAR、双目相机、双目事件相机、IMU、GNSS/INS、轮速 / 腿部运动学
+sensor_tags: [LiDAR, 相机, 事件相机, IMU, GNSS, 轮速]
+scenes: 建筑、校园、城区等 27 条序列，共 38.7 km
+ground_truth: 全站仪（手持、四足）/ RTK-INS（车辆）+ 彩色点云地图
+saturation: 2
+why: 同一套传感器装在四种平台上，最适合研究算法跨平台的泛化能力。
+url: https://fusionportable.github.io/dataset/fusionportable_v2
+institution: 香港科技大学（含广州校区）、伦敦大学学院、南方科技大学
+citations: 72
+detail:
+  tagline: 同一套传感器，四种平台
+  motivation: 现有数据集在平台和环境上缺乏可扩展性，限制了算法的泛化。FusionPortableV2 用同一套多传感器设备，覆盖不同平台、运动方式和环境。
+  rig: 手持设备、宇树 A1 四足机器人、阿克曼转向无人车和高速汽车。
+  sensors:
+  - [激光雷达, Ouster OS1-128, 10 Hz，内置 IMU 100 Hz]
+  - [双目相机, FLIR BFS-U3-31S4C, 全局快门，1024×768，20 Hz]
+  - [双目事件相机, DAVIS346, 346×240，内置 IMU]
+  - [IMU, STIM300, 战术级，200 Hz]
+  - [组合导航, 3DM-GQ7, 双天线 RTK GNSS/INS]
+  - [轮速 / 腿部, Omron 编码器（无人车）；关节、触地与运动学里程计（四足）, 约 100 Hz / 50 Hz]
+  scale:
+  - [序列, 27 条（手持 6、四足 5、无人车 8、汽车 8）]
+  - [时长, 约 2.5 小时]
+  - [路程, 38.7 km]
+  scenes: 实验室、草地、扶梯、地下停车场与隧道、校园、室内外切换、多层停车楼、下山道路、城市街道和高速公路等 12 类以上。
+  ground_truth:
+  - [手持与四足：Leica MS60 全站仪, 3 自由度，约 1 mm]
+  - [无人车与汽车：RTK-INS, 6 自由度，固定解约 1.4 cm]
+  - [真值地图：Leica RTC360 / BLK360, 彩色点云，平均配准误差 3.4 mm（汽车序列无地图）]
+  format: 7-Zip 压缩的 ROS bag；标定为 YAML；真值为 TUM 格式，地图为 PCD；Python SDK 和定位、建图评测脚本。
+  tips:
+  - 长距离采集中标定可能漂移，提供的值宜作为初值。
+  - 时间偏差：汽车序列双目之间小于 20 ms，其余小于 5 ms；事件相机与激光雷达最多约 15 ms。
+  - 两条无人车室内外切换序列缺少轮速数据；固定曝光让隧道画面很暗。
+  - 没有昼夜和季节变化，也没有无人机。
+  first_try: 同一算法分别在手持、四足和汽车序列上跑，比较初始化成功率与漂移。
+  citation: 'Wei et al., FusionPortableV2: A Unified Multi-Sensor Dataset for Generalized SLAM Across Diverse Platforms and Scalable Environments, IJRR 2025'
+  paper: https://arxiv.org/abs/2404.08563
+figures_page: https://fusionportable.github.io/dataset/fusionportable_v2
+figures:
+- src: https://ar5iv.labs.arxiv.org/html/2404.08563/assets/image/scenes/handheld.jpg
+  caption: 手持设备，以及草地、实验室、扶梯和地下隧道场景
+  source: 论文
+- src: images/fusionportablev2/02.jpg
+  caption: 四足机器人及其采集场景
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2404.08563/assets/image/scenes/legged.JPG
+- src: https://ar5iv.labs.arxiv.org/html/2404.08563/assets/image/scenes/minicar2.jpeg
+  caption: 无人车，以及停车场、车库和校园场景
+  source: 论文
+- src: images/fusionportablev2/04.jpeg
+  caption: 高速汽车，以及山路、城市道路、高速和隧道场景
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2404.08563/assets/image/scenes/vehicle2.jpeg
+- src: images/fusionportablev2/05.png
+  caption: 各平台的传感器配置
+  source: 官方主页
+  original: https://fusionportable.github.io/figure/dataset/fusionportable_v2/sensor_summary.png
+- src: images/fusionportablev2/06.gif
+  caption: 第三视角：四足机器人在地下停车场
+  source: 官方主页
+  original: https://fusionportable.github.io/figure/dataset/fusionportable_v2/thirdparty/thirdparty_legged_underground_00.gif

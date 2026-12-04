@@ -1,0 +1,94 @@
+- n: FAST-LIO
+  org: 港大 MaRS 实验室
+  gt: false
+  url: https://github.com/hku-mars/FAST_LIO
+  data: [avia_indoor_quick_shake_example1 / 2：室内快速晃动, avia_hku_main building_mapping：港大主楼室外建图]
+  sensor: Livox Avia
+  use: 快速晃动下的紧耦合 LIO，Livox 入门的第一个包。
+  note: iG-LIO 的说明提到，这批数据的加速度计不含重力常数（以 g 为单位），换其他框架跑时要打开加速度修正。
+  stars: 5363
+- n: FAST-LIVO
+  org: 港大 MaRS 实验室
+  gt: false
+  url: https://github.com/hku-mars/FAST-LIVO
+  data: [4 个 rosbag（OneDrive 下载）]
+  sensor: Livox Avia + 相机
+  use: 激光-惯性-视觉紧耦合的入门数据。
+  note: 相机与激光的时间偏差要在参数 delta_time 中设置。
+  stars: 1665
+- n: FAST-LIVO2
+  org: 港大 MaRS 实验室
+  gt: false
+  url: https://github.com/hku-mars/FAST-LIVO2
+  data: [Bright Screen Wall、HIT Graffiti Wall：激光严重退化, HKU Centennial Garden、SYSU 01 等建图序列]
+  sensor: Livox Avia + 针孔相机（硬件同步的手持设备，设计已开源为 LIV_handhold）
+  use: 激光退化时靠视觉补位、彩色点云高精度建图。
+  note: 论文的定量评测用的是 NTU VIRAL、Hilti'22 / '23 和 MARS-LVIG；自采数据主要用于极端场景演示和模块验证。
+  stars: 4938
+- n: R3LIVE
+  org: 港大 MaRS 实验室
+  gt: false
+  url: https://github.com/ziv-lin/r3live_dataset
+  data: [9 个 rosbag：港大、港科大校园与公园, 另附 Ouster OS2-64 示例包，只测 LIO 子系统]
+  sensor: Livox Avia + 相机
+  use: 激光退化和无纹理环境下的激光-视觉融合与着色建图。
+  note: 提供 Google Drive 与百度网盘两种下载。
+  stars: 2497
+- n: Point-LIO
+  org: 港大 MaRS 实验室
+  gt: false
+  url: https://github.com/hku-mars/Point-LIO
+  data: [racing_drone.bag：从高速运动状态开始, PULSAR.bag：自旋无人机，陀螺量程改为 17.5 rad/s]
+  sensor: Livox Avia（PULSAR 使用内置 IMU）
+  use: IMU 饱和与激烈运动，这在公开基准里很少见。
+  note: racing_drone 需在 avia.yaml 中设置 gravity_init 和 start_in_aggressive_motion；PULSAR 需设置 satu_gyro 为 17.5。
+  stars: 1398
+- n: DLIO
+  org: UCLA VECTR 实验室
+  gt: false
+  url: https://github.com/vectr-ucla/direct_lidar_inertial_odometry
+  data: [激烈运动数据：Ouster OS1-32，1 分 13 秒，1.2 GB, 较长室外轨迹：Ouster OSDome，4 分 21 秒，16.5 GB，树木很多]
+  sensor: Ouster OS1-32 / OSDome
+  use: 连续时间运动补偿在激烈运动下的效果。
+  note: 托管在 Proton Drive。
+  stars: 1067
+- n: LIO-SAM
+  org: Tixiao Shan 等
+  gt: false
+  url: https://github.com/TixiaoShan/LIO-SAM
+  data:
+  - Walking、Park（用于测试 GPS）、Garden：默认参数即可运行
+  - Rotation、Campus（大 / 小）：需改 IMU 话题和外参
+  - Rooftop（Ouster OS1-128）、Livox Horizon、KITTI raw 一段
+  sensor: 多种，按数据包而定
+  use: 因子图框架、GPS 因子与回环，入门因子图 SLAM 的常用材料。
+  note: README 提醒固态激光雷达在 LIO-SAM 上测试不多，Livox Horizon 包用的是外接 IMU。
+  stars: 4994
+- n: LVI-SAM
+  org: Tixiao Shan 等
+  gt: false
+  url: https://github.com/TixiaoShan/LVI-SAM
+  data: [论文中使用的数据包（Google Drive），有手持和 Jackal 机器人两种]
+  sensor: Velodyne VLP-16、FLIR BFS 相机、MicroStrain 3DM-GX5-25 IMU、Reach RS+ GPS
+  use: 激光-视觉-惯性因子图融合。
+  note: 图像为压缩格式；如果你的数据是原始图像，要注释掉启动文件里的解压缩一行。
+  stars: 1883
+- n: LeGO-LOAM
+  org: Stevens 理工 RFAL 实验室
+  gt: false
+  url: https://github.com/RobustFieldAutonomyLab/LeGO-LOAM
+  data: [Jackal 示例数据包, Stevens-VLP16-Dataset：Stevens 校园，2 万帧以上扫描，回环很多]
+  sensor: Velodyne VLP-16（Clearpath Jackal 无人车，10 Hz）
+  use: 地面优化的轻量级激光里程计与回环。
+  note: 不含 IMU 时也能运行，适合理解纯激光方法。
+  stars: 2773
+- n: COIN-LIO
+  org: ETH 苏黎世 ASL
+  gt: true
+  url: https://github.com/ethz-asl/COIN-LIO
+  data: [ENWIDE：5 类几何退化环境，平稳与剧烈运动各一条, 另提供 Newer College 序列的启动文件]
+  sensor: Ouster OS0-128 与其内置 IMU
+  use: 用激光强度信息补偿几何退化。
+  note: 这是少数带真值的框架配套数据（Leica 全站仪），已作为正式数据集收录。
+  open: ENWIDE
+  stars: 528

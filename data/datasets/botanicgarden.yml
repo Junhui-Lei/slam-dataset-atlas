@@ -1,0 +1,64 @@
+name: BotanicGarden
+year: 2024
+venue: RA-L
+directions: [robust]
+platform: ground
+platform_label: 全地形轮式机器人
+sensors: LiDAR、双目相机、IMU、轮速
+sensor_tags: [LiDAR, 相机, IMU, 轮速]
+scenes: 4.8 万 m² 植物园：密林、河岸、窄路、草地
+ground_truth: TLS 扫描地图 + 地图定位，0.6–2.3 cm
+saturation: 2
+why: 非结构化自然环境、GNSS 拒止、纹理单一，几乎没有规则的几何特征。
+url: https://github.com/robot-pesg/BotanicGarden
+institution: 上海交通大学、哈尔滨工业大学、根特大学、同济大学、中科院自动化所等
+citations: 96
+repo: robot-pesg/BotanicGarden
+stars: 319
+applications: [iG-LIO 提供启动文件]
+detail:
+  tagline: 没有直线和墙面的植物园
+  motivation: 导航数据集大多来自结构化的城市或室内。茂密的自然环境中植被遮挡 GNSS、纹理重复，却一直缺少高质量真值。
+  rig: AgileX Scout 全地形四驱机器人（1024 线编码器），工控机 + ROS Melodic 记录；相机、IMU 和激光硬件触发，轮速通过 PTP 同步。
+  sensors:
+  - [灰度双目, DALSA M1930, 1920×1200，40 Hz]
+  - [彩色双目, DALSA C1930, 1920×1200，40 Hz]
+  - [旋转式激光雷达, Velodyne VLP-16, 10 Hz]
+  - [固态激光雷达, Livox Avia, 10 Hz，内置 BMI088 IMU 200 Hz]
+  - [工业 IMU, Xsens MTi-680G, 400 Hz（未使用 GNSS）]
+  - [轮速, Scout, 200 Hz]
+  scale:
+  - [序列, 33 条（长短不一）]
+  - [路程, 约 17.1 km]
+  - [面积, 4.8 万 m² 以上]
+  scenes: 大学植物园中的密林、河岸、窄路、桥梁和草地，2022 年 10 月采集。
+  ground_truth:
+  - [Leica RTC360 扫描地图, 整体精度 11 mm]
+  - [用 VLP-16 在地图中定位得到位姿, Leica MS60 核验：普通区域 0.6 cm，密植区 2.3 cm]
+  format: 真值地图为 E57；语义标注为 LabelMe 格式（1181 张图像、27 类）；单条序列 13–83 GB。
+  tips: [多传感器融合在论文的测试中表现最好。, 回环很难：21 次视觉方法测试中只有 8 次检测到设计好的回环。, 大多数算法在 Z 轴方向误差明显。]
+  first_try: 挑一条密林序列，对比 VLP-16 和 Livox Avia 下 LIO 的 Z 向漂移。
+  citation: 'Liu et al., BotanicGarden: A High-Quality Dataset for Robot Navigation in Unstructured Natural Environments, RA-L 2024'
+  paper: https://arxiv.org/abs/2306.14137
+figures_page: https://github.com/robot-pesg/BotanicGarden
+figures:
+- src: images/botanicgarden/01.jpg
+  caption: 全地形轮式采集机器人
+  source: GitHub
+  original: https://github.com/robot-pesg/BotanicGarden/raw/main/pics/robot_pics/fig1-2.jpg
+- src: images/botanicgarden/02.png
+  caption: 植物园真值三维地图鸟瞰
+  source: GitHub
+  original: https://github.com/robot-pesg/BotanicGarden/raw/main/pics/bev_map/bev_whole.png
+- src: images/botanicgarden/03.png
+  caption: 全部序列轨迹
+  source: GitHub
+  original: https://github.com/robot-pesg/BotanicGarden/raw/main/pics/all_traj/all_traj.png
+- src: images/botanicgarden/04.jpg
+  caption: 相机示例图像
+  source: GitHub
+  original: https://github.com/robot-pesg/BotanicGarden/raw/main/pics/photo_pairs/cam/c_01.jpg
+- src: images/botanicgarden/05.png
+  caption: 对应的语义标注
+  source: GitHub
+  original: https://github.com/robot-pesg/BotanicGarden/raw/main/pics/photo_pairs/sem/s_01.png

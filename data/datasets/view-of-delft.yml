@@ -1,0 +1,41 @@
+name: View of Delft
+year: 2022
+venue: RA-L
+directions: [novel]
+platform: car
+platform_label: 汽车
+sensors: 4D雷达＋64线LiDAR＋相机（标准单目流）
+sensor_tags: [雷达, LiDAR, 相机]
+scenes: 代尔夫特城市交通
+ground_truth: RTK-GPS/IMU/轮速融合位姿；雷达已运动补偿，需防GT泄漏。
+saturation: 2
+why: 有自车参考位姿和连续clip，故不应仅因主任务是3D检测而排除；可构造雷达里程计评测。
+url: https://tudelft-iv.github.io/view-of-delft-dataset/
+institution: 代尔夫特理工大学
+citations: 462
+repo: tudelft-iv/view-of-delft-dataset
+stars: 387
+detail:
+  rig: Toyota Prius 2013道路研究车；荷兰代尔夫特城市交通。传感器：ZF FRGen21 3+1D雷达：三维空间位置 + Doppler径向速度，提供点云；Velodyne HDL-64 S3三维LiDAR；采集使用双目相机；标准同步frame说明为校正单目图像，不保证标准发布包包含完整双目对；RTK GPS、IMU和轮速的融合自车odometry输出；不等同于这些传感器原始观测均公开。
+  scale:
+  - [许可, 学术非商业]
+  - [获取, 官方2026-08-19迁至新申请/benchmark网站，旧Google表单已停用；须符合学术非商业资格；未逐包下载。]
+  ground_truth:
+  - [每帧提供map/odom/UTM到camera的自车位姿变换，来自RTK-GPS、IMU与轮速滤波融合。, 见使用注意]
+  tips:
+  - 官方主benchmark是检测/跟踪，里程计需自行定义连续clip、切分、误差协议。
+  - 雷达点云已补偿采样时刻与图像时刻的自车运动，3/5帧累积点云也用自车位姿变换。
+  - 直接评估原始里程计可能引入参考信息泄漏，应优先核对单帧原始速度字段与补偿流程。
+  - 官方主页对odometry频率写约100Hz、细节文档约30Hz，故不把频率当稳定统一参数。
+  - 融合自车位姿在本表归入参考，不计作独立原始传感器模态。
+  paper: https://intelligent-vehicles.org/wp-content/uploads/2022/02/palffy2022ral_view_of_delft.pdf
+figures_page: https://github.com/tudelft-iv/view-of-delft-dataset
+figures:
+- src: images/view-of-delft/01.png
+  caption: 相机、LiDAR、3+1D 雷达与标注叠加的示例帧
+  source: GitHub
+  original: https://github.com/tudelft-iv/view-of-delft-dataset/raw/main/docs/figures/example_frame_2.png
+- src: images/view-of-delft/02.png
+  caption: 采集车传感器配置
+  source: GitHub
+  original: https://github.com/tudelft-iv/view-of-delft-dataset/raw/main/docs/figures/Prius_sensor_setup_5.png

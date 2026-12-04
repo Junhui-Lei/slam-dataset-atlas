@@ -1,0 +1,51 @@
+name: SemanticKITTI
+year: 2019
+venue: ICCV
+directions: [semantic]
+platform: car
+platform_label: 汽车
+sensors: 64 线 LiDAR
+sensor_tags: [LiDAR]
+scenes: KITTI 里程计序列
+ground_truth: 逐点语义标注
+saturation: 1
+why: LiDAR 语义分割与语义 SLAM（如 SuMa++）的标准基准。
+url: http://www.semantic-kitti.org/
+institution: 波恩大学
+citations: 3208
+repo: PRBonn/semantic-kitti-api
+stars: 902
+applications: [SuMa++、RangeNet++ 等语义方法的标准基准]
+detail:
+  tagline: KITTI 的每一个点都有了类别
+  motivation: 自动驾驶需要细粒度的语义理解，但当时没有基于车载激光雷达的大规模逐点标注数据。SemanticKITTI 为 KITTI 里程计序列的完整 360° 点云做了稠密标注。
+  rig: 沿用 KITTI 的 Velodyne HDL-64E。
+  sensors:
+  - [激光雷达, Velodyne HDL-64E, 沿用 KITTI 里程计数据]
+  scale:
+  - [序列, KITTI 里程计全部 22 条（00–10 训练，11–21 测试）]
+  - [点云帧, 训练 23201 帧、测试 20351 帧]
+  - [类别, 28 类标注，25 类参与评测；6 类区分运动与静止]
+  scenes: 与 KITTI 相同；先用激光 SLAM 配准并闭环（INS 会导致地图不一致），再按 100 m × 100 m 的地块叠加标注，共 518 块、超过 1700 小时人工。
+  ground_truth:
+  - [逐点语义标签, 测试集标签不公开，在线评测]
+  metric: 三个任务：单帧语义分割（19 类 mIoU）、多帧分割（区分运动物体，25 类）和语义场景补全。
+  format: 每帧点云带坐标和反射强度，每个点一个标签；提供 Python API、评测指标和基线。
+  tips: [自行车、摩托车手、杆状物、树干等小类别准确率低，远处点云稀疏也会掉点。, 多帧任务的主要难点是区分运动与静止物体。]
+  first_try: 用官方 API 统计各序列的类别分布，再跑一个 RangeNet++ 基线。
+  citation: 'Behley et al., SemanticKITTI: A Dataset for Semantic Scene Understanding of LiDAR Sequences, ICCV 2019'
+  paper: https://arxiv.org/abs/1904.01416
+figures_page: https://arxiv.org/abs/1904.01416
+figures:
+- src: images/semantickitti/01.png
+  caption: 用 SLAM 位姿聚合的逐点语义标注
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/1904.01416/assets/images/teaser0.png
+- src: images/semantickitti/02.png
+  caption: 单帧标注与多帧叠加对比，可见运动车辆的拖尾
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/1904.01416/assets/single_vs_aggregated.png
+- src: images/semantickitti/03.png
+  caption: 语义场景补全：不完整输入与完整标注目标
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/1904.01416/assets/images/ssc_input_output_tr.png

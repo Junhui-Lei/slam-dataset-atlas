@@ -1,0 +1,45 @@
+name: KITTI-360
+year: 2022
+venue: TPAMI
+directions: [lio, semantic]
+platform: car
+platform_label: 汽车
+sensors: 双目＋双鱼眼、64线＋推扫激光、OXTS GPS/IMU
+sensor_tags: [相机, LiDAR, IMU, GNSS]
+scenes: 郊区城市道路，360°视场
+ground_truth: OXTS＋激光＋图像联合优化的位姿；与输入同源
+saturation: 1
+why: 可作为KITTI的升级版做车载VO/LO/VIO评测，并研究360°视场、鱼眼相机与语义辅助里程计。
+url: https://www.cvlibs.net/datasets/kitti-360/
+institution: 图宾根大学、马普智能系统研究所
+citations: 1288
+detail:
+  rig: 旅行车改装的道路采集车，德国卡尔斯鲁厄郊区，总里程约73.7 km。传感器：前向90°双目透视相机（基线60 cm）＋两侧各一台180°鱼眼相机；Velodyne HDL-64E三维LiDAR＋SICK LMS 200推扫式激光；OXTS GPS/IMU，2022-12-29另行公开同步与原始OXTS测量（含加速度、角速度）。
+  scale:
+  - [许可, 注册后学术使用]
+  - [获取, 官方入口，需注册并说明用途；未逐包下载。]
+  ground_truth:
+  - [官方车体位姿由大规模优化得到：以OXTS测量、激光扫描与多视图图像为输入，按GPS约束做SfM并加入LiDAR回环；并非直接由OXTS换算。, 见使用注意]
+  tips:
+  - 官方位姿来自使用同一批图像与激光的联合优化，评测视觉或激光里程计时需说明参考与输入同源。
+  - 并非所有帧都有位姿，需按官方说明插值。
+  - 与KITTI Odometry轨迹几乎不重叠，不能混用序列编号。
+  paper: https://arxiv.org/abs/2109.13410
+figures_page: https://www.cvlibs.net/datasets/kitti-360/
+figures:
+- src: images/kitti-360/01.jpg
+  caption: 采集车与传感器布置
+  source: 官网
+  original: https://www.cvlibs.net/datasets/kitti-360/images/sensors/car_3d.jpg
+- src: images/kitti-360/02.jpg
+  caption: 地理配准后的位姿叠加在 OpenStreetMap 上（论文图 2）
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2109.13410/assets/gfx/annotation/osm_zoom_lr.jpg
+- src: images/kitti-360/03.jpg
+  caption: 3D 语义标注示例
+  source: 官网
+  original: https://www.cvlibs.net/datasets/kitti-360/images/example/3d/semantic/02400.jpg
+- src: images/kitti-360/04.jpg
+  caption: 2D 语义标注示例
+  source: 官网
+  original: https://www.cvlibs.net/datasets/kitti-360/images/example/2d/semantic/0000002161.jpg

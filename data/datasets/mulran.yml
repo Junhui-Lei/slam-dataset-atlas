@@ -1,0 +1,41 @@
+name: MulRan
+year: 2020
+venue: ICRA
+directions: [longterm, novel]
+platform: car
+platform_label: 汽车
+sensors: 64 线 LiDAR、Navtech 雷达、GPS
+sensor_tags: [LiDAR, 雷达, GNSS]
+scenes: 韩国大田、世宗，跨月重复采集
+ground_truth: GPS 与 LiDAR 配准优化的基线轨迹
+saturation: 1
+why: LiDAR 与雷达地点识别的标准基准，Scan Context 系列方法常用。
+url: https://sites.google.com/view/mulran-pr
+institution: 韩国科学技术院（KAIST）
+citations: 429
+applications: [KISS-ICP 论文评测, Scan Context 系列地点识别]
+detail:
+  tagline: 激光与雷达地点识别的标准考场
+  motivation: 面向城市地点识别，同时提供激光雷达和旋转雷达数据，并给出 6D 基线轨迹作为地点识别真值。
+  rig: 汽车，Ouster 激光雷达装在雷达前方。
+  sensors:
+  - [3D 激光雷达, Ouster OS1-64, 64 线，10 Hz；被后方雷达遮挡，水平视场约 290°]
+  - [旋转雷达, Navtech CIR204-H, 提供原始 1D 强度数组和 360° 极坐标图像]
+  - [GNSS, 消费级接收机, '']
+  - [IMU, Xsens, xsens_imu.csv]
+  scale:
+  - [路线, DCC、KAIST、Riverside、Sejong 四条，每条多次采集]
+  - [体量, 约 148.9 GB]
+  scenes: 韩国大田和世宗；Sejong 路线明显更长，对里程计更有挑战；Riverside 有大量结构相似的桥梁路段。
+  ground_truth:
+  - [6D 基线轨迹（global_pose.csv）, 用于地点识别的真值]
+  format: 每条序列一个文件夹：Ouster 点云 .bin、global_pose.csv、gps.csv、xsens_imu.csv 和雷达时间戳等。许可为 CC BY-NC-SA 4.0。
+  tips: [每条序列需要单独填 Google 表单申请。, 部分路线与 HeLiPR 相隔约 4 年重合，可以做跨年份、跨传感器的地点识别。]
+  first_try: 在 DCC 和 Riverside 上跑 Scan Context，统计 Recall@1。
+  citation: 'Kim et al., MulRan: Multimodal Range Dataset for Urban Place Recognition, ICRA 2020'
+  paper: https://gisbi-kim.github.io/publications/gkim-2020-icra.pdf
+figures_page: https://sites.google.com/view/mulran-pr
+figures:
+- src: https://sites.google.com/sitesv-images-rt/AMxu72tCCa0pOB1aPDALCwlEeW3KABGfReP67cjhbNibyUP-I6IvkzVKXDa1zx4IuElkECevuyTH_OcbO7_B9XlBQ3OHyZcvlhfVBDC2Ft5lqLEMjj9UYGcolk_EtBCCh_ZLM_vCGqEbNeLSSgqCnjFAUPE5EVuFzgxJUIzLRHLZNHhWCvB6aKfXR4d02iuXYN4lvd_QyckUnSW4FcZlE_k=w1280
+  caption: 官网主图
+  source: 官方主页

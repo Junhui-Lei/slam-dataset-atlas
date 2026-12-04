@@ -1,0 +1,72 @@
+name: WHU-Helmet
+year: 2023
+venue: IEEE TGRS
+directions: [lio, robust]
+platform: hand
+platform_label: 头戴式头盔
+sensors: Livox Mid-70 或 Livox Avia（按序列）、IMU、全局快门相机；另有参考用光纤 IMU
+sensor_tags: [LiDAR, IMU, 相机]
+scenes: 森林、山地、地下（隧道、停车场、地铁）、基础设施、历史建筑、路边（校园、街道、商场）
+ground_truth: 参考光纤 IMU + 渐进式轨迹校正后处理，人工测量特征点检核
+saturation: 2
+why: 首个大规模头盔激光扫描数据集：头部运动剧烈、Livox 视场小、GNSS 拒止场景多，对 LIO 很有挑战；仓库直接提供 FAST-LIO2 配置，上手快。
+url: https://github.com/kafeiyin00/WHU-HelmetDataset
+institution: 武汉大学（测绘遥感信息工程国家重点实验室）、南洋理工大学
+citations: 97
+repo: kafeiyin00/WHU-HelmetDataset
+stars: 229
+applications: [官方对比 FAST-LIO、LIO-Livox、LOAM-Livox、MULLS]
+detail:
+  tagline: 戴在头上的激光雷达
+  motivation: 大范围 GNSS 拒止环境的实时三维建图，对森林资源调查、灾害应急和地下设施维护都很重要。头盔激光扫描的朝向与人的视线一致，“所见即所得”；但头部运动剧烈、激光视场小、环境中又有大量对称重复的结构，现有 SLAM 很难应对。作者为此构建了首个覆盖森林、山地、地下空间等多种 GNSS 拒止场景的大规模头盔激光扫描数据集。
+  rig: 头戴式系统，另有一个加装参考光纤 IMU 的版本，用于生成真值。团队早期介绍该系统的论文提到，它主要由 GNSS 接收机（可选）、IMU、激光扫描仪和全局快门相机组成。
+  sensors:
+  - [激光雷达, Livox Mid-70 / Livox Avia, 按序列不同，均为非重复扫描、小视场]
+  - [IMU, 头盔内置, 型号与频率见论文]
+  - [相机, 全局快门相机, 提供相机内参与激光-相机外参]
+  - [参考 IMU, 光纤陀螺 IMU, 高精度，用于生成真值]
+  scale:
+  - [场景, 6 类，共 11 段数据]
+  - [采集时间, 2021 年 11–12 月]
+  scenes: 森林、山地、地下（隧道、停车场、地铁）、基础设施、历史建筑（图书馆、民居）、路边（校园、街道、商场）。
+  ground_truth:
+  - [参考光纤 IMU + 渐进式轨迹校正（PTC）多源融合后处理, 用来克服扫描匹配退化和非刚性畸变；沿轨迹用人工测量的特征点控制和检核精度]
+  format: ROS bag，多数为分卷 7z 压缩，托管在南洋理工数据仓库，另有百度网盘镜像；真值放在百度网盘。标定文件包括激光-IMU 外参（用 AFLI-Calib 标定）、相机内参和激光-相机外参。
+  tips:
+  - 播放前要先用仓库里的 rosbag_edit 工具预处理 bag，官方特别标注了这一步。
+  - 仓库提供 FAST-LIO2 配置文件，可以直接复现。
+  - 官方用 evo 评测 APE / RPE 的平移和角度误差，对比了 FAST-LIO、LIO-Livox、LOAM-Livox 和 MULLS。
+  - GEODE 论文的对比表把 WHU-Helmet 地下序列的真值来源归为 SLAM，做精度对比时要留意每段数据的真值生成方式。
+  first_try: 先跑 5.1 图书馆（单个 bag，不用解压），再挑战 3.3 地铁和 1 森林。
+  citation: 'Li et al., WHU-Helmet: A helmet-based multi-sensor SLAM dataset for the evaluation of real-time 3D mapping in large-scale GNSS-denied environments, IEEE TGRS 2023'
+  paper: https://doi.org/10.1109/TGRS.2023.3275307
+figures_page: https://github.com/kafeiyin00/WHU-HelmetDataset
+figures:
+- src: images/whu-helmet/01.png
+  caption: 头盔机械结构：(a) 头戴系统；(b) 加装参考光纤 IMU 的版本
+  source: GitHub
+  original: https://user-images.githubusercontent.com/52630624/229660634-67254e65-dd60-4ed4-bc42-d0b896cfe5c8.png
+- src: images/whu-helmet/02.png
+  caption: 森林场景（README 2.1 节配图）
+  source: GitHub
+  original: https://user-images.githubusercontent.com/52630624/229661132-b2f69659-47d2-4a15-85f2-8bad25b7edf6.png
+- src: images/whu-helmet/03.png
+  caption: 山地场景（README 2.2 节配图）
+  source: GitHub
+  original: https://user-images.githubusercontent.com/52630624/229661157-c8d47a0c-deee-4c66-a616-f0df8d261f08.png
+- src: images/whu-helmet/04.png
+  caption: 地下场景（README 2.3 节配图）
+  source: GitHub
+  original: https://user-images.githubusercontent.com/52630624/229661197-8c3d84d6-1174-4b79-8382-8809972fe070.png
+- src: images/whu-helmet/05.png
+  caption: 历史建筑场景（README 2.5 节配图）
+  source: GitHub
+  original: https://user-images.githubusercontent.com/52630624/229661281-ec456620-8a16-40c0-adea-c496c41b8be0.png
+- src: images/whu-helmet/06.png
+  caption: 路边场景（README 2.6 节配图）
+  source: GitHub
+  original: https://user-images.githubusercontent.com/52630624/229661320-a8e3a589-ec62-480c-89c1-bf54cd8778d7.png
+- src: images/whu-helmet/07.png
+  caption: 头盔系统涉及的各坐标系
+  source: GitHub
+  original: https://user-images.githubusercontent.com/52630624/229660876-3a5f2655-56f1-4bcf-93ca-6f520a5871c6.png

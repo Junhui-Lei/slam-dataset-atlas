@@ -1,0 +1,60 @@
+name: S3E
+year: 2024
+venue: arXiv
+directions: [longterm]
+platform: multi
+platform_label: 3 台无人车
+sensors: 360° LiDAR、双目、IMU、UWB 相对测距
+sensor_tags: [LiDAR, 相机, IMU, UWB]
+scenes: 13 条室外、5 条室内序列，四种协同轨迹模式
+ground_truth: 双天线 RTK（室外）/ 动捕起止点（室内）
+saturation: 2
+why: 专为协同 SLAM 设计，按作者说法是首个包含机器人间 UWB 相对距离的数据集。
+url: https://github.com/PengYu-Team/S3E
+institution: 中山大学、华南农业大学、香港科技大学（含广州校区）
+citations: 76
+repo: PengYu-Team/S3E
+stars: 15
+detail:
+  tagline: 三台车怎样一起建图
+  motivation: 已有协同 SLAM 数据大多只有一种协作方式、重叠区域很大，低重叠场景缺乏测试。S3E 设计了多种多机轨迹模式。
+  rig: 三台基于 AgileX Scout Mini 的无人车（Alpha、Bob、Carol）；v2.0 加宽底盘以安装高精度真值系统和 UWB。
+  sensors:
+  - [激光雷达, 16 线 3D 激光, 10 Hz]
+  - [相机, 彩色相机 × 2, 1224×1024，10 Hz]
+  - [IMU, 9 轴, 100 Hz]
+  - [UWB, 机器人间相对测距, 50 Hz]
+  - [RTK / 组合导航, 双天线 RTK（v1.0，1 Hz）/ GNSS-INS（v2.0）, '']
+  scale:
+  - [序列, 18 条（13 室外、5 室内）]
+  - [时长, 475.2 分钟]
+  - [路程, 28.1 km 以上]
+  - [体量, 263.2 GB]
+  scenes: 四种轨迹模式：同心圆（一直靠近，内外回环都有）、相交圆（各管一片，只在交点共享）、交汇曲线（分头出发、途中相遇，只有机间回环）、射线（独立探索、终点汇合，只有机间回环）。
+  ground_truth:
+  - [室外：双天线 RTK（v2.0 与 IMU 后处理融合）, 厘米级，隧道等 GNSS 中断处仍可用]
+  - [室内实验室：17 台相机动捕, 只记录起点和终点]
+  format: ROS2 bag（.db3）+ metadata.yaml；标定为 YAML；真值为每台车一个 txt（UTM 坐标）。
+  findings: [协同 SLAM 能检测到机间回环时效果更好，但在部分序列中检测困难。, 低重叠区域的漂移抑制仍是主要难题。, 给 CoLRIO 加入 UWB 后，不同序列结果有好有坏，并非一致提升。]
+  tips: [只有射线和交汇曲线模式没有单机内回环，最能检验机间回环。]
+  first_try: 选一条射线模式序列，先各自跑单机 LIO，再跑协同 SLAM 看终点对齐误差。
+  citation: 'Feng et al., S3E: A Multi-Robot Multimodal Dataset for Collaborative SLAM, arXiv 2022–2024'
+  paper: https://arxiv.org/abs/2210.13723
+figures_page: https://pengyu-team.github.io/S3E/
+figures:
+- src: images/s3e/01.jpg
+  caption: 三台无人车组成的车队
+  source: 官方主页
+  original: https://pengyu-team.github.io/S3E/static/images/ugv-team.jpg
+- src: images/s3e/02.jpg
+  caption: 四种协同轨迹模式：同心圆、相交圆、交汇曲线、射线
+  source: 官方主页
+  original: https://pengyu-team.github.io/S3E/static/images/trajectory.jpg
+- src: images/s3e/03.png
+  caption: 平台传感器布置与坐标系
+  source: 官方主页
+  original: https://pengyu-team.github.io/S3E/static/images/layout.png
+- src: images/s3e/04.jpg
+  caption: 室外数据示例
+  source: 官方主页
+  original: https://pengyu-team.github.io/S3E/static/images/sunyatsen1.jpg

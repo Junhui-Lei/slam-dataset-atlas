@@ -1,0 +1,40 @@
+name: PennCOSYVIO
+year: 2017
+venue: ICRA
+directions: [vis]
+platform: hand
+platform_label: 手持多传感器架
+sensors: 多路彩色/灰度相机＋3套IMU
+sensor_tags: [相机, IMU]
+scenes: 室内外切换与光照变化
+ground_truth: 公开AprilTag定位位姿，约10cm位置精度
+saturation: 1
+why: 针对手持VIO在光照变化、室内外切换和不同移动速度下的评测。
+url: https://daniilidis-group.github.io/penncosyvio/
+institution: 宾夕法尼亚大学
+citations: 118
+detail:
+  rig: 人工携带多传感器架，穿行宾夕法尼亚大学Singh Center室外与室内。传感器：公开输入包括3路GoPro彩色视频、Skybotix双目灰度VI-Sensor及其200Hz IMU、两台Google Tango的图像与惯性数据；官网总述7路相机和3套IMU。
+  scale:
+  - [获取, 官方入口；未逐包下载核验]
+  ground_truth:
+  - [利用沿路径布设的AprilTag进行光学定位，官网描述约10cm位置精度；公开带时间戳的机架6DoF pose.txt参考轨迹与评测程序。, 见使用注意]
+  tips: [轨迹参考来自可见AprilTag的视觉定位，不应称为全程高精度外部动捕。, 官网传感器总述提到4台GoPro，但数据说明列出C1/C2/C3三路，表中以实际提供的数据通道为准。]
+figures_page: https://daniilidis-group.github.io/penncosyvio/
+figures:
+- src: images/penncosyvio/01.jpg
+  caption: 采集用的传感器架
+  source: 官网
+  original: https://daniilidis-group.github.io/penncosyvio/pics/rig.jpg
+- src: images/penncosyvio/02.jpg
+  caption: Singh Center 室外段
+  source: 官网
+  original: https://daniilidis-group.github.io/penncosyvio/pics/singh_outdoors_gopro.jpg
+- src: images/penncosyvio/03.jpg
+  caption: Singh Center 室内段
+  source: 官网
+  original: https://daniilidis-group.github.io/penncosyvio/pics/singh_indoors_tango_rgb.jpg
+- src: images/penncosyvio/04.jpg
+  caption: AS 序列轨迹
+  source: 官网
+  original: https://daniilidis-group.github.io/penncosyvio/pics/sequence_as.jpg

@@ -1,0 +1,33 @@
+name: ADVIO
+year: 2018
+venue: ECCV
+directions: [vis, fusion]
+platform: hand
+platform_label: 行人手持手机架
+sensors: RGB＋IMU/磁力计＋气压计
+sensor_tags: [相机, IMU, 气压 / 高度计]
+scenes: 商场、地铁、多楼层与电梯
+ground_truth: 公开100Hz位姿；由IMU与人工位置固定点计算
+saturation: 1
+why: 面向消费级手机传感器的VIO，尤其行人、多楼层、电梯/扶梯和真实公共空间。
+url: https://github.com/AaltoVision/ADVIO
+institution: 阿尔托大学等
+citations: 109
+repo: AaltoVision/ADVIO
+stars: 276
+detail:
+  rig: 行人手持多设备采集架：iPhone 6s、Google Pixel和Google Tango；商场、地铁、办公室与室外。传感器：iPhone单目RGB视频（60fps）、加速度计/陀螺仪/磁力计（100Hz）、气压计和平台位置；附Tango鱼眼视频/点云及ARKit、ARCore、Tango估计轨迹。
+  scale:
+  - [序列, 23条]
+  - [许可, CC BY-NC 4.0]
+  - [获取, 官方入口；未逐包下载核验]
+  ground_truth:
+  - [公开100Hz六自由度参考轨迹，由原始IMU与人工标注的位置固定点、楼层平面图约束计算；同时提供fixpoints.csv。, 见使用注意]
+  tips: [GT为受人工位置约束的惯性轨迹，不是独立光学动捕。, ARKit/ARCore/Tango轨迹为对比结果，不应冒充GT。, 数据CC BY-NC 4.0。]
+  paper: https://openaccess.thecvf.com/content_ECCV_2018/papers/Santiago_Cortes_ADVIO_An_Authentic_ECCV_2018_paper.pdf
+figures_page: https://github.com/AaltoVision/ADVIO
+figures:
+- src: images/advio/01.png
+  caption: 采集装置
+  source: GitHub
+  original: https://github.com/AaltoVision/ADVIO/raw/master/setup.png

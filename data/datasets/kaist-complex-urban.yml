@@ -1,0 +1,47 @@
+name: KAIST Complex Urban
+year: 2019
+venue: IJRR
+directions: [fusion, lio]
+platform: car
+platform_label: 汽车
+sensors: 2 × 16 线 LiDAR、2D LiDAR、双目、IMU、光纤陀螺、VRS-GPS、轮速
+sensor_tags: [LiDAR, 相机, IMU, GNSS, 轮速, 气压 / 高度计]
+scenes: 韩国城市高楼区与地下停车场
+ground_truth: VRS-GPS、光纤陀螺与 SLAM 融合
+saturation: 1
+why: 城市峡谷里 GNSS 质量差，适合研究多源融合与轮速约束。
+url: https://sites.google.com/view/complex-urban-dataset
+institution: 韩国科学技术院（KAIST）
+citations: 361
+detail:
+  tagline: 高楼林立处的多级传感器
+  motivation: 市中心的高楼、复杂建筑和大量移动物体让 GPS 不可靠、真值也难获取。数据集用不同精度等级的传感器组合，覆盖这类复杂城市环境。
+  rig: 汽车，两台 16 线激光雷达向两侧倾斜安装，以获得最大覆盖。
+  sensors:
+  - [3D 激光雷达, Velodyne VLP-16 × 2, 10 Hz，100 m]
+  - [2D 激光, SICK × 2（后向、中部）, '']
+  - [双目相机, 彩色双目, '']
+  - [GPS, U-Blox EVK-7P, 10 Hz]
+  - [高精度定位, VRS-RTK GPS、三轴光纤陀螺、轮速编码器 × 2, 主要用于生成真值]
+  - [其他, 消费级 IMU、高度计, '']
+  scale:
+  - [场景, 都市区、复杂建筑群、居民区、高速路等]
+  scenes: 韩国多个城市的高楼区、居民区和地下停车场，GPS 接收率差异很大。
+  ground_truth:
+  - [SLAM 结合 VRS-GPS、光纤陀螺和轮速得到的基线轨迹, 官方提醒：基线轨迹依赖 SLAM，不宜直接作为建图或定位基准的真值]
+  format: 传感器数据按文件夹存放，每帧点云为浮点二进制、以时间戳命名；encoder.csv 存轮速脉冲，altitude.csv 存高度计读数。
+  tips: [含高度计数据，可以用于研究高度方向的辅助约束。, 评测时注意官方对基线轨迹作为真值的提醒。]
+  first_try: 选一条高楼区序列，对比纯 LiDAR 与加入轮速、GPS 后的轨迹。
+  citation: Jeong et al., Complex urban dataset with multi-level sensors from highly diverse urban environments, IJRR 2019
+  paper: https://arxiv.org/abs/1803.06121
+figures_page: https://sites.google.com/view/complex-urban-dataset/system
+figures:
+- src: https://sites.google.com/sitesv-images-rt/APXyLQcVj1NmWvDGQK4AaetObBA_CuIwrQ1rmzr7ne9LwZEPVg2hmEgWvUgfAdetIoJIbzyi7rABVKTWK0TQ8qOX6hAyitLcr4qTbMrurOan62UUdS8XhD020GsJKZOUfYkyNAZvV6zcqks8q2bNWxoTZ85IuYgAQtNVYIKCER5U0rDRnGjzUqgrLjPXUjqQ6Of-mx4jon_fiJ86XJCp4UWVWl4GRxNTKHU2AcwQGV42zqU=w1280
+  caption: 城市环境中的 GPS 接收情况：越黄卫星越多，越红越少
+  source: 官方主页
+- src: https://sites.google.com/sitesv-images-rt/APXyLQfCpd2GoqmCY2iXIryVofsWv7ghLyN2Q5Y9A79_Lpbxr3wZWyTG9GaaXcZU9uj3nLP9v1begWSkQGtBZfn0htCucsnLw6fJg7W65OBIbte-4SopZDj6PBlI-HyRie0YffPE2Wpj0Iaht_W1qQhT2gfJI98Eb-F9eJBSMSeaCLFGMlKdNMkmZKmj6X2AFJ_Hko7QpxTfof_n-gAnGLOYAy-Nrmy_jA7oHpKDu1yk6Zo=w1280
+  caption: 传感器系统
+  source: 官方主页
+- src: https://sites.google.com/sitesv-images-rt/APXyLQep5KANf2ajz_JolLIwrWMM8pc-iK4J8WU4Nu4-WXdPNlwKQIYlZRGExzQKHOHpDpFecMUL5iEEA-9t-r_tNs0dK7dMrppUE1K5LST2YUpwBjegCMnxwRqdtN0w0bnxfk_77dopvPzpgUuFUkuAuuHKdLuYQd8sQRW6agvJAJINhraq918JoivL8YTugZRPQ8AAPzWn-1nxhM6ZPpFQ4YmFoyiTh6sfqjUInVNNQYY=w1280
+  caption: 车体坐标系下的点云：左右 3D 激光与后向 2D 激光（外参标定）
+  source: 官方主页

@@ -1,0 +1,52 @@
+name: ScanNet++
+year: 2023
+venue: ICCV
+directions: [neural, semantic]
+platform: hand
+platform_label: 手持扫描
+sensors: 激光扫描仪、单反相机、iPhone RGB-D
+sensor_tags: [RGB-D, 相机]
+scenes: 460 个真实室内场景
+ground_truth: 高精度激光扫描几何 + 语义标注
+saturation: 2
+why: 真实数据、几何精度高，越来越多 3DGS SLAM 用它替代 Replica。
+url: https://scannetpp.mlsg.cit.tum.de/scannetpp/
+institution: 慕尼黑工业大学（TUM）
+citations: 1206
+repo: scannetpp/scannetpp
+stars: 419
+applications: [新视角合成与 3D 语义基准]
+detail:
+  tagline: 激光级几何 + 单反级图像的真实室内
+  motivation: 已有室内数据很少同时提供高质量和消费级的颜色与几何。ScanNet++ 把两者配对，面向新视角合成和细粒度语义理解。
+  rig: 激光扫描仪、单反和 iPhone 同场景采集。
+  sensors:
+  - [激光扫描仪, Faro Focus Premium, 点间距约 0.9 mm，每站约 4000 万点]
+  - [单反, Sony Alpha 7 IV + 鱼眼, 3300 万像素，固定白平衡和曝光]
+  - [手机, iPhone 13 Pro, RGB 1920×1440、LiDAR 深度 256×192，60 FPS]
+  scale:
+  - [场景, 460 个（约 1.5 万 m²）]
+  - [图像, 约 28 万张单反照片、370 万帧以上 iPhone RGB-D]
+  scenes: 真实室内场景，划分为训练 360、验证 50、测试 50。
+  ground_truth:
+  - [激光扫描几何, 亚毫米级]
+  - [语义, 网格上的稠密语义与实例标签，开放词汇，超过 1000 类]
+  metric: 新视角合成（PSNR / SSIM / LPIPS，测试视角独立于训练轨迹）和 3D 语义 / 实例分割；测试集标签不公开。
+  tips: [iPhone 数据有运动模糊和自动曝光变化，新视角合成更难。, 固定曝光的单反会让光源过曝、暗处欠曝。, 越来越多 3DGS SLAM 用它的 iPhone 序列替代 Replica。]
+  first_try: 挑一个场景的 iPhone 序列跑 3DGS SLAM，用单反图像评估渲染质量。
+  citation: 'Yeshwanth et al., ScanNet++: A High-Fidelity Dataset of 3D Indoor Scenes, ICCV 2023'
+  paper: https://arxiv.org/abs/2308.11417
+figures_page: https://scannetpp.mlsg.cit.tum.de/scannetpp/
+figures:
+- src: images/scannetpp/01.jpg
+  caption: 官网主图
+  source: 官方主页
+  original: https://scannetpp.mlsg.cit.tum.de/scannetpp/static/images/teaser.jpg
+- src: images/scannetpp/02.jpg
+  caption: 新视角合成基准
+  source: 官方主页
+  original: https://scannetpp.mlsg.cit.tum.de/scannetpp/static/images/nvs.jpg
+- src: images/scannetpp/03.jpg
+  caption: 三维语义理解基准
+  source: 官方主页
+  original: https://scannetpp.mlsg.cit.tum.de/scannetpp/static/images/semantic.jpg

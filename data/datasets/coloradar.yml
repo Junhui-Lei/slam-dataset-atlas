@@ -1,0 +1,44 @@
+name: ColoRadar
+year: 2022
+venue: IJRR
+directions: [novel]
+platform: hand
+platform_label: 手持 / 长板
+sensors: 双毫米波FMCW雷达＋64线LiDAR＋IMU
+sensor_tags: [雷达, LiDAR, IMU]
+scenes: 室内、室外与矿井
+ground_truth: LiDAR/IMU/回环优化参考；仅ASPEN子集另有Vicon。
+saturation: 2
+why: 明确为6DoF雷达状态估计与建图设计，可研究雷达信号处理、RO及RIO。
+url: https://arpg.colorado.edu/coloradar/
+institution: 科罗拉多大学博尔德分校 ARPG
+citations: 133
+detail:
+  rig: 手持多传感器rig；Boulder Creek Path高速longboard序列；室内、室外、矿井。传感器：TI MMWCAS-RF-EVM级联成像雷达 + AWR1843BOOST-EVM单芯片雷达；雷达ADC原始采样、距离–方位–仰角热图及Doppler信息；单芯片另有目标点云；Ouster OS1-64三维LiDAR；Lord MicroStrain 3DM-GX5-25 IMU。
+  scale:
+  - [序列, 52条]
+  - [获取, 官方SharePoint下载入口仍列出；未逐包下载。]
+  ground_truth:
+  - [各段LiDAR+IMU+回环的全局优化位姿图参考；ASPEN实验室子集另提供Vicon动捕位姿。, 见使用注意]
+  tips:
+  - 大部分参考位姿由LiDAR/IMU推算，不能把全部52段写为独立动捕GT。
+  - 原版不含RGB-D相机。
+  - RGB-D属于ColoRadar+。
+  - 原始ADC、热图、目标点云是不同处理层级，不应统一称为稠密4D点云。
+  paper: https://arxiv.org/abs/2103.04510
+figures_page: https://ar5iv.labs.arxiv.org/html/2103.04510
+figures:
+- src: https://ar5iv.labs.arxiv.org/html/2103.04510/assets/figures/cascade_rig_annotated.png
+  caption: 采集用的传感器架（论文图 1）
+  source: 论文
+- src: images/coloradar/02.png
+  caption: 单天线一帧数据的距离–多普勒图（论文图 2）
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2103.04510/assets/figures/range_doppler_plot.png
+- src: https://ar5iv.labs.arxiv.org/html/2103.04510/assets/figures/ec_hallways.jpg
+  caption: 采集环境示例：楼内走廊（论文图 6）
+  source: 论文
+- src: images/coloradar/04.jpg
+  caption: 采集环境示例：地下矿道（论文图 6）
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2103.04510/assets/figures/edgar3.jpg

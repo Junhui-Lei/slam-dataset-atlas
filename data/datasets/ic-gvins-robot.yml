@@ -1,0 +1,45 @@
+name: IC-GVINS Robot
+year: 2022
+venue: RA-L
+directions: [fusion]
+platform: ground
+platform_label: 轮式机器人
+sensors: 单目相机＋ADIS16465 IMU＋GNSS-RTK位置解
+sensor_tags: [相机, IMU, GNSS]
+scenes: 校园、建筑遮挡、窄通道与动态交通
+ground_truth: 导航级GNSS/INS参考；失锁区间及下载包覆盖需按序列核对
+saturation: 1
+why: 比较VIO与GNSS辅助视觉惯性导航在树木、建筑遮挡、窄通道及动态交通下的鲁棒性。
+url: https://github.com/i2Nav-WHU/IC-GVINS#33-ic-gvins-robot-dataset
+institution: 武汉大学 i2Nav 团队
+citations: 149
+repo: i2Nav-WHU/IC-GVINS
+stars: 698
+detail:
+  rig: 轮式地面机器人；自采campus与building两条校园路线。传感器：单目全局快门相机（Allied Vision Mako-G131，20Hz）、工业级ADIS16465 IMU（200Hz）和GNSS-RTK位置解（1Hz）；ROS接口分别为Image、Imu、NavSatFix。
+  scale:
+  - [序列, 2条：campus 1337m / 950s；building 2560m / 1820s]
+  - [获取, 官方提供campus与building百度网盘下载及评测脚本；未逐包下载。]
+  ground_truth:
+  - [论文使用导航级GNSS/INS组合系统作为位姿参考；官方提供TUM轨迹评测脚本。, 官方发布campus与building两条；有效参考区间应结合各序列文件与GNSS状态核对。]
+  tips:
+  - 公开接口为GNSS位置解，不是伪距/载波原始观测。
+  - IMU轴向为前右下，须使用对应外参。
+  - GNSS失锁时不能将标称参考精度套用到整段。
+  - 自采两条与2025年i2Nav-Robot是不同数据。
+  - 同仓库的KAIST urban38/39归属Complex Urban，不重复计数。
+  paper: https://arxiv.org/abs/2204.04962
+figures_page: https://github.com/i2Nav-WHU/IC-GVINS
+figures:
+- src: images/ic-gvins-robot/01.png
+  caption: IC-GVINS 系统框架
+  source: GitHub
+  original: https://github.com/i2Nav-WHU/IC-GVINS/raw/main/resources/overview.png
+- src: images/ic-gvins-robot/02.png
+  caption: 机器人数据集 campus 序列
+  source: GitHub
+  original: https://github.com/i2Nav-WHU/IC-GVINS/raw/main/resources/dataset/campus.png
+- src: images/ic-gvins-robot/03.png
+  caption: 机器人数据集 building 序列
+  source: GitHub
+  original: https://github.com/i2Nav-WHU/IC-GVINS/raw/main/resources/dataset/building.png

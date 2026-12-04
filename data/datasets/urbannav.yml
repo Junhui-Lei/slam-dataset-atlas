@@ -1,0 +1,64 @@
+name: UrbanNav
+year: 2021
+venue: ION GNSS+
+directions: [fusion]
+platform: car
+platform_label: 汽车 / 手持
+sensors: 多接收机 GNSS 原始观测、LiDAR、相机、IMU
+sensor_tags: [GNSS, LiDAR, 相机, IMU]
+scenes: 香港与东京的城市峡谷
+ground_truth: NovAtel SPAN-CPT RTK/INS
+saturation: 2
+why: 专为城市 GNSS 定位设计，原始观测齐全，适合 GNSS 与 LiDAR / 视觉的紧耦合。
+url: https://github.com/IPNL-POLYU/UrbanNavDataset
+institution: 香港理工大学
+citations: 169 + 130
+citations_note: ION GNSS+ 2021 论文 + 2023 年期刊版
+repo: IPNL-POLYU/UrbanNavDataset
+stars: 643
+applications: [iG-LIO 提供 ULHK 序列启动文件]
+detail:
+  tagline: 城市峡谷 GNSS 定位的试金石
+  motivation: 专为城市环境中的 GNSS 定位与多传感器融合设计，提供多台接收机的原始观测，覆盖从轻度到极端密集的城市峡谷。
+  rig: 香港数据用本田 Fit，东京数据用丰田 Rush。
+  sensors:
+  - [GNSS（香港）, u-blox ZED-F9P × 2、EVK-M8T、NovAtel Flexpak6, 1 Hz 原始观测]
+  - [GNSS（东京）, u-blox F9P（5 Hz）、Trimble NetR9（10 Hz）, '']
+  - [3D 激光雷达, Velodyne HDL-32E（香港）/ VLP-32C（东京）, 10 Hz]
+  - [倾斜激光雷达, Velodyne VLP-16、Lslidar C16, 仅香港]
+  - [相机, ZED2 双目, 15 Hz，仅香港]
+  - [IMU, Xsens MTi-10（400 Hz）/ Tamagawa TAG264（50 Hz）, '']
+  scale:
+  - [香港正式序列, Medium-Urban、Deep-Urban、Harsh-Urban、Tunnel 四条]
+  - [单条, 3.15–4.86 km，398–3367 s]
+  - [东京, Odaiba 与 Shinjuku 两段，共 10 km 以上]
+  scenes: 香港的中度、深度和超密集城市峡谷，以及 GNSS 完全失锁的海底隧道；东京的台场和新宿。
+  ground_truth:
+  - [香港：NovAtel SPAN-CPT RTK/INS 后处理, RMSE 5 cm，1 Hz]
+  - [东京：Applanix POS LV620, RMSE 5 cm，10 Hz]
+  format: 香港为 ROS bag + RINEX 3.02；东京为 RINEX、imu.csv、lidar.bag 和 reference.csv；标定为 YAML。可用 RTKLIB 处理 RINEX，用 GraphGNSSLib 做因子图 GNSS / RTK。许可为 MIT。
+  tips:
+  - Medium-Urban-1 中有一台 F9P 一段时间故障，需要换用另一台接收机的数据。
+  - 试验性数据没有硬件同步，rosbag 时间戳可能和 GPS 时间不一致。
+  - 东京数据没有激光雷达标定和外参，做 GNSS / LiDAR / IMU 融合建议用香港数据。
+  - 中国大陆用户有百度网盘链接。
+  first_try: 用 Medium-Urban-1 对比 RTKLIB 单点定位与加入 LIO 后的轨迹，再挑战 Harsh-Urban-1。
+  citation: 'Hsu et al., UrbanNav: An open-sourced multisensory dataset for benchmarking positioning algorithms designed for urban areas, ION GNSS+ 2021'
+figures_page: https://github.com/IPNL-POLYU/UrbanNavDataset
+figures:
+- src: images/urbannav/01.png
+  caption: 香港采集车的传感器布置
+  source: GitHub
+  original: https://github.com/IPNL-POLYU/UrbanNavDataset/raw/master/img/hongkong_sensor2.png
+- src: images/urbannav/02.png
+  caption: Medium-Urban-1：尖沙咀一带的城市峡谷
+  source: GitHub
+  original: https://github.com/IPNL-POLYU/UrbanNavDataset/raw/master/img/UrbanNav-HK-Medium-Urban-1.png
+- src: images/urbannav/03.png
+  caption: 东京采集车的传感器布置
+  source: GitHub
+  original: https://github.com/IPNL-POLYU/UrbanNavDataset/raw/master/img/tokyosensor.png
+- src: images/urbannav/04.png
+  caption: 东京新宿段行驶轨迹
+  source: GitHub
+  original: https://github.com/IPNL-POLYU/UrbanNavDataset/raw/master/img/trajectory1.png

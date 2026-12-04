@@ -1,0 +1,46 @@
+name: AQUALOC
+year: 2019
+venue: IJRR
+directions: [vis, fusion]
+platform: water
+platform_label: 水下 ROV
+sensors: 灰度相机、IMU/磁力计、压力/深度、传感器温度
+sensor_tags: [相机, IMU, 气压 / 高度计]
+scenes: 港口与深水考古
+ground_truth: COLMAP离线参考并以深度定尺度；非外部GT且只覆盖抽样帧。
+saturation: 2
+why: 面向水下VO、VIO、视觉惯性压力融合与SLAM；原论文有VO/SLAM轨迹比较。
+url: https://www.lirmm.fr/aqualoc/
+institution: 法国 ONERA、LIRMM（蒙彼利埃大学）、CNRS
+citations: 179
+detail:
+  rig: 遥控水下机器人ROV；港口Dumbo及深水考古Perseo，统一独立采集舱。传感器：单目灰度相机；MEMS IMU（加速度/角速度）及磁力计；压力传感器，提供压力与换算深度；/barometer_node/temperature为压力传感器温度测量；不是经验证的独立环境温度传感器或热红外图像。
+  scale:
+  - [序列, 2018版7条；2019版17条]
+  - [获取, 官方LIRMM页面及Seafile入口可达；未逐包下载。]
+  ground_truth:
+  - [离线COLMAP/SfM重建相机参考轨迹，并用深度测量赋予公制尺度；是算法参考轨迹而非外部高精度定位真值。, 见使用注意]
+  tips:
+  - 2018为7段港口。
+  - 2019为17段含270m/380m考古场景，版本规模须对应。
+  - 参考轨迹由同一视觉数据生成且只重建抽样帧，不能假定每帧都有独立GT。
+  - 没有把后续半物理LBL-AQUALOC增加的声学浮标数据归入原版。
+  paper: https://arxiv.org/abs/1910.14532
+figures_page: https://ar5iv.labs.arxiv.org/html/1910.14532
+figures:
+- src: images/aqualoc/01.png
+  caption: 采集系统 A：单目相机、压力计、IMU（论文图 1）
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/1910.14532/assets/systemA_updated.png
+- src: images/aqualoc/02.jpg
+  caption: 港口序列使用的 ROV Dumbo（论文图 3）
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/1910.14532/assets/dumbo.jpg
+- src: images/aqualoc/03.png
+  caption: 第二个考古现场（水深 380 m）的图像（论文图 6）
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/1910.14532/assets/archeo2_amphores.png
+- src: images/aqualoc/04.png
+  caption: 用 Colmap 重建的轨迹示例（论文图 7）
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/1910.14532/assets/colmap_traj_harbor_2.png

@@ -1,0 +1,67 @@
+name: M3DGR
+year: 2025
+venue: arXiv
+directions: [robust, fusion]
+platform: ground
+platform_label: 地面机器人
+sensors: RGB-D、全景相机、Livox Avia + MID360、IMU、轮速、GNSS / RTK
+sensor_tags: [RGB-D, 相机, LiDAR, IMU, 轮速, GNSS]
+scenes: 人为设计的视觉退化、LiDAR 退化、轮子打滑与 GNSS 拒止场景
+ground_truth: RTK（室外）/ OptiTrack 动捕（室内）
+saturation: 2
+why: 作者在上面系统评测了 40 种 SLAM 算法，可以直接看到各类方法在哪种退化下失效。
+url: https://github.com/sjtuyinjie/M3DGR
+institution: 上海交通大学、重庆大学、南开大学、浙江工业大学
+citations: 38
+repo: sjtuyinjie/M3DGR
+stars: 503
+applications: [论文中系统评测 40 种 SLAM 算法]
+detail:
+  tagline: 把退化“设计”进数据里
+  motivation: 已有数据集可配置的传感器少，退化场景覆盖不足，有的真值还来自激光 SLAM、并不准确。M3DGR 系统地人为制造各类传感器退化，用来检验鲁棒性。
+  rig: 差速轮式地面机器人，Intel NUC + NVMe 固态硬盘记录。
+  sensors:
+  - [RGB-D + IMU, RealSense D435i, 640×480，30 Hz；IMU 200 Hz]
+  - [全景相机, Insta360 X4, 2880×1440，15 Hz]
+  - [激光雷达, Livox Avia, 非重复扫描，15 Hz，内置 IMU 200 Hz]
+  - [激光雷达, Livox MID360, 360°×59°，15 Hz，内置 IMU 200 Hz]
+  - [轮速计, WHEELTEC, 20 Hz]
+  - [GNSS / RTK, CUAV C-RTK 9Ps（10 Hz）/ C-RTK 2HP（15 Hz）, RTK 水平 0.8 cm，垂直 1.5 cm]
+  scale:
+  - [序列, 32 条]
+  - [路程, 约 11.9 km]
+  - [时长, 约 4.1 小时]
+  - [体量, 约 225 GB]
+  scenes: 视觉退化（低光、光照变化、动态行人车辆、镜头遮挡）、激光退化（长走廊、走廊到电梯）、轮子打滑（悬空、急转、草地、坑洼路面）和 GNSS 拒止。
+  ground_truth:
+  - [室外：RTK, 厘米级]
+  - [室内：OptiTrack 动捕, 1 mm，360 Hz]
+  - [部分走廊与 GNSS 拒止序列：ArUco 标记, 用于回环式检查]
+  format: ROS bag，统一时间戳；RealSense 与 Livox 使用内置硬件同步。代码和数据在 GitHub 公开。
+  findings:
+  - 作者评测了 40 种 SLAM 系统：纯视觉方法在困难场景常丢失跟踪，融合轮速的系统（如 Ground-Fusion）更稳。
+  - 激光方法室外整体更准，CT-LIO、HM-LIO、IESKF-LIO 最稳定；连续时间方法轨迹更平滑。
+  - 长走廊中多个激光方法严重漂移或失败；乘电梯上行时大多数系统失效，只有 CT-LIO 保持定位。
+  - 轮子打滑时依赖轮速的方法漂移严重；GNSS 拒止时融合轮速的系统漂移更小。
+  tips: [先读论文里 40 种算法的结果表，再决定自己要攻哪一类退化。]
+  first_try: 挑长走廊和电梯序列，复现论文中 FAST-LIO2 与 CT-LIO 的差异。
+  citation: 'Zhang et al., Towards Robust Sensor-Fusion Ground SLAM: A Comprehensive Benchmark and A Resilient Framework, arXiv 2025'
+  paper: https://arxiv.org/abs/2507.08364
+figures_page: https://github.com/sjtuyinjie/M3DGR
+figures:
+- src: images/m3dgr/01.jpg
+  caption: 地面机器人实物与三层传感器布置示意
+  source: GitHub
+  original: https://github.com/sjtuyinjie/M3DGR/raw/main/fig/car.jpg
+- src: images/m3dgr/02.jpg
+  caption: 全部序列的轨迹
+  source: GitHub
+  original: https://github.com/sjtuyinjie/M3DGR/raw/main/fig/Traj_page-0001.jpg
+- src: images/m3dgr/03.jpg
+  caption: 视觉退化：光照变化与黑暗场景
+  source: GitHub
+  original: https://github.com/sjtuyinjie/M3DGR/raw/main/fig/light01_processed.jpg
+- src: images/m3dgr/04.jpg
+  caption: 激光退化：长走廊
+  source: GitHub
+  original: https://github.com/sjtuyinjie/M3DGR/raw/main/fig/corridor.jpg

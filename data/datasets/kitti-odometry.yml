@@ -1,0 +1,34 @@
+name: KITTI Odometry
+year: 2012
+venue: CVPR
+directions: [vis, lio]
+platform: car
+platform_label: 汽车
+sensors: 双目灰度/彩色＋LiDAR
+sensor_tags: [相机, LiDAR]
+scenes: 城市道路
+ground_truth: 00–10开放轨迹；11–21隐藏GT
+saturation: 0
+why: 车载VO、LO及视觉激光里程计的经典基准；也是理解"按100–800m子轨迹算相对漂移"评测协议的起点。
+url: https://www.cvlibs.net/datasets/kitti/eval_odometry.php
+institution: 卡尔斯鲁厄理工学院（KIT）、丰田芝加哥技术研究院
+citations: 18792
+applications: [DPV-SLAM · ECCV 2024, MAC-VO · ICRA 2025；预印本首发2024, ZeroVO · CVPR 2025]
+detail:
+  rig: 道路车辆（Annieway采集车）。传感器：双目灰度/彩色图像与Velodyne激光点云；本条指Odometry主包，不能把KITTI Raw的OXTS原始流直接算作本包输入。
+  scale:
+  - [序列, 22条（00–10公开GT）]
+  - [获取, 官方入口；需登录下载，未逐包核验]
+  ground_truth:
+  - [00–10公开参考轨迹；11–21为隐藏真值测试序列。官方按100–800m子轨迹评估平移与旋转漂移。, 见使用注意]
+  tips: [2012-03-20是官网明确上线日。, Odometry主包和Raw版本的数据流应区分。, 官方轨迹参考受GPS/OXTS误差影响，短距离评估不能不加区分地套用。]
+figures_page: https://www.cvlibs.net/datasets/kitti/setup.php
+figures:
+- src: images/kitti-odometry/01.png
+  caption: 采集车
+  source: 官网
+  original: https://www.cvlibs.net/datasets/kitti/images/passat_sensors_920.png
+- src: images/kitti-odometry/02.png
+  caption: 传感器布置俯视图
+  source: 官网
+  original: https://www.cvlibs.net/datasets/kitti/images/setup_top_view.png

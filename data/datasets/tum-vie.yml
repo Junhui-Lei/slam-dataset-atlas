@@ -1,0 +1,42 @@
+name: TUM-VIE
+year: 2021
+venue: IROS
+directions: [novel, vis]
+platform: hand
+platform_label: 手持 / 头戴
+sensors: 双目事件＋双目灰度＋IMU
+sensor_tags: [事件相机, 相机, IMU]
+scenes: 快运动、弱光与高动态范围
+ground_truth: 公开120Hz动捕，通常覆盖首尾段
+saturation: 1
+why: 事件VO/VIO与传统帧VIO在快速运动、弱光及HDR场景下比较；首尾漂移评测。
+url: https://cvg.cit.tum.de/data/datasets/visual-inertial-event-dataset
+institution: 慕尼黑工业大学（TUM）
+citations: 128
+detail:
+  rig: 手持及头戴传感器架，室内外走动、跑步、骑行、运动及高动态范围场景。传感器：双目Prophesee Gen4 HD事件相机（1280×720）；双目灰度帧（1024×1024，20Hz）；IMU（200Hz）；硬件同步。
+  scale:
+  - [许可, CC BY 4.0]
+  - [获取, 官方入口；未逐包下载核验]
+  ground_truth:
+  - ['公开120Hz六自由度动捕，通常覆盖每段开始和结束；提供Images, IMU and GT-Poses文件。', 见使用注意]
+  tips: [通常不是整段连续GT。, 评测必须遵守实际GT时间范围，不能用全程ATE暗示全轨迹有动捕。, 数据CC BY 4.0。]
+  paper: https://cvg.cit.tum.de/_media/spezial/bib/klenk2021tumvie.pdf
+figures_page: https://ar5iv.labs.arxiv.org/html/2108.07329
+figures:
+- src: images/tum-vie/01.png
+  caption: 安装在头盔上的传感器（论文图 2）
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2108.07329/assets/plots/setupMarkers.png
+- src: images/tum-vie/02.png
+  caption: 夜间户外场景的普通相机画面（论文图 1）
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2108.07329/assets/plots/screenshots/bike-night-cam0.png
+- src: images/tum-vie/03.jpg
+  caption: 同一场景的事件相机画面（论文图 1）
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2108.07329/assets/plots/screenshots/bike-night-left.jpg
+- src: images/tum-vie/04.png
+  caption: bike-night 序列上各方法的轨迹（论文图 11）
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2108.07329/assets/plots/bike_night_paths.png

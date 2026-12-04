@@ -1,0 +1,24 @@
+name: TUM RGB-D
+year: 2012
+venue: IROS
+directions: [vis, neural]
+platform: hand
+platform_label: 手持 Kinect / Pioneer 机器人
+sensors: Kinect RGB-D＋加速度（非六轴IMU）
+sensor_tags: [RGB-D]
+scenes: 办公室；后续含移动机器人序列
+ground_truth: 外部100Hz动捕相机位姿；有效覆盖依序列
+saturation: 0
+why: RGB-D视觉里程计与SLAM的ATE/RPE定量评测，使用前确认对应序列的有效动捕覆盖。
+url: https://cvg.cit.tum.de/data/datasets/rgbd-dataset
+institution: 慕尼黑工业大学（TUM）
+citations: 5247
+applications: [DPV-SLAM · ECCV 2024, SplaTAM · CVPR 2024, MASt3R-SLAM · CVPR 2025；预印本首发2024]
+detail:
+  rig: 2011原版为手持Kinect，在办公室采集；后续目录另含Pioneer移动机器人序列。传感器：Microsoft Kinect彩色图像与深度图，另有Kinect加速度数据。加速度流不能等同带陀螺的六轴IMU。
+  scale:
+  - [获取, 官方入口、格式说明及序列目录可读取；未逐包下载。]
+  ground_truth:
+  - - 外部MotionAnalysis动捕系统提供带时间戳的相机位姿（100Hz）；不同序列有效覆盖以ground-truth时间范围为准。
+    - 官网逐序列列出GT时长，不能将原始图像全时段默认视为均有有效动捕。
+  tips: [引用2012主论文不代表数据首次公开于2012年。, 原版输入为RGB-D和加速度，不含常规六轴IMU完整测量。]

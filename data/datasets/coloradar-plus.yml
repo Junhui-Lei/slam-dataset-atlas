@@ -1,0 +1,26 @@
+name: ColoRadar+
+year: 2025
+venue: 项目主页
+directions: [novel]
+platform: multi
+platform_label: 多传感器架 / 电动自行车
+sensors: 毫米波雷达＋IMU＋RGB-D；完整通道待核
+sensor_tags: [雷达, IMU, RGB-D]
+scenes: 校园走廊、庭院、停车场与高速骑行
+ground_truth: 官方称改进里程计参考；生成方法与逐序列覆盖待核
+saturation: 2
+why: 官方面向雷达惯性里程计；可作为数据获取入口，定量评测前仍须补齐GT方法、坐标系及逐序列覆盖说明。
+url: https://arpg.colorado.edu/coloradarplus/
+institution: 科罗拉多大学博尔德分校 ARPG
+detail:
+  rig: 多传感器采集架，覆盖科罗拉多大学校园IRL实验室、EC走廊、庭院、C4C地下停车场和Regent多层停车场；ebike高速序列明确安装在电动自行车后部。其余序列具体手持/小车载体官网未明确。传感器：官方明确毫米波雷达、IMU（DeepRIO雷达惯性融合）与新增RGB-D相机。官方共用coloradar-library支持LiDAR、雷达、轨迹读写，但未找到Plus版完整硬件和逐序列通道表；不能直接把原版的两套雷达型号及OS1-64规格搬过来当作Plus已确认配置。
+  scale:
+  - - 获取
+    - 官方项目页当前仍提供Globus入口（origin_id=986f22f1-394e-4dc8-b7c5-77eb7eceb3d4），页面可打开但目录内容未在检索工具显示；未验证账号授权和实际传输。GitHub链接指向可读的arpg/coloradar-library；arXiv按钮却指向https://github.com/arpg/ColoRadarPlus并返回404。
+  ground_truth:
+  - - 官方称相对ColoRadar改进了ground-truth odometry，并用DeepRIO做6DoF雷达惯性里程计。但当前项目页未给出GT生成算法、独立测量设备、精度、坐标系或各序列覆盖表；目前无法确认是否为全程独立6DoF GT。
+    - 官网列IRL、EC hallways、courtyard、ebike、C4C和regent等环境，未确认Plus版完整序列数及每条GT覆盖；原版52条序列不能自动继承到Plus。
+  tips:
+  - Plus是含RGB-D的扩展数据版本，不应反向给原ColoRadar添加RGB-D。
+  - 官方项目存在且有分发入口，但下载需进入Globus，未通过登录或实际下载验证可获取文件。
+  - 论文占位/坏链接不能推导数据不存在，也不能据此宣称正式论文已发表。

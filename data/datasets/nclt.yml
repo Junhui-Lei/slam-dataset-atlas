@@ -1,0 +1,51 @@
+name: NCLT
+year: 2016
+venue: IJRR
+directions: [lio, longterm]
+platform: ground
+platform_label: Segway 移动机器人
+sensors: 32 线 LiDAR、全景相机、IMU、RTK-GNSS、轮速
+sensor_tags: [LiDAR, 相机, IMU, GNSS, 轮速]
+scenes: 密歇根大学北校区，15 个月内采集 27 次
+ground_truth: LiDAR SLAM 与 RTK 融合
+saturation: 1
+why: 跨季节、跨年份的长期数据，适合多会话建图与长期定位。
+url: https://robots.engin.umich.edu/nclt/
+institution: 密歇根大学
+citations: 722
+applications: [KISS-ICP 论文评测（作者提醒真值有误差）, iG-LIO 提供启动文件]
+detail:
+  tagline: 一年多、27 次的校园巡游
+  motivation: 在同一校园里跨季节、跨时段反复采集，用于研究长期建图与定位。
+  rig: Segway 移动机器人，数据集附带 Segway 的 CAD 模型。
+  sensors:
+  - [3D 激光雷达, Velodyne HDL-32E, 32 线]
+  - [全景相机, Ladybug3, 6 个相机]
+  - [IMU, Microstrain GX3, '']
+  - [光纤陀螺, KVH, '']
+  - [2D 激光, Hokuyo UTM-30LX / URG-04LX, '']
+  - [其他, 轮速、普通 GPS 与 RTK GPS, '']
+  scale:
+  - [采集次数, 27 次，2012 年 1 月至 2013 年 4 月]
+  - [单次, 约 1.29 小时、5.5 km]
+  - [总计, 34.9 小时、147.4 km]
+  scenes: 密歇根大学北校区，路线和时段各不相同，覆盖四季。
+  ground_truth:
+  - [SLAM 位姿图 + 里程计插值, 约 100 Hz；官网未给出数值精度；2017 年补充了关键帧协方差]
+  format: 按传感器打包下载（图像、Velodyne、Hokuyo、其他传感器）；真值为 CSV；提供读取、投影、去畸变和转 ROS bag 的 Python 脚本，以及可断点续传的下载脚本。
+  tips:
+  - 数据量大：单次采集的图像就有约 85–130 GB，用下载脚本按需选择传感器。
+  - 只想用 SLAM 位姿图真值时，用官方脚本，不要用插值后的值。
+  - KISS-ICP 的作者发现 NCLT 的 GPS 真值有误差、存在丢帧，不建议用它评测里程计。
+  first_try: 挑两次相隔半年的采集，做多会话地图融合或长期定位。
+  citation: Carlevaris-Bianco, Ushani & Eustice, University of Michigan North Campus long-term vision and lidar dataset, IJRR 2016
+figures_page: https://robots.engin.umich.edu/nclt/
+figures:
+- src: images/nclt/01.jpg
+  caption: 官网概览图
+  source: 官方主页
+  original: https://robots.engin.umich.edu/nclt/imgs/1.jpg
+- src: images/nclt/02.jpg
+  caption: 官网概览图
+  source: 官方主页
+  original: https://robots.engin.umich.edu/nclt/imgs/2.jpg

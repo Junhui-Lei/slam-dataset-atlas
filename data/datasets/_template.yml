@@ -1,0 +1,52 @@
+# 新数据集模板：复制本文件并改名（小写、用连字符，如 my-dataset.yml），以 _ 开头的文件不会被收录。
+# 必填字段在前；detail、figures 等可选字段没有内容就整段删掉。
+# 改完运行 python scripts/build.py，会自动检查字段是否写对。
+
+name: My Dataset                 # 页面上显示的名称，不能和已有数据集重复
+year: 2026
+venue: ICRA                      # 发表出处；未正式发表可写 arXiv
+directions: [lio, robust]        # 研究方向 id，见 data/directions.yml：vis lio robust fusion novel neural semantic longterm
+platform: hand                   # car / uav / ground / hand / multi / sim
+platform_label: 手持             # 页面上显示的平台描述
+sensors: Livox MID360、IMU、相机  # 传感器型号，一句话
+sensor_tags: [LiDAR, IMU, 相机]   # 用于筛选，取值见 data/site.yml 的 sensor_tags
+scenes: 校园、隧道               # 场景概述
+ground_truth: 全站仪             # 真值来源概述
+saturation: 2                    # 1 = 常用，2 = 空间较大（0 = 已饱和，一般不收录）
+why: 一两句话说明为什么值得用。
+url: https://example.com/dataset
+
+# ---- 可选：影响力（数字会显示在总览表和专页） ----
+institution: 某某大学
+citations: 0                     # 被引次数（OpenAlex）；两篇论文可写成 "160 + 144"
+# citations_note: 说明引用数来自哪篇论文
+repo: owner/repo                 # GitHub 仓库，写成 owner/name
+stars: 0
+applications: [哪些论文或框架用它做了评测]
+
+# ---- 可选：专页详细内容 ----
+detail:
+  tagline: 一句话标题
+  motivation: 作者为什么做这个数据集
+  rig: 采集平台描述
+  sensors:                       # 每行三列：类型、型号、规格
+  - [LiDAR, Livox MID360, 10 Hz]
+  scale:                         # 每行两列：项目、数值
+  - [序列, 10 条]
+  scenes: 场景详细说明
+  ground_truth:                  # 每行两列：真值来源、精度说明
+  - [全站仪跟踪棱镜, 毫米级]
+  metric: 评测方式
+  format: 数据格式与配套工具
+  findings: [论文中的关键发现]
+  tips: [使用注意事项]
+  first_try: 建议先跑什么
+  citation: Author et al., Title, Venue Year
+  paper: https://arxiv.org/abs/xxxx.xxxxx
+
+# ---- 可选：图片（外链可用 scripts/fetch_images.py 下载到仓库） ----
+figures_page: https://example.com/dataset   # 图片出处页面
+figures:
+- src: https://example.com/figure1.png
+  caption: 图片说明
+  source: 论文

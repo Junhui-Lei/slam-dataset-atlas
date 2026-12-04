@@ -1,0 +1,64 @@
+name: MVSEC
+year: 2018
+venue: RA-L
+directions: [novel]
+platform: multi
+platform_label: 汽车、无人机、手持、摩托
+sensors: 双目事件相机（DAVIS）、LiDAR、IMU、GPS
+sensor_tags: [事件相机, LiDAR, IMU, GNSS]
+scenes: 室内飞行与城区驾驶，含夜间
+ground_truth: 动捕 / LiDAR 里程计
+saturation: 1
+why: 事件相机里程计与深度估计的早期标准数据。
+url: https://daniilidis-group.github.io/mvsec/
+institution: 宾夕法尼亚大学
+citations: 775
+detail:
+  tagline: 第一个双目事件相机数据集
+  motivation: 事件相机延迟低、动态范围高，但缺少大规模标注数据。MVSEC 首次提供同步的双目事件相机，以及精确的深度和位姿真值。
+  rig: 手持支架、六旋翼、轿车天窗和摩托车车把四种平台。
+  sensors:
+  - [双目事件相机, DAVIS m346B × 2, 346×260，APS 帧最高 50 fps，基线 10 cm]
+  - [VI-Sensor, MT9V034 × 2 + ADIS16488, 752×480 20 fps，IMU 200 Hz]
+  - [激光雷达, Velodyne VLP-16, 20 Hz]
+  - [GPS, u-blox NEO-M8N, CEP 2 m，仅室外]
+  - [动捕, Vicon（室内）/ Qualisys（室外）, 100 Hz]
+  scale:
+  - [室内飞行, 4 条]
+  - [室外飞行, 2 条]
+  - [手持, 2 条]
+  - [驾驶, 白天 2 条、傍晚 3 条]
+  - [摩托车, 1 条，约 18 km]
+  scenes: 室内外飞行、高动态范围的手持室内外切换，以及费城西区的白天和夜间驾驶。
+  ground_truth:
+  - [飞行：动捕, 毫米级]
+  - [手持：LOAM, 激光 SLAM]
+  - [驾驶：Cartographer 回环 2D 位姿, 与 GPS 平均偏差 4.7 m]
+  - [深度：激光局部地图投影到事件相机, 无激光覆盖处为 NaN]
+  format: ROS bag，包含双目事件、APS 图像、IMU、VI-Sensor、点云、左相机真值位姿和双目深度真值；标定为 YAML。
+  tips:
+  - 深度图假设场景静止，运动车辆处误差可达 2 m。
+  - 动捕、GPS 只通过主机时间同步；左右 APS 图像曝光不同步，可能相差 10 ms。
+  - 室内飞行序列正负极性事件比例异常（高 2.5–5 倍），用极性时要注意。
+  - 选序列前先查论文表格，部分序列缺 VI-Sensor、右相机灰度或深度数据。
+  first_try: indoor_flying1 跑事件 VO，再看 outdoor_night 序列的表现。
+  citation: Zhu et al., The Multi Vehicle Stereo Event Camera Dataset, RA-L 2018
+  paper: https://arxiv.org/abs/1801.10202
+figures_page: https://daniilidis-group.github.io/mvsec/
+figures:
+- src: images/mvsec/01.png
+  caption: 完整传感器配置：刚性固定在双目事件相机上
+  source: 官方主页
+  original: https://daniilidis-group.github.io/mvsec/figs/car_sensor_rig.png
+- src: images/mvsec/02.jpg
+  caption: 传感器装在多种平台上
+  source: 官方主页
+  original: https://daniilidis-group.github.io/mvsec/figs/sensor_mounts.jpg
+- src: images/mvsec/03.png
+  caption: 夜间驾驶序列示例
+  source: 官方主页
+  original: https://daniilidis-group.github.io/mvsec/figs/driving_night_image.png
+- src: images/mvsec/04.png
+  caption: 深度真值叠加在 DAVIS 图像上（越亮越远）
+  source: 官方主页
+  original: https://daniilidis-group.github.io/mvsec/figs/depth_blend.png

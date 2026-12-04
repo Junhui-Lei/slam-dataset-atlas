@@ -1,0 +1,42 @@
+name: MARS-LVIG
+year: 2024
+venue: IJRR
+directions: [fusion, lio]
+platform: uav
+platform_label: 无人机（下视，80–130 m）
+sensors: Livox 固态 LiDAR、全局快门相机、IMU、GNSS 原始观测
+sensor_tags: [LiDAR, 相机, IMU, GNSS]
+scenes: 机场、海岛、乡镇、山谷，共 21 条序列
+ground_truth: 机载 RTK + DJI L1 后处理建图
+saturation: 2
+why: 高空下视、飞行快，和地面数据完全不同，固态 LiDAR 在这里容易退化。
+url: https://mars.hku.hk/dataset.html
+institution: 香港大学 MaRS 实验室、华为
+citations: 91
+applications: [FAST-LIVO2 论文定量评测与应用演示]
+detail:
+  tagline: 百米高空向下看
+  motivation: 带下视视角的空中数据很少，已有空中激光数据集大多飞得低、范围限于小校园。MARS-LVIG 面向高空、大范围的 SLAM。
+  rig: DJI M300 RTK 四旋翼；所有传感器通过 PPS 硬件同步到 GPS 时间。
+  sensors:
+  - [激光雷达, Livox Avia, 10 Hz，每帧约 7.2 万点，内置 BMI088 IMU 200 Hz]
+  - [相机, 海康 CA-050-11UC4, 全局快门，2448×2048，10 Hz]
+  - [GNSS, u-blox ZED-F9P, 10 Hz 原始观测]
+  - [真值设备, 机载 RTK（5 Hz）+ DJI L1 测绘系统, '']
+  scale:
+  - [序列, 21 条，分 HKairport、HKisland、AMtown、AMvalley、Featureless 五组]
+  - [飞行高度, 80–130 m]
+  - [速度, 3–12 m/s]
+  - [最长单次航程, 7.148 km]
+  scenes: 香港的航模机场与海岛，亚美尼亚的乡镇与山谷；单次扫描面积 9.4 万到 57.7 万 m²。
+  ground_truth:
+  - [定位：机载 RTK, 水平约 1 cm + 1 ppm，垂直约 1.5 cm + 1 ppm]
+  - [建图：DJI L1 经 DJI Terra 后处理, 水平约 10 cm，垂直约 5 cm]
+  format: ROS bag（激光为 Livox CustomMsg，图像为压缩格式）；含 GNSS 原始观测、星历和电离层参数；另提供 DJI L1 原始文件、处理后点云、标定和 CAD 设计。
+  tips:
+  - 下视视角让激光退化、图像缺乏纹理，难度明显高于地面数据。
+  - Featureless 组适合测试 GNSS 融合，多数纯激光和纯视觉方法会失败。
+  - 相机开启自动曝光且没有记录曝光时间。
+  - 作者测试过 FAST-LIO2、R3LIVE、ORB-SLAM3、G-VINS；LIO-SAM 和 LiLi-OM 不适用。
+  first_try: 先跑 HKairport，再跑 Featureless 序列，比较加不加 GNSS 的差别。
+  citation: 'Li et al., MARS-LVIG dataset: A multi-sensor aerial robots SLAM dataset for LiDAR-visual-inertial-GNSS fusion, IJRR 2024'

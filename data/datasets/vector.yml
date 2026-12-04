@@ -1,0 +1,48 @@
+name: VECtor
+year: 2022
+venue: RA-L
+directions: [novel]
+platform: hand
+platform_label: 手持 / 头盔
+sensors: 双目事件相机、双目 RGB、RGB-D、LiDAR、IMU
+sensor_tags: [事件相机, 相机, RGB-D, LiDAR, IMU]
+scenes: 室内小尺度与大尺度场景
+ground_truth: 动捕（小场景）/ FARO 地图配准（大场景）
+saturation: 2
+why: 以事件相机为中心的多传感器数据，适合事件-视觉-惯性融合。
+url: https://star-datasets.github.io/vector/
+institution: 上海科技大学、中科院上海微系统所、美国西北大学
+citations: 139
+detail:
+  tagline: 以事件相机为中心的多传感器套件
+  motivation: 事件相机能补足普通相机在高速和低光下的短板，但已有数据很少把事件相机与双目、深度、激光雷达和 IMU 在硬件同步、精确标定和无漂移真值的条件下组合在一起。
+  rig: 头盔（头戴，6 自由度抖动行走）、手柄（手持）、带轮三脚架；大场景还用了推车和滑板车。
+  sensors:
+  - [双目事件相机, Prophesee Gen3 CD × 2, 640×480，基线 17 cm，加装红外滤光片]
+  - [双目相机, FLIR Grasshopper3 × 2, 灰度全局快门，1224×1024，30 Hz]
+  - [深度相机, Azure Kinect（仅深度）, 640×576，30 Hz]
+  - [激光雷达, Ouster OS0-128, 10 Hz]
+  - [IMU, Xsens MTi-30, 200 Hz]
+  - [动捕, OptiTrack, 120 Hz]
+  scale:
+  - [序列, 18 条：小尺度 12 条、大尺度 6 条]
+  - [大尺度轨迹, 最长约 244 m]
+  scenes: 小尺度在 5×5×3 m 动捕场内（board、corner、robot、desk、sofa、mountain、HDR，分正常和快速）；大尺度为走廊、单元和教学楼。
+  ground_truth:
+  - [小尺度：动捕, 亚毫米，120 Hz]
+  - [大尺度：激光点云与 FARO 扫描地图 ICP 配准, 6 自由度]
+  format: 每个传感器流单独一个 ROS bag，真值单独文件；全部传感器由 MCU 硬件同步；配套工具箱可合并 bag、可视化事件、重投影深度。
+  tips:
+  - 先用 board-slow、corner-slow 调试。
+  - 按光照条件选择事件相机的偏置参数集。
+  - 深度相机和激光雷达不会同时出现在同一序列中。
+  - 用 evo 计算 ATE 与 RPE，用前 N 个位姿对齐。
+  first_try: corner-slow 跑通事件-视觉-惯性融合，再试 corner-fast 和 HDR 序列。
+  citation: 'Gao et al., VECtor: A Versatile Event-Centric Benchmark for Multi-Sensor SLAM, RA-L 2022'
+  paper: https://arxiv.org/abs/2207.01404
+figures_page: https://star-datasets.github.io/vector/
+figures:
+- src: images/vector/01.png
+  caption: 传感器套件概览
+  source: 官方主页
+  original: https://star-datasets.github.io/vector/assets/img/overview.png

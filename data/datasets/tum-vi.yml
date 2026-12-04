@@ -1,0 +1,50 @@
+name: TUM-VI
+year: 2018
+venue: IROS
+directions: [vis]
+platform: hand
+platform_label: 手持
+sensors: 双目鱼眼相机、IMU
+sensor_tags: [相机, IMU]
+scenes: 室内走廊、大厅与室外
+ground_truth: 动捕（长序列只有首尾有真值）
+saturation: 1
+why: 相机与 IMU 硬件同步，光度标定齐全。长序列只能评估首尾漂移，使用前要读清评测方式。
+url: https://cvg.cit.tum.de/data/datasets/visual-inertial-dataset
+institution: 慕尼黑工业大学（TUM）
+citations: 675
+detail:
+  tagline: 为直接法准备的 VIO 数据
+  motivation: 作者认为 EuRoC 分辨率和位深有限、场景少，也没有光度标定，而直接法恰恰需要光度标定。TUM-VI 补上了更高分辨率、高动态范围、光度标定和精确时间同步。
+  rig: 手持支架，装一对单目灰度鱼眼相机、IMU、光照传感器和动捕反光球。
+  sensors:
+  - [双目相机, IDS uEye UI-3241LE-M-GL, 全局快门，1024×1024，16 bit，20 Hz，约 195° 鱼眼]
+  - [IMU, Bosch BMI160, 200 Hz，同时记录温度]
+  - [光照传感器, TAOS TSL2561, 200 Hz，用于设定曝光]
+  - [动捕, OptiTrack Flex13（16 台）, 6D 位姿，120 Hz]
+  scale:
+  - [序列, 28 条，总长约 20 km]
+  - [单条长度, 约 67 m（room）到 2.7 km（outdoors1）]
+  - [静止 IMU, 约 111 小时，用于噪声标定]
+  scenes: room、corridor、magistrale（大厅）、outdoors、slides；slides 中有一段管道滑梯，完全没有视觉特征。
+  ground_truth:
+  - [OptiTrack 动捕, 静止时约 1 mm；只覆盖一个房间，所以除 room 外，多数序列只有首尾有真值]
+  format: 每条序列三个 ROS bag：原始、标定后全分辨率、标定后 1/4 分辨率（512×512）。图像消息的 frame_id 字段存曝光时间。另附 Kalibr 标定文件和暗角图。
+  tips:
+  - 多数序列只能用首尾段误差或相对位姿误差评估。
+  - 很多基线的默认参数针对 VGA 分辨率调过，用 512×512 版本往往效果更好。
+  - 作者发现把 IMU 噪声参数适当放大，有助于应对振动等未建模噪声。
+  - outdoors 和视觉贫乏的序列最难，最好的基线也有明显漂移。
+  first_try: room1–6 全程有真值，先在这里调；corridor 和 magistrale 测长距离漂移。
+  citation: Schubert et al., The TUM VI Benchmark for Evaluating Visual-Inertial Odometry, IROS 2018
+  paper: https://arxiv.org/abs/1804.06120
+figures_page: https://arxiv.org/abs/1804.06120
+figures:
+- src: images/tum-vi/01.jpg
+  caption: 采集支架：双目、IMU 板、光照传感器与动捕反光球（论文图 2）
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/1804.06120/assets/setup7small.jpg
+- src: images/tum-vi/02.jpg
+  caption: 室内外序列的示例画面（论文图 1）
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/1804.06120/assets/thumbs.jpg

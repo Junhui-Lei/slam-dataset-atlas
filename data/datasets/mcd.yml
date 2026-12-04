@@ -1,0 +1,60 @@
+name: MCD
+year: 2024
+venue: CVPR
+directions: [lio, semantic]
+platform: multi
+platform_label: 手持 / 车载
+sensors: 旋转式 Ouster LiDAR、非重复式 Livox LiDAR、相机、IMU、UWB
+sensor_tags: [LiDAR, 相机, IMU, UWB]
+scenes: 新加坡、瑞典、德国三所大学校园
+ground_truth: 在测绘级先验地图上配准的连续时间真值
+saturation: 2
+why: 对 5.9 万帧 Livox 点云标注了 29 类语义，是少见的非重复扫描 LiDAR 语义数据。
+url: https://mcdviral.github.io/
+institution: 南洋理工大学、瑞典皇家理工学院（KTH）、汉堡工业大学
+citations: 119
+detail:
+  tagline: 三国校园、两类激光雷达、连续时间真值
+  motivation: 已标注的多模态数据偏向自动驾驶，昂贵的旋转式激光雷达也限制了推广；低成本非重复扫描激光雷达和 UWB 研究不足，相关的高精度真值和语义标注也缺乏。
+  rig: 新加坡南洋理工用全地形车（约 10 m/s），瑞典 KTH 与德国 TUHH 用手持设备（步行速度）。
+  sensors:
+  - [旋转式激光雷达, Ouster, '']
+  - [非重复扫描激光雷达, Livox, '']
+  - [相机, 双目相机-IMU 模组, '']
+  - [IMU, 高精度 IMU（手持设备为 VectorNav）, '']
+  - [UWB, 沿路线稀疏布设锚点, 存在非视距观测]
+  scale:
+  - [序列, 18 条（每个校园 6 条，昼夜各 3）]
+  - [时长, 约 161 分钟]
+  - [路程, 约 21.9 km]
+  - [数据, 20 万帧以上点云、约 150 万帧图像]
+  scenes: 热带的南洋理工、瑞典 KTH 和德国 TUHH；包含夜间、阳光眩光和玻璃反射。
+  ground_truth:
+  - [在测绘级先验地图上对原始激光惯性数据做优化配准，B 样条连续时间轨迹, 可在任意时刻采样；先验地图同时公开]
+  format: 官网提供用户手册、标注点云、真值、快速上手指南和数据读取脚本。
+  findings:
+  - 对 11 条序列约 5.9 万帧 Livox 点云标注了 29 类语义，含眩光、反射等噪声类。
+  - 在南洋理工上训练的分割模型迁移到 TUHH，相对 mIoU 下降超过 70%。
+  - 视觉惯性方法在夜间序列明显吃力。
+  tips: [原始点云保留了运动畸变，可以自己选择是否去畸变。, 手持（低速）与全地形车（高速）可以对照测试。]
+  first_try: 同一校园的白天与夜间序列各跑一次 LIO 和 VIO，对比差异。
+  citation: 'Nguyen et al., MCD: Diverse Large-Scale Multi-Campus Dataset for Robot Perception, CVPR 2024'
+  paper: https://arxiv.org/abs/2403.11496
+figures_page: https://mcdviral.github.io/
+figures:
+- src: images/mcd/01.png
+  caption: 三个校园的测绘地图与高程
+  source: 官方主页
+  original: https://mcdviral.github.io/images/maps.png
+- src: images/mcd/02.gif
+  caption: 南洋理工校园的标注示例
+  source: 官方主页
+  original: https://mcdviral.github.io/images/ntu_rgb_annotated.gif
+- src: images/mcd/03.gif
+  caption: KTH 校园的标注示例
+  source: 官方主页
+  original: https://mcdviral.github.io/images/kth_rgb_annotated.gif
+- src: images/mcd/04.png
+  caption: 连续时间真值轨迹
+  source: 官方主页
+  original: https://mcdviral.github.io/images/motion.png

@@ -1,0 +1,66 @@
+name: Hilti-Trimble-Oxford
+year: 2026
+venue: 2026 挑战赛，arXiv
+directions: [vis, longterm]
+platform: hand
+platform_label: 手持
+sensors: Insta360 ONE RS 一英寸 360° 相机（双鱼眼）与内置 IMU；真值用激光惯性 SLAM 系统
+sensor_tags: [相机, IMU]
+scenes: 瑞士 Buchs 在建工地：7 层楼和 2 层地下停车场，历时 8 个月
+ground_truth: 激光惯性 SLAM 轨迹经联合标定转到相机坐标系
+saturation: 2
+why: 把 360° 视觉惯性 SLAM 和建筑平面图定位放在一起评测，配套 2026 年挑战赛排行榜。
+url: https://hilti-trimble-challenge.com/dataset-2026
+institution: 牛津大学、Hilti、Trimble、Vision & Robotics
+citations: 6
+applications: [2026 年挑战赛：62 支 SLAM 队伍、22 支定位队伍]
+detail:
+  tagline: 360° 相机 + 建筑平面图
+  motivation: 施工进度监测需要精确又便宜的建图手段：激光雷达准确但贵，带 IMU 的 360° 相机是更现实的选择。现场管理者还需要把轨迹配准到二维平面图上，平面图比 BIM 模型更轻便。
+  rig: 手持支架，把 Insta360 360° 相机和 Vision & Robotics 的激光惯性 SLAM 系统（Hesai XT32M2X + 战术级 IMU）刚性连接，后者只用于生成真值。
+  sensors:
+  - [360° 相机, Insta360 ONE RS 一英寸 360° 版, 双鱼眼，每个视场超过 180°，2944×2880，30 Hz]
+  - [IMU, 相机内置, 6 轴，1000 Hz]
+  - [真值系统, Hesai XT32M2X + 战术级 IMU, 激光惯性 SLAM，仅用于真值]
+  scale:
+  - [序列, 30 条，平均约 180 s]
+  - [场地, 约 40 m × 100 m，7 层楼和 2 层地下停车场]
+  - [采集周期, 8 个月]
+  scenes: 瑞士 Buchs 的在建工地，每条序列只在一层楼内采集；早期采集时部分隔墙和管道还没建好。
+  ground_truth:
+  - [激光惯性 SLAM 轨迹，经激光-相机联合标定和软件时间对齐转到相机坐标系, 作者称以往评估在良好条件下可达亚厘米，但本文没有验证；激光数据与平面图平均偏差约 2 cm]
+  metric: SLAM 任务：Kabsch 对齐后按三维位置误差打分（25 条序列）。定位任务：不做对齐，直接在平面图坐标系下按二维误差打分（24 条序列）。每个位姿得分随误差指数衰减（0 m 得 100 分，10 m 得 1 分），要求覆盖 99% 的位姿。
+  format: ROS 2 bag（.db3）：IMU 1000 Hz，前后两个相机各 30 Hz；平面图提供 1 px = 1 cm 的 PNG 二值图（有 / 无窗户两种）和 DXF；给出每条序列的初始位姿。许可为 CC BY-NC-SA 4.0。
+  findings:
+  - 挑战赛有 62 支 SLAM 队伍和 22 支定位队伍；SLAM 第一名（KAIST）平均 RMSE 约 8.9 cm，定位第一名约 24 cm。
+  - 多数顶尖系统基于 OKVIS2-X 等视觉惯性里程计；定位任务的前几名都用语义墙体分割来对齐平面图。
+  - 地下停车场序列一直最难，尽管那里没有剧烈运动或杂乱场景。
+  tips:
+  - 平面图来自同一版图纸，而早期采集时部分隔墙和管道还没建，要做好“相似但不相同”的心理准备。
+  - 序列刻意避开大回环，前后相机之间的回环更重要。
+  - 部分序列是动态起步，需要鲁棒的初始化。
+  - 提交时每个相机帧时间戳都要有位姿，否则该条得 0 分。
+  first_try: 先在一条地面楼层序列上跑通 360° VIO，再尝试把轨迹对齐到 PNG 平面图上。
+  citation: 'Centanni, Zhang et al., Hilti-Trimble-Oxford Dataset: 360 Visual-Inertial Benchmark with Floor Plan Priors for SLAM and Localization, 2026'
+  paper: https://arxiv.org/abs/2607.06464
+figures_page: https://arxiv.org/abs/2607.06464
+figures:
+- src: images/hilti-trimble-oxford/01.png
+  caption: 数据集组成：360° 视频、IMU 与建筑平面图
+  source: 论文
+  original: https://arxiv.org/html/2607.06464v1/teaser_fig.png
+- src: https://arxiv.org/html/2607.06464v1/figure/SLAM_pole_figure.png
+  caption: 采集支架：激光惯性 SLAM 系统与 360° 相机刚性连接
+  source: 论文
+- src: images/hilti-trimble-oxford/03.png
+  caption: 数据集提供的几种平面图格式
+  source: 论文
+  original: https://arxiv.org/html/2607.06464v1/figure/floor_plans.png
+- src: images/hilti-trimble-oxford/04.png
+  caption: 真值轨迹与激光地图叠加在平面图上
+  source: 论文
+  original: https://arxiv.org/html/2607.06464v1/figure/floor_plan_and_gt_floor2_inverted_white_no_grid.png
+- src: images/hilti-trimble-oxford/05.png
+  caption: 多相机标定：用 AprilTag 角点重投影检验内外参
+  source: 论文
+  original: https://arxiv.org/html/2607.06464v1/intrinsics_validation_img.png

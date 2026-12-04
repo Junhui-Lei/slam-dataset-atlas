@@ -1,0 +1,60 @@
+name: SubT-MRS
+year: 2024
+venue: CVPR
+directions: [robust, novel]
+platform: multi
+platform_label: 多机器人（腿式、轮式、手持等）
+sensors: LiDAR、鱼眼相机、IMU、热红外
+sensor_tags: [LiDAR, 相机, IMU, 热红外]
+scenes: 30 多个场景：无结构走廊、光照变化、烟雾与粉尘
+ground_truth: FARO 扫描先验地图配准 + 多源融合
+saturation: 2
+why: 配套 ICCV 2023 SLAM 挑战赛，适合研究多模态在退化环境中的互补。
+url: https://superodometry.com/datasets
+institution: 卡内基梅隆大学、布法罗大学
+citations: 124
+applications: [ICCV 2023 SLAM 挑战赛]
+detail:
+  tagline: 烟、尘、黑暗与洞穴
+  motivation: 现有数据大多来自受控环境，SLAM 在真实条件下仍然脆弱，而且缺少衡量鲁棒性的指标。作者希望把 SLAM 推向“全天候”环境。
+  rig: 无人机、腿式机器人、轮式无人车、遥控车和手持设备。
+  sensors:
+  - [激光雷达, Velodyne VLP-16, 10 Hz]
+  - [鱼眼相机, Leopard Imaging × 4, 24 Hz]
+  - [热红外, FLIR Boson, 60 Hz，512×640]
+  - [深度（可选）, RealSense L515, 30 Hz]
+  - [IMU, Epson M-G365, 200 Hz]
+  - [同步, PPS, 传感器间偏差小于 3 ms]
+  scale:
+  - [场景, 30 个以上]
+  - [采集周期, 2019–2023 年]
+  - [规模, 作者称超过 500 小时、约 100 km 轨迹]
+  scenes: 视觉退化（黑暗、过曝、手电、烟、尘、雾、雪）、几何退化（无结构走廊、楼梯、重复的洞穴结构）、激烈运动与雪地打滑，以及多种退化叠加；另有基于 TartanAir 的仿真序列。
+  ground_truth:
+  - [FARO 扫描先验地图 + 激光配准，并融合视觉、激光和惯性里程计, 论文正文与补充材料给出的精度数字不一致，使用时以官方说明为准]
+  findings:
+  - ICCV 2023 SLAM 挑战赛共 29 支队伍，传感器融合赛道（同时有视觉和几何退化）没有队伍成功。
+  - 激光方法在洞穴等狭窄空间吃力，视觉方法在烟雾和夜间严重退化。
+  - 激烈运动和多重退化是主要失效模式；作者提出的鲁棒性指标与 ATE 给出的排名不同。
+  tips: [论文没有明确数据格式，下载前查看官网说明。, 适合研究多模态互补，以及失效检测与恢复。]
+  first_try: 挑一条烟雾序列和一条洞穴序列，分别跑视觉和激光方法，记录各自先失效的位置。
+  citation: 'Zhao et al., SubT-MRS Dataset: Pushing SLAM Towards All-weather Environments, CVPR 2024'
+  paper: https://arxiv.org/abs/2307.07607
+figures_page: https://arxiv.org/abs/2307.07607
+figures:
+- src: images/subt-mrs/01.png
+  caption: 空中、腿式与轮式机器人协同在隧道、洞穴和城区的稠密重建
+  source: 论文
+  original: https://arxiv.org/html/2307.07607v5/x1.png
+- src: images/subt-mrs/02.png
+  caption: 传感器套件：Xavier、硬件同步的激光、鱼眼、热红外、深度相机与 IMU
+  source: 论文
+  original: https://arxiv.org/html/2307.07607v5/x2.png
+- src: images/subt-mrs/03.png
+  caption: 退化场景：黑暗、积水、无特征走廊、多层楼梯、尘雾雪烟
+  source: 论文
+  original: https://arxiv.org/html/2307.07607v5/x3.png
+- src: images/subt-mrs/04.png
+  caption: 真值轨迹、室内外真值地图与洞穴扫描
+  source: 论文
+  original: https://arxiv.org/html/2307.07607v5/x4.png

@@ -1,0 +1,70 @@
+name: RTK-SLAM Dataset
+year: 2026
+venue: ISPRS Congress 2026
+directions: [fusion, lio]
+platform: hand
+platform_label: 手持对中杆设备
+sensors: Livox MID360（内置 IMU）、200 万像素全局快门相机、UM980 RTK 接收机
+sensor_tags: [LiDAR, IMU, 相机, GNSS]
+scenes: 斯图加特城市公园与施工大厅：开阔天空、楼宇与树木遮挡、约 30 m 的地下通道和室内大厅
+ground_truth: 静态 GNSS 锚点 + Leica TS16 全站仪测控制点，优于 1 cm
+saturation: 2
+why: RTK 只作为系统输入，真值由全站仪独立测量，可以直接评估绝对定位精度；适合 GNSS 融合和评测方法研究。
+url: https://rtk-slam-dataset.github.io/
+institution: 斯图加特大学
+citations: 6
+applications: [论文评测 FAST-LIO-SAM、OKVIS2-X]
+detail:
+  tagline: 真值不靠 GNSS 的 RTK-SLAM 数据
+  motivation: 常用的 ATE 先做 SE(3) 对齐再算误差，会把全局定位误差藏起来；不少数据集的真值本身又用到了 GNSS。这个数据集只把 RTK 当作系统输入，真值另外独立测量，从而能直接评估绝对定位精度。
+  rig: 手持的对中杆式 RTK-SLAM 设备。
+  sensors:
+  - [激光雷达, Livox MID360, 10 Hz，水平 360°、垂直 59°]
+  - [IMU, MID360 内置, 200 Hz]
+  - [相机, 200 万像素全局快门, 1600×1200，约 10 Hz 硬件触发]
+  - [GNSS, UM980, RTK 模式，使用德国 SAPOS 改正]
+  scale:
+  - [Stadtgarten Seq. 1, 26 分 42 秒，1.04 km，36 个控制点]
+  - [Stadtgarten Seq. 2, 14 分 36 秒，0.46 km，19 个控制点]
+  - [Construction Hall Seq. 1, 12 分 21 秒，0.48 km，16 个控制点]
+  - [Construction Hall Seq. 2, 9 分 59 秒，0.39 km，16 个控制点]
+  scenes: 斯图加特城市公园 Stadtgarten 和斯图加特大学施工大厅；包含开阔天空、楼宇和树木遮挡区、约 30 m 的 GNSS 拒止地下通道，以及室内大厅。
+  ground_truth:
+  - [开阔处锚点：静态 GNSS, 标准差小于 5 mm]
+  - [其余控制点：以锚点定向的 Leica TS16 全站仪测棱镜, 室内通过后方交会延伸坐标系；整体精度优于 1 cm]
+  metric: 在控制点处直接计算绝对三维误差，用来和常规 SE(3) 对齐后的误差做对比。
+  format: 提供 ROS1 bag、ROS2 db3 和 EuRoC 格式（兼容 OKVIS2-X），托管在 HuggingFace；标定文件和评测脚本在 GitHub；图像中的人脸已模糊。
+  findings:
+  - SE(3) 对齐最多会把绝对误差低估 76%（Construction Hall Seq. 2 差距最大）。
+  - 开阔天空下所有 RTK-SLAM 方法的绝对精度都在 5 cm 以内。
+  - GNSS 拒止区单独 RTK 误差约 10–40 m，离线激光辅助 RTK-SLAM 保持在分米级。
+  - 离线优化优于在线估计，激光辅助优于纯视觉；GNSS 中断期间离线 FAST-LIO-SAM 的漂移约 9.2 cm/min。
+  tips:
+  - 相机相对 IMU 有 −20.6 ms 的硬件触发延迟，官方已在所有格式中补偿。
+  - 部分序列 RTK 固定解比例很低（Construction Hall Seq. 2 只有 23%），正好用来测试 GNSS 退化下的融合。
+  - 论文评测的方法：FAST-LIO-SAM（在线 / 离线）、OKVIS2-X 的激光-视觉-惯性-GNSS 与视觉-惯性-GNSS 两种配置，以及单独 RTK。
+  first_try: 先用 Stadtgarten Seq. 2 跑通，再挑战 Construction Hall Seq. 2；同一结果分别算 SE(3) 对齐误差和控制点绝对误差，对比两者差多少。
+  citation: Zhang et al., An RTK-SLAM Dataset for Absolute Accuracy Evaluation in GNSS-Degraded Environments, ISPRS Archives 2026
+  paper: https://arxiv.org/abs/2604.07151
+figures_page: https://rtk-slam-dataset.github.io/
+figures:
+- src: images/rtk-slam-dataset/01.jpg
+  caption: 手持 RTK-SLAM 设备
+  source: 官方主页
+  original: https://rtk-slam-dataset.github.io/static/images/scanner.jpg
+- src: images/rtk-slam-dataset/02.jpg
+  caption: 设备、Stadtgarten 地图上的控制点，以及各控制点的绝对三维误差
+  source: 官方主页
+  original: https://rtk-slam-dataset.github.io/static/images/teaser.jpg
+- src: images/rtk-slam-dataset/03.jpg
+  caption: 四条序列的轨迹叠加在卫星图上，标出 GNSS 拒止与退化区域
+  source: 官方主页
+  original: https://rtk-slam-dataset.github.io/static/images/traj_all.jpg
+- src: images/rtk-slam-dataset/04.jpg
+  caption: Stadtgarten：靠近建筑的路段
+  source: 官方主页
+  original: https://rtk-slam-dataset.github.io/static/images/stadtgarten1.jpg
+- src: images/rtk-slam-dataset/05.jpg
+  caption: 施工大厅室内
+  source: 官方主页
+  original: https://rtk-slam-dataset.github.io/static/images/construction2.jpg

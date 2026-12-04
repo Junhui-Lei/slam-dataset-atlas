@@ -1,0 +1,50 @@
+name: Boreas
+year: 2023
+venue: IJRR
+directions: [longterm, novel]
+platform: car
+platform_label: 汽车
+sensors: 128 线 LiDAR、Navtech 雷达、相机、Applanix GNSS/INS
+sensor_tags: [LiDAR, 雷达, 相机, GNSS]
+scenes: 多伦多同一路线一年内反复采集，350 km 以上，含雨雪
+ground_truth: Applanix 后处理，厘米级
+saturation: 2
+why: 有在线里程计与定位榜单，适合比较视觉、LiDAR、雷达在恶劣天气下的表现；2026 年又发布了 Boreas-RT 扩展。
+url: https://www.boreas.utias.utoronto.ca/
+institution: 多伦多大学（与 Applanix 合作）
+citations: 263
+repo: utiasASRL/pyboreas
+stars: 128
+applications: [在线里程计与定位榜单]
+detail:
+  tagline: 多伦多一整年，雨雪无阻
+  motivation: 自动驾驶研究多在理想天气下进行，许多系统依赖的高精地图也会随季节失效。Boreas 支持跨季节的长期定位和恶劣天气下的传感器鲁棒性研究。
+  rig: 研究车的车顶架上装激光雷达、雷达、相机和组合导航。
+  sensors:
+  - [激光雷达, Velodyne Alpha Prime, 128 线，10 Hz，360°×40°]
+  - [旋转雷达, Navtech CIR304-H, 4 Hz，250 m（早期序列 200 m）]
+  - [相机, FLIR Blackfly S, 2448×2048，10 Hz]
+  - [组合导航, Applanix POS LV 220, 200 Hz]
+  scale:
+  - [序列, 44 条]
+  - [里程, 350 km 以上]
+  - [时间, 2020 年 11 月至 2021 年 11 月]
+  scenes: 多伦多大学附近的同一路线；晴、多云、阴、黄昏、夜间、雨天、积雪和降雪。
+  ground_truth:
+  - [Applanix POSPac 后处理（GNSS + IMU + 轮速 + RTX 修正）, 残差通常小于 5 cm，城市峡谷中可达 20–40 cm；短时间内相对位姿更准]
+  metric: 在线榜单：里程计（KITTI 式漂移）、度量定位（相对训练序列建的地图，不允许用 GNSS，方法须因果）和 3D 目标检测。
+  format: 序列以 boreas-年-月-日-时-分 命名；时间戳为 UTC 微秒；图像为去畸变、人脸车牌已模糊的 PNG；激光点为二进制 [x,y,z,i,r,t]；雷达为带逐方位时间戳的极坐标图像；配套 Python 开发包（pyboreas）。
+  tips:
+  - 传感器之间没有硬件同步，需要按时间戳和外参融合。
+  - 激光默认没有运动补偿，雷达有运动和多普勒畸变，用开发包提供的补偿方法。
+  - 新旧序列的雷达量程设置不同，比较前先查元数据。
+  - 2026 年又发布了 Boreas-RT 扩展，加入 FMCW 激光雷达和新路线。
+  first_try: 选一条晴天和一条降雪序列，分别用激光和雷达跑里程计，按 KITTI 式指标比较。
+  citation: 'Burnett et al., Boreas: A Multi-Season Autonomous Driving Dataset, IJRR 2023'
+  paper: https://arxiv.org/abs/2203.10168
+figures_page: https://github.com/utiasASRL/pyboreas
+figures:
+- src: images/boreas/01.png
+  caption: Boreas 数据集概览图（pyboreas 开发包）
+  source: GitHub
+  original: https://github.com/utiasASRL/pyboreas/raw/master/figs/pyboreas_all.png

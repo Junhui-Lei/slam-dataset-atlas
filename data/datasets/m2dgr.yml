@@ -1,0 +1,66 @@
+name: M2DGR
+year: 2022
+venue: RA-L
+directions: [fusion, novel]
+platform: ground
+platform_label: 地面机器人
+sensors: 6 鱼眼 + 天向相机、红外相机、事件相机、VI-Sensor、32 线 LiDAR、IMU、GNSS、RTK
+sensor_tags: [相机, 热红外, 事件相机, LiDAR, IMU, GNSS]
+scenes: 室内外 36 条序列，约 1 TB
+ground_truth: 动捕、激光跟踪仪与 RTK
+saturation: 1
+why: 传感器最全的地面机器人数据集之一，后续有 M2DGR-Plus 扩展。
+url: https://github.com/SJTU-ViSYS/M2DGR
+institution: 上海交通大学
+citations: 382
+repo: SJTU-ViSYS/M2DGR
+stars: 1226
+detail:
+  tagline: 传感器最全的地面机器人数据之一
+  motivation: 多数 SLAM 数据集面向自动驾驶或无人机。地面机器人速度低、室内外混合，还会遇到乘电梯、全黑和进出门等情况，这些在已有基准中很少见。
+  rig: 三层轮式地面机器人，笔记本 + NVMe 固态硬盘记录。
+  sensors:
+  - [鱼眼相机, FLIR CM3-U3-13Y3C × 7（6 环视 + 1 天向）, 1280×1024，15 Hz]
+  - [VI 传感器, RealSense D435i, RGB 640×480 15 Hz，IMU 200 Hz]
+  - [热红外, 高德 PLUG 617, 640×512，25 Hz]
+  - [事件相机, Inivation DVXplorer, 640×480]
+  - [激光雷达, Velodyne VLP-32C, 32 线，10 Hz]
+  - [IMU, Handsfree A9, 9 轴，150 Hz]
+  - [GNSS, u-blox M8T, 1 Hz]
+  scale:
+  - [序列, 36 条]
+  - [时长, 约 3.8 小时]
+  - [路程, 约 10.7 km]
+  - [体量, 约 1.2 TB]
+  scenes: Street、Circle、Gate、Walk、Hall、Door、Lift、Room、Roomdark（全黑）九类场景。
+  ground_truth:
+  - [室外：Xsens MTi 680G RTK, 约 2 cm，100 Hz]
+  - [室内房间：Vicon 动捕（12 台）, 1 mm，50 Hz]
+  - [大厅、门、电梯：Leica Nova MS60, 1 mm + 1.5 ppm，10 Hz]
+  format: ROS bag；提供转 EuRoC 等格式的脚本，逐序列提供真值和标定，评测用 evo 计算 ATE。
+  tips:
+  - 相机之间软同步（偏差小于 10 ms），其他传感器共用系统时间戳，没有硬件触发。
+  - 低光下视觉 SLAM 失效；热成像有帮助，但会让部分纹理物体变得一片空白。
+  - 没有方法能完整跟住乘电梯过程，LIO-SAM 在 Lift 序列漂移严重。
+  - 纯 GNSS 结果在误差指标上可能看起来正常，但室内其实已经丢失定位，一定要画轨迹看。
+  first_try: Room 系列调通，再试 Lift 和 Roomdark；Street07 的快速之字形运动会让视觉和激光方法都失效。
+  citation: 'Yin et al., M2DGR: A Multi-sensor and Multi-scenario SLAM Dataset for Ground Robots, RA-L 2022'
+  paper: https://arxiv.org/abs/2112.13659
+figures_page: https://github.com/SJTU-ViSYS/M2DGR
+figures:
+- src: images/m2dgr/01.png
+  caption: 地面机器人与传感器布置示意
+  source: GitHub
+  original: https://github.com/sjtuyinjie/mypics/raw/main/newcar4.png
+- src: images/m2dgr/02.jpg
+  caption: 数据集示例图像
+  source: GitHub
+  original: https://github.com/sjtuyinjie/mypics/raw/main/bigsix.jpg
+- src: images/m2dgr/03.png
+  caption: 室外序列轨迹（不同颜色为不同序列）
+  source: GitHub
+  original: https://github.com/sjtuyinjie/mypics/raw/main/forgithub/outdoor.png
+- src: images/m2dgr/04.jpg
+  caption: Lift 序列：从一楼大厅乘电梯到二楼，由电梯外的激光跟踪仪测量
+  source: GitHub
+  original: https://github.com/sjtuyinjie/mypics/raw/main/forgithub/lift.jpg

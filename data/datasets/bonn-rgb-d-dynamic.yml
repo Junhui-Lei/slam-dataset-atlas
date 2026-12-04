@@ -1,0 +1,47 @@
+name: Bonn RGB-D Dynamic
+year: 2019
+venue: IROS
+directions: [semantic]
+platform: hand
+platform_label: 手持
+sensors: RGB-D
+sensor_tags: [RGB-D]
+scenes: 室内高动态：多人走动、搬箱子、气球等
+ground_truth: 动捕
+saturation: 1
+why: 动态程度比 TUM 的动态序列更高，常和它一起报告。
+url: https://www.ipb.uni-bonn.de/data/rgbd-dynamic-dataset/
+institution: 波恩大学
+citations: 559
+citations_note: 随 ReFusion 论文发布，引用数为该论文
+detail:
+  tagline: 比 TUM 更“热闹”的动态场景
+  motivation: 随 ReFusion 论文发布，用于评估动态环境中的 RGB-D 重建与 SLAM。
+  rig: 手持 RGB-D 相机，深度已配准到彩色图像。
+  sensors:
+  - [RGB-D 相机, 官网未写型号, 深度配准到彩色，附相机内参]
+  - [动捕, OptiTrack Prime 13, 记录相机位姿]
+  scale:
+  - [序列, 24 条动态 + 2 条静态]
+  scenes: 气球、人群、搬走箱子、移动箱子（遮挡 / 不遮挡）、人物跟踪、放置箱子、移除箱子、同步动作等类别。
+  ground_truth:
+  - [OptiTrack 动捕, 相机轨迹]
+  - [Leica BLK360 扫描的静态场景点云, 约 3.9 亿点，PLY 格式，可评估重建]
+  format: 采用 TUM RGB-D 格式，可以直接用 TUM 的评测工具。
+  tips: [动态程度明显高于 TUM 的 walking 序列，通常两者一起报告。, 静态点云可用来评估动态物体剔除后的重建质量。]
+  first_try: crowd 和 moving_obstructing_box 是动态 SLAM 最常用的两组。
+  citation: 'Palazzolo et al., ReFusion: 3D Reconstruction in Dynamic Environments for RGB-D Cameras Exploiting Residuals, IROS 2019'
+figures_page: https://www.ipb.uni-bonn.de/data/rgbd-dynamic-dataset/
+figures:
+- src: images/bonn-rgb-d-dynamic/01.png
+  caption: 静态实验室环境的真值点云
+  source: 官方主页
+  original: https://www.ipb.uni-bonn.de/wp-content/uploads/2019/03/lab_groundtruth-e1552568627999.png
+- src: images/bonn-rgb-d-dynamic/02.png
+  caption: 序列示例
+  source: 官方主页
+  original: https://www.ipb.uni-bonn.de/wp-content/uploads/2019/03/rgbd_dataset_example1.png
+- src: images/bonn-rgb-d-dynamic/03.png
+  caption: 序列示例
+  source: 官方主页
+  original: https://www.ipb.uni-bonn.de/wp-content/uploads/2019/03/rgbd_dataset_example2.png

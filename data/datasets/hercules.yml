@@ -1,0 +1,68 @@
+name: HeRCULES
+year: 2025
+venue: ICRA
+directions: [novel, longterm]
+platform: car
+platform_label: 汽车
+sensors: Continental ARS548 4D 雷达、Navtech RAS6 旋转雷达、Aeva FMCW LiDAR、双目相机、IMU、RTK-GPS
+sensor_tags: [雷达, LiDAR, 相机, IMU, GNSS]
+scenes: 韩国城区：山路、图书馆、体育馆、停车场、汉江岛、大桥、街道、溪流，共 21 条序列，含雨雪和夜间
+ground_truth: RTK-GPS/INS，按每个传感器分别给出位姿
+saturation: 2
+why: 首个同时有 4D 雷达和旋转雷达的数据集，每个场景多次重访，适合异构雷达地点识别和多会话雷达 SLAM；论文基准里 4D 雷达单独做 SLAM 明显不如 LIO，提升空间大。
+url: https://sites.google.com/view/herculesdataset
+institution: 首尔国立大学（Ayoung Kim 课题组，MulRan、HeLiPR 同一团队）
+citations: 34
+repo: hanjun815/HeRCULES_file_player
+stars: 38
+applications: [论文基准：FAST-LIO、4DRadarSLAM、ORORA 里程计对比, Scan Context 同传感器与跨雷达 / LiDAR 地点识别]
+detail:
+  tagline: 两种雷达，一条街道
+  motivation: 已有雷达数据集通常只带一种雷达，算法也就只适配那一种。旋转雷达 360° 覆盖、量程远，适合地点识别和里程计；4D 雷达轻便、带高度和多普勒速度。HeRCULES 把两种雷达放在同一辆车上，面向异构雷达和多会话 SLAM。
+  rig: 汽车车顶同时安装 4D 雷达、旋转雷达、FMCW 激光雷达和双目相机；传感器经 PTP 同步到 UTC，由工控机采集。
+  sensors:
+  - [4D 雷达, Continental ARS548, 20 Hz，量程 300 m，输出 x、y、z、速度与 RCS]
+  - [旋转雷达, Navtech RAS6, 4 Hz，量程 330 m，360°，方位分辨率 0.9°]
+  - [FMCW 激光雷达, Aeva Aeries II, 10 Hz，150 m，120°×30°，带径向速度]
+  - [相机, FLIR Blackfly S 双目, 15 Hz，1440×1080]
+  - [IMU, Xsens MTi-300, 100 Hz]
+  - [组合导航, NovAtel SPAN-CPT7, 50 Hz，RTK-GPS/INS]
+  scale:
+  - [序列, 21 条，8 类环境]
+  - [总路程, 约 58.5 km（各序列长度相加）]
+  - [条件, 晴、阴、雨、雪；白天、黄昏、夜间]
+  scenes: Mountain（减速带、路面颠簸）、Library、Sports Complex、Parking Lot、River Island、Bridge（含四车道高架和元晓大桥）、Street（早晚高峰拥堵）、Stream；大部分环境在不同天气和时段重复采集 2–4 次。
+  ground_truth:
+  - [RTK-GPS/INS 轨迹，经外参变换与 B 样条时间插值得到每个传感器各自的位姿, 论文未给出数值精度；2025 年官网更新过地点识别真值（PR_GT）的朝向精度]
+  metric: 论文基准：SLAM 用 ATE 和 RPE；地点识别用 Scan Context 的 AUC，分同传感器和跨传感器（雷达查询、LiDAR 建库）两种设置。
+  format: datastamp.csv 记录采集时间；LiDAR 和 4D 雷达为按时间戳命名的 .bin，图像为 .png；旋转雷达为极坐标图像，配套工具可转成 Oxford 格式或笛卡尔图像；IMU、GPS、INS 为 CSV，标定为 yaml / txt；提供 ROS 文件播放器（后续又有 ROS2 版）和点云工具箱。
+  tips:
+  - 和 HeLiPR 一样，评测时用对应传感器自己的真值，不要统一用车体中心位姿。
+  - Continental ARS548 每帧点数少，论文里 4DRadarSLAM 的误差远大于在 Oculii 雷达上的原始结果。
+  - 跨模态地点识别（雷达查询、LiDAR 建库）是论文中最弱的设置，可作为切入点。
+  - 2025 年 6 月官网更新了 Parking Lot 01、02 序列，下载前确认版本。
+  first_try: 选 Library 的晴天和夜间两条序列，用 4D 雷达与 FAST-LIO 各跑一遍里程计，再用旋转雷达做 Scan Context 跨会话检索。
+  citation: 'Kim et al., HeRCULES: Heterogeneous Radar Dataset in Complex Urban Environment for Multi-session Radar SLAM, ICRA 2025'
+  paper: https://arxiv.org/abs/2502.01946
+figures_page: https://arxiv.org/abs/2502.01946
+figures:
+- src: images/hercules/01.png
+  caption: 数据集概览：各传感器视场，点的颜色表示相对速度（论文图 1）
+  source: 论文
+  original: https://arxiv.org/html/2502.01946v3/1.png
+- src: images/hercules/02.png
+  caption: 采集车上的传感器布置与坐标系（论文图 2）
+  source: 论文
+  original: https://arxiv.org/html/2502.01946v3/car.png
+- src: images/hercules/03.png
+  caption: 白天、黄昏与夜间的采集条件（论文图 3）
+  source: 论文
+  original: https://arxiv.org/html/2502.01946v3/ov.png
+- src: images/hercules/04.png
+  caption: 各序列轨迹叠加在卫星地图上（论文图 5）
+  source: 论文
+  original: https://arxiv.org/html/2502.01946v3/r2.png
+- src: images/hercules/05.png
+  caption: Library 01 上各方法里程计与真值对比（论文图 8）
+  source: 论文
+  original: https://arxiv.org/html/2502.01946v3/odom_lib.png

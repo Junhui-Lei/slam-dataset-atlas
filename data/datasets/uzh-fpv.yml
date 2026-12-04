@@ -1,0 +1,43 @@
+name: UZH-FPV
+year: 2019
+venue: ICRA
+directions: [vis, novel]
+platform: uav
+platform_label: 竞速无人机
+sensors: 事件相机、双目相机、IMU
+sensor_tags: [事件相机, 相机, IMU]
+scenes: 室内外高速飞行
+ground_truth: Leica 全站仪
+saturation: 1
+why: 速度快、运动剧烈，考验 VIO 的极限，也可用于事件相机研究。
+url: https://fpv.ifi.uzh.ch/
+institution: 苏黎世大学、苏黎世联邦理工、微软
+citations: 333
+detail:
+  tagline: 专业飞手开出来的极限轨迹
+  motivation: 由专业飞手驾驶 FPV 竞速无人机激进飞行，用来检验状态估计在高速、剧烈运动下的极限。
+  rig: FPV 竞速四旋翼。
+  sensors:
+  - [相机与 IMU, Qualcomm Snapdragon Flight 板载, 型号与频率见官网]
+  - [事件相机, mDAVIS 346, 仅事件流]
+  - [飞手 FPV 相机, 高分辨率 RGB, 用于观看]
+  scale:
+  - [环境, 室内与室外]
+  - [最高速度, SplitS 赛道序列峰值约 100 km/h（2023 年 12 月新增）]
+  scenes: 绕赛道过门的竞速圈，以及绕障碍物的自由飞行。
+  ground_truth:
+  - [Leica Nova MS60 激光跟踪仪, 精度见官网所引论文]
+  format: 官网提供数据文件页和提交格式说明。许可为 CC BY-NC-SA 3.0。
+  tips: [有在线排行榜（2024 年 2 月更新，加入 SplitS 测试集）。, 曾举办 IROS 2020 和 RSS 2024 状态估计比赛，可以直接对比参赛结果。]
+  first_try: 先跑室内低速序列，再挑一条 SplitS 序列看你的 VIO 能撑多久。
+  citation: Delmerico et al., Are We Ready for Autonomous Drone Racing? The UZH-FPV Drone Racing Dataset, ICRA 2019
+figures_page: https://fpv.ifi.uzh.ch/
+figures:
+- src: images/uzh-fpv/01.gif
+  caption: 官网首页动图
+  source: 官方主页
+  original: https://fpv.ifi.uzh.ch/wp-content/uploads/2020/09/Are_We_Ready_for_Autonomous_Drone_Racing_The_UZH-FPV_Drone_Racing_Dataset.gif
+- src: images/uzh-fpv/02.png
+  caption: 官网介绍图
+  source: 官方主页
+  original: https://fpv.ifi.uzh.ch/wp-content/uploads/2020/11/teaser-1024x666.png

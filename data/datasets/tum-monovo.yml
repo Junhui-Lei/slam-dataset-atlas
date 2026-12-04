@@ -1,0 +1,39 @@
+name: TUM monoVO
+year: 2016
+venue: arXiv
+directions: [vis]
+platform: hand
+platform_label: 手持
+sensors: 单目灰度相机；光度标定
+sensor_tags: [相机]
+scenes: 室内外手持探索
+ground_truth: 首尾参考段评累计漂移，无全程GT；须关闭回环
+saturation: 1
+why: 专门衡量单目VO的累计平移/旋转/尺度漂移和对齐误差。
+url: https://cvg.cit.tum.de/data/datasets/mono-dataset
+institution: 慕尼黑工业大学（TUM）
+citations: 247
+detail:
+  rig: 手持单目工业相机，室内外探索式运动。传感器：单目灰度全局快门相机（IDS uEye UI-3241LE-M-GL，1280×1024，序列20–50fps）；两种镜头配置；每帧曝光、响应曲线和暗角标定。
+  scale:
+  - [序列, 50条]
+  - [许可, CC BY 4.0]
+  - [获取, 官方入口；未逐包下载核验]
+  ground_truth:
+  - [公开首尾片段的相对位姿参考：多数用LSD-SLAM对齐首末10–20秒，少数使用MoCap；不提供全程度量轨迹GT。, 见使用注意]
+  tips: [原论文要求待评估算法关闭回环，才能使用其累计漂移协议。, 不能声称全程ATE或绝对米制GT。, 数据CC BY 4.0。]
+  paper: https://arxiv.org/abs/1607.02555
+figures_page: https://ar5iv.labs.arxiv.org/html/1607.02555
+figures:
+- src: images/tum-monovo/01.jpg
+  caption: 序列画面示例（论文图 1）
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/1607.02555/assets/images/preview/s0.jpg
+- src: images/tum-monovo/02.jpg
+  caption: 采集用的相机（论文图 2）
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/1607.02555/assets/images/scams-light.jpg
+- src: images/tum-monovo/03.jpg
+  caption: 首尾闭环对齐示意（论文图 5）
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/1607.02555/assets/images/alignImages/A2.jpg

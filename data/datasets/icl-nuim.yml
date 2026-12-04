@@ -1,0 +1,29 @@
+name: ICL-NUIM
+year: 2014
+venue: ICRA
+directions: [neural]
+platform: sim
+platform_label: 仿真手持相机
+sensors: 合成RGB与深度
+sensor_tags: [RGB-D]
+scenes: 合成室内客厅与办公室
+ground_truth: 公开逐帧仿真6DoF位姿；客厅另有表面GT
+saturation: 0
+why: 专门评测RGB-D VO、轨迹估计与SLAM；可计算ATE/RPE，并使用TUM评测工具。
+url: https://www.doc.ic.ac.uk/~ahanda/VaFRIC/iclnuim.html
+institution: 帝国理工学院、爱尔兰梅努斯大学
+citations: 1064
+detail:
+  rig: 合成的手持RGB-D相机轨迹；相机运动来自真实手持序列经Kintinuous估计后用于渲染。传感器：渲染RGB图像、深度图（30Hz）；提供无噪声及加入传感器噪声的版本。
+  scale:
+  - [许可, CC BY 3.0]
+  - [获取, 官方入口；未逐包下载核验]
+  ground_truth:
+  - [公开逐帧相机位姿，含TUM轨迹格式；客厅场景还提供三维表面GT，办公室提供轨迹GT。, 见使用注意]
+  tips: [完全合成，不能等同真实传感器测试。, 须采用正确相机内参和深度约定。, 数据许可CC BY 3.0。]
+figures_page: https://www.doc.ic.ac.uk/~ahanda/VaFRIC/iclnuim.html
+figures:
+- src: images/icl-nuim/01.png
+  caption: 场景表面模型（用于重建质量评测）
+  source: 官网
+  original: https://www.doc.ic.ac.uk/~ahanda/VaFRIC/snapshot00s.png

@@ -1,0 +1,52 @@
+name: 4Seasons
+year: 2020
+venue: GCPR
+directions: [vis, longterm]
+platform: car
+platform_label: 汽车
+sensors: 双目相机、IMU、RTK-GNSS
+sensor_tags: [相机, IMU, GNSS]
+scenes: 慕尼黑周边，跨季节、天气与昼夜
+ground_truth: RTK-GNSS 与视觉惯性融合，厘米级
+saturation: 2
+why: 同一路线多次采集，适合跨季节重定位和视觉长期定位。
+url: https://cvg.cit.tum.de/data/datasets/4seasons-dataset
+institution: 慕尼黑工业大学（TUM）
+citations: 128
+detail:
+  tagline: 同一条路，走过四季
+  motivation: KITTI 的采集条件单一，RobotCar 又缺少跨季节的精确真值。4Seasons 面向跨天气、光照和季节的视觉里程计、地点识别和基于地图的重定位。
+  rig: 测试车搭载自研双目惯性模组和 RTK-GNSS 接收机。
+  sensors:
+  - [双目相机, Basler acA2040-35gm × 2, 全局快门灰度，800×400（2× binning 后裁剪），30 Hz，基线 30 cm]
+  - [IMU, ADIS16465, 2000 Hz，通过 FPGA 与相机同步]
+  - [RTK-GNSS, Septentrio mosaic-X5, 水平精度最高约 6 mm]
+  scale:
+  - [里程, 350 km 以上]
+  - [环境, 9 类]
+  scenes: 工业区、高速、居民区、环路、乡村、郊区、市中心、古迹区和多层停车场；包含多个季节、雪天、阴天、晴天和夜间，以及隧道和 GNSS 拒止路段。
+  ground_truth:
+  - [双目惯性直接法 VO 与 RTK 联合位姿图优化, RTK 标准差低于 1 cm 处可信；没有 RTK 支撑的位姿不保证精度]
+  format: 提供原始双目图像、IMU、逐帧曝光时间、标定、参考位姿和三维模型。
+  tips: [使用每个位姿的可靠性标记，只在 GNSS 良好处做精度评估。, 任何一次采集都可以作为参考地图，便于构造跨季节的查询对。, 跨季节的像素级对应关系可以用来训练稠密特征描述子。]
+  first_try: 同一路线挑一次夏季、一次冬季，先测地点识别召回率，再测重定位精度。
+  citation: 'Wenzel et al., 4Seasons: A Cross-Season Dataset for Multi-Weather SLAM in Autonomous Driving, GCPR 2020'
+  paper: https://arxiv.org/abs/2009.06364
+figures_page: https://arxiv.org/abs/2009.06364
+figures:
+- src: images/4seasons/01.png
+  caption: 不同时间的地图叠加，以及雪天、阴天、晴天和夜间的示例图像
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2009.06364/assets/figures/teaser.png
+- src: images/4seasons/02.png
+  caption: 自研双目惯性模组（基线 30 cm）与 RTK-GNSS 接收机
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2009.06364/assets/figures/sensor_setup.png
+- src: images/4seasons/03.png
+  caption: 搭载传感器的测试车
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2009.06364/assets/figures/test_vehicle_logo.png
+- src: images/4seasons/04.png
+  caption: 同一地点在阴天、雪天、夜间和晴天之间的对应点
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/2009.06364/assets/figures/stacked_img_corres.png

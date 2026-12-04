@@ -1,0 +1,37 @@
+name: ScanNet
+year: 2017
+venue: CVPR
+directions: [neural, semantic]
+platform: hand
+platform_label: 手持 iPad + 深度传感器
+sensors: RGB＋深度（消费级）
+sensor_tags: [RGB-D]
+scenes: 真实室内房间与公寓
+ground_truth: BundleFusion重建位姿；非独立GT
+saturation: 1
+why: 真实室内场景下的RGB-D / 神经SLAM跟踪与重建；常选5–6个场景（如scene0000_00）报告ATE。
+url: http://www.scan-net.org
+institution: 斯坦福大学、普林斯顿大学、慕尼黑工业大学
+citations: 6611
+repo: ScanNet/ScanNet
+stars: 2366
+applications: [NeuV-SLAM · 2024预印本, NIS-SLAM · 2024预印本]
+detail:
+  rig: iPad加装Structure Sensor的手持扫描装置，大量志愿者在真实室内空间采集。传感器：RGB彩色视频＋Structure Sensor深度图（质量接近Kinect v1），共1513个场景、约250万帧；.sens文件含相机内外参。
+  scale:
+  - [序列, 1513个场景（SLAM常用5–6个）]
+  - [许可, 需签使用协议]
+  - [获取, 官方需填写使用协议后获得下载脚本；未逐包下载。]
+  ground_truth:
+  - [每帧相机位姿由BundleFusion离线重建给出，并对齐到重力朝上的坐标系；属于算法估计参考，不是外部测量真值。, 见使用注意]
+  tips:
+  - 参考位姿本身可能存在明显错位（后续工作专门指出过BundleFusion重建的位姿偏差），ATE数值只能做相对比较。
+  - 主要用途是三维场景理解，SLAM只用其中少数场景。
+  - 需签署使用协议下载。
+  paper: https://arxiv.org/abs/1702.04405
+figures_page: https://ar5iv.labs.arxiv.org/html/1702.04405
+figures:
+- src: images/scannet/01.png
+  caption: 论文首页示意图（论文图 1）
+  source: 论文
+  original: https://ar5iv.labs.arxiv.org/html/1702.04405/assets/x1.png
