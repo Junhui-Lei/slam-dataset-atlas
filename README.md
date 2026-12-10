@@ -34,7 +34,7 @@
 
 - **可以追问：** 雷达噪声如何建模？多普勒速度能否直接约束自车运动？
 - **建议先看：** [Boreas](https://www.boreas.utias.utoronto.ca/) ★，有官方里程计榜单和开发工具，参考轨迹质量较好，四季天气齐全。
-- **相关数据集：** [Boreas](https://www.boreas.utias.utoronto.ca/) ★、[Oxford Radar RobotCar](https://oxford-robotics-institute.github.io/radar-robotcar-dataset/) ★、[MulRan](https://sites.google.com/view/mulran-pr) ★、[ColoRadar](https://arpg.colorado.edu/coloradar/)、[ColoRadar+](https://arpg.colorado.edu/coloradarplus/)、[View of Delft](https://tudelft-iv.github.io/view-of-delft-dataset/)、[OdomBeyondVision](https://github.com/MAPS-Lab/OdomBeyondVision)、[M2DGR](https://sjtu-visys.github.io/M2DGR/) ★、[SubT-MRS](https://superodometry.com/datasets)、[i2Nav-Robot](https://github.com/i2Nav-WHU/i2Nav-Robot)、[NTU4DRadLM](https://github.com/junzhang2016/NTU4DRadLM)、[SNAIL Radar](https://snail-radar.github.io)
+- **相关数据集：** [Boreas](https://www.boreas.utias.utoronto.ca/) ★、[Oxford Radar RobotCar](https://oxford-robotics-institute.github.io/radar-robotcar-dataset/) ★、[MulRan](https://sites.google.com/view/mulran-pr) ★、[ColoRadar](https://arpg.colorado.edu/coloradar/)、[ColoRadar+](https://arpg.colorado.edu/coloradarplus/)、[View of Delft](https://tudelft-iv.github.io/view-of-delft-dataset/)、[OdomBeyondVision](https://github.com/MAPS-Lab/OdomBeyondVision)、[M2DGR](https://sjtu-visys.github.io/M2DGR/) ★、[SubT-MRS](https://superodometry.com/datasets)、[i2Nav-Robot](https://github.com/i2Nav-WHU/i2Nav-Robot)、[NTU4DRadLM](https://github.com/junzhang2016/NTU4DRadLM)、[SNAIL Radar](https://snail-radar.github.io)、[GaRLILEO](https://garlileo.github.io/GaRLILEO/)
 
 ### 04. 高速剧烈运动与高动态范围：事件相机
 
@@ -42,7 +42,7 @@
 
 - **可以追问：** 事件流如何与IMU紧耦合？什么时候事件比帧更有优势？
 - **建议先看：** [RPG Event-Camera](https://rpg.ifi.uzh.ch/davis_data.html)，规模小、格式简单，有动捕真值，适合先熟悉事件数据。
-- **相关数据集：** [RPG Event-Camera](https://rpg.ifi.uzh.ch/davis_data.html)、[TUM-VIE](https://cvg.cit.tum.de/data/datasets/visual-inertial-event-dataset)、[UZH-FPV](https://fpv.ifi.uzh.ch/)、[MVSEC](https://daniilidis-group.github.io/mvsec/)、[DSEC](https://dsec.ifi.uzh.ch/)、[VECtor](https://star-datasets.github.io/vector/)
+- **相关数据集：** [RPG Event-Camera](https://rpg.ifi.uzh.ch/davis_data.html)、[TUM-VIE](https://cvg.cit.tum.de/data/datasets/visual-inertial-event-dataset)、[UZH-FPV](https://fpv.ifi.uzh.ch/)、[MVSEC](https://daniilidis-group.github.io/mvsec/)、[DSEC](https://dsec.ifi.uzh.ch/)、[VECtor](https://star-datasets.github.io/vector/)、[CEAR](https://daroslab.github.io/cear/)
 
 ### 05. GNSS拒止与城市峡谷：卫星定位如何与局部里程计融合
 
@@ -58,7 +58,7 @@
 
 - **可以追问：** 哪些参数必须随平台调？算法对LiDAR扫描模式有多敏感？
 - **建议先看：** [FusionPortableV2](https://fusionportable.github.io/dataset/fusionportable_v2/)，同一套传感器装在四类平台上，最适合做受控的跨平台对比。
-- **相关数据集：** [FusionPortableV2](https://fusionportable.github.io/dataset/fusionportable_v2/)、[FusionPortable 2022](https://fusionportable.github.io/dataset/fusionportable/)、[GEODE](https://thisparticle.github.io/geode/) ★、[HeLiPR](https://sites.google.com/view/heliprdataset)、[SubT-MRS](https://superodometry.com/datasets)、[MCD](https://mcdviral.github.io/)、[Hilti 2023](https://www.hilti-challenge.com/dataset-2023.html)、[MVSEC](https://daniilidis-group.github.io/mvsec/)
+- **相关数据集：** [FusionPortableV2](https://fusionportable.github.io/dataset/fusionportable_v2/)、[FusionPortable 2022](https://fusionportable.github.io/dataset/fusionportable/)、[GEODE](https://thisparticle.github.io/geode/) ★、[HeLiPR](https://sites.google.com/view/heliprdataset)、[SubT-MRS](https://superodometry.com/datasets)、[MCD](https://mcdviral.github.io/)、[Hilti 2023](https://www.hilti-challenge.com/dataset-2023.html)、[MVSEC](https://daniilidis-group.github.io/mvsec/)、[GrandTour](https://grand-tour.leggedrobotics.com/)
 
 ### 07. 非常规辅助传感器：气压、水压、UWB、轮速与磁力计
 
@@ -66,7 +66,7 @@
 
 - **可以追问：** 辅助测量的误差（如气压漂移）怎样在线估计？
 - **建议先看：** [ADVIO](https://github.com/AaltoVision/ADVIO)，目录中带气压计的数据很少（气压/水压只有ADVIO与AQUALOC），ADVIO还覆盖多楼层与电梯。
-- **相关数据集：** [ADVIO](https://github.com/AaltoVision/ADVIO)、[AQUALOC](https://www.lirmm.fr/aqualoc/)、[NTU VIRAL](https://ntu-aris.github.io/ntu_viral_dataset/) ★、[MCD](https://mcdviral.github.io/)、[Complex Urban](https://sites.google.com/view/complex-urban-dataset)、[NCLT](https://robots.engin.umich.edu/nclt/index.html)、[Boreas](https://www.boreas.utias.utoronto.ca/) ★、[M3DGR](https://github.com/sjtuyinjie/M3DGR)、[i2Nav-Robot](https://github.com/i2Nav-WHU/i2Nav-Robot)、[UTIL](https://utiasdsl.github.io/util-uwb-dataset/)
+- **相关数据集：** [ADVIO](https://github.com/AaltoVision/ADVIO)、[AQUALOC](https://www.lirmm.fr/aqualoc/)、[NTU VIRAL](https://ntu-aris.github.io/ntu_viral_dataset/) ★、[MCD](https://mcdviral.github.io/)、[Complex Urban](https://sites.google.com/view/complex-urban-dataset)、[NCLT](https://robots.engin.umich.edu/nclt/index.html)、[Boreas](https://www.boreas.utias.utoronto.ca/) ★、[M3DGR](https://github.com/sjtuyinjie/M3DGR)、[i2Nav-Robot](https://github.com/i2Nav-WHU/i2Nav-Robot)、[UTIL](https://utiasdsl.github.io/util-uwb-dataset/)、[GrandTour](https://grand-tour.leggedrobotics.com/)、[Leg-KILO](https://github.com/ouguangjun/legkilo-dataset)、[LIKO](https://github.com/Mr-Zqr/LIKO)、[KILVO](https://github.com/JixinGao/KILVO)、[HR²-KILO](https://github.com/JixinGao/HR2-KILO)、[SSIO Humanoid G1](https://huggingface.co/datasets/Open-IO/humanoid-g1-odometry)
 
 ### 08. 低成本与消费级传感器：手机、行人、AR
 
@@ -161,8 +161,11 @@
 | [ScanNet++](https://scannetpp.mlsg.cit.tum.de/scannetpp/) | 2023 | ICCV | 手持 / 头戴 | 激光扫描仪、单反相机、iPhone RGB-D | 高精度激光扫描几何 + 语义标注 | 空间较大 |
 | [WHU-Helmet](https://github.com/kafeiyin00/WHU-HelmetDataset) | 2023 | IEEE TGRS | 手持 / 头戴 | Livox Mid-70 或 Livox Avia（按序列）、IMU、全局快门相机；另有参考用光纤 IMU | 参考光纤 IMU + 渐进式轨迹校正后处理，人工测量特征点检核 | 空间较大 |
 | [BotanicGarden](https://github.com/robot-pesg/BotanicGarden) | 2024 | RA-L | 地面机器人 | LiDAR、双目相机、IMU、轮速 | TLS 扫描地图 + 地图定位，0.6–2.3 cm | 空间较大 |
+| [CEAR](https://daroslab.github.io/cear/) | 2024 | RA-L | 四足 | DAVIS346 / DVXplorer Lite 事件相机、RealSense D455、VLP-16、VN-100 IMU、12 个关节编码器 | 动捕室序列用 OptiTrack；其余用 Faster-LIO 估计 | 空间较大 |
 | [ENWIDE](https://projects.asl.ethz.ch/datasets/enwide) | 2024 | ICRA 2024（COIN-LIO） | 手持 / 头戴 | Ouster OS0-128（Rev D）与其内置 IMU | Leica MS60 全站仪跟踪激光雷达顶部棱镜 | 空间较大 |
 | [HeLiPR](https://sites.google.com/view/heliprdataset) | 2024 | IJRR | 汽车 | Ouster 128 线、Velodyne 16 线、Livox Avia、Aeva FMCW LiDAR | 每个 LiDAR 的全局位姿（UTM） | 空间较大 |
+| [Leg-KILO Dataset](https://github.com/ouguangjun/legkilo-dataset) | 2024 | RA-L（Leg-KILO） | 四足 | Velodyne VLP-16、Go1 内置 IMU、12 个关节编码器、足端力传感器 | 先验地图或 GR-Fusion 等离线优化；走廊和斜坡序列起终点重合，用闭合误差评测 | 空间较大 |
+| [LIKO Dataset](https://github.com/Mr-Zqr/LIKO) | 2024 | ICRA（LIKO） | 人形 / 双足 | Velodyne VLP-16、Xsens MTi-100、关节编码器、双脚六维力传感器 | VICON 动捕 | 空间较大 |
 | [MARS-LVIG](https://mars.hku.hk/dataset.html) | 2024 | IJRR | 无人机 | Livox 固态 LiDAR、全局快门相机、IMU、GNSS 原始观测 | 机载 RTK + DJI L1 后处理建图 | 空间较大 |
 | [MCD](https://mcdviral.github.io/) | 2024 | CVPR | 多平台 | 旋转式 Ouster LiDAR、非重复式 Livox LiDAR、相机、IMU、UWB | 在测绘级先验地图上配准的连续时间真值 | 空间较大 |
 | [S3E](https://github.com/PengYu-Team/S3E) | 2024 | arXiv | 多平台 | 360° LiDAR、双目、IMU、UWB 相对测距 | 双天线 RTK（室外）/ 动捕起止点（室内） | 空间较大 |
@@ -173,13 +176,18 @@
 | [FusionPortableV2](https://fusionportable.github.io/dataset/fusionportable_v2) | 2025 | IJRR | 多平台 | LiDAR、双目相机、双目事件相机、IMU、GNSS/INS、轮速 / 腿部运动学 | 全站仪（手持、四足）/ RTK-INS（车辆）+ 彩色点云地图 | 空间较大 |
 | [GEODE](https://thisparticle.github.io/geode/) | 2025 | IJRR | 多平台 | 三种不同 LiDAR（VLP-16、OS1-64、Livox Avia）、双目、IMU | 动捕 / 全站仪 / RTK-INS / 地图定位（按场景） | 空间较大 |
 | [HeRCULES](https://sites.google.com/view/herculesdataset) | 2025 | ICRA | 汽车 | Continental ARS548 4D 雷达、Navtech RAS6 旋转雷达、Aeva FMCW LiDAR、双目相机、IMU、RTK-GPS | RTK-GPS/INS，按每个传感器分别给出位姿 | 空间较大 |
+| [HR²-KILO Dataset](https://github.com/JixinGao/HR2-KILO) | 2025 | RA-L（HR²-KILO） | 人形 / 双足 | Livox Mid-360 及内置 IMU、腿部运动学 | 官方 README 未说明 | 空间较大 |
 | [i2Nav-Robot](https://github.com/i2Nav-WHU/i2Nav-Robot) | 2025 | arXiv | 地面机器人 | 双目、双LiDAR、IMU、4D雷达、GNSS位置解、轮速/转角 | 室外GNSS/INS；室内AT128地图匹配＋INS，与激光输入同源 | 空间较大 |
 | [M3DGR](https://github.com/sjtuyinjie/M3DGR) | 2025 | arXiv | 地面机器人 | RGB-D、全景相机、Livox Avia + MID360、IMU、轮速、GNSS / RTK | RTK（室外）/ OptiTrack 动捕（室内） | 空间较大 |
 | [SNAIL Radar](https://snail-radar.github.io) | 2025 | IJRR | 多平台 | Oculii Eagle 与 Continental ARS548 两款 4D 雷达、Hesai XT32、ZED2i、MTi3DK IMU、Bynav X36D GNSS/INS | 地面激光扫描（TLS）地图上的 LIO 定位，覆盖起止段；全程另有融合轨迹 | 空间较大 |
 | [CAVERS](https://github.com/spaceuma/cavers) | 2026 | RA-L | 多平台 | RealSense D435i（RGB-D + IMU）、Optris PI640i 热红外、Velodyne VLP-16 | 洞内 OptiTrack 动捕（10 台），约 120 Hz，毫米级；少数序列缺失 | 空间较大 |
 | [FoMo](https://fomo.norlab.ulaval.ca) | 2026 | IJRR | 地面机器人 | 两台激光雷达、Navtech 雷达、双目 + 单目相机、两台 IMU、三台 GNSS、气压计、麦克风、轮速 | 三台车载 GNSS + 基站的 PPK 后处理（只有位置） | 空间较大 |
+| [GaRLILEO Dataset](https://garlileo.github.io/GaRLILEO/) | 2026 | IJRR（GaRLILEO） | 四足 | TI IWR1843 毫米波雷达、MicroStrain 3DM-GV7 IMU、Spot 关节与足端状态；Ouster OS1-32 仅用于生成真值 | Leica RTC360 地面激光扫描先验地图上的 LiDAR 定位；动捕序列用 Vicon | 空间较大 |
+| [GrandTour](https://grand-tour.leggedrobotics.com/) | 2026 | IJRR | 四足 | Livox Mid-360、Hesai XT32、VLP-16；10 台相机与 6 台深度相机；多个 IMU；NovAtel CPT7 GNSS/INS；关节位置 / 速度 / 力矩 | Leica 全站仪 + 双天线 RTK-GNSS/INS + IMU 因子图融合（Holistic Fusion） | 空间较大 |
 | [Hilti-Trimble-Oxford](https://hilti-trimble-challenge.com/dataset-2026) | 2026 | 2026 挑战赛，arXiv | 手持 / 头戴 | Insta360 ONE RS 一英寸 360° 相机（双鱼眼）与内置 IMU；真值用激光惯性 SLAM 系统 | 激光惯性 SLAM 轨迹经联合标定转到相机坐标系 | 空间较大 |
+| [KILVO Dataset](https://github.com/JixinGao/KILVO) | 2026 | TMECH（KILVO） | 人形 / 双足 | G1 头部 Livox Mid-360 及内置 IMU、RealSense D455、海康工业相机、腿部运动学 | 只有起终点相对位移（机械装置人工测量），没有轨迹真值 | 空间较大 |
 | [RTK-SLAM Dataset](https://rtk-slam-dataset.github.io/) | 2026 | ISPRS Congress 2026 | 手持 / 头戴 | Livox MID360（内置 IMU）、200 万像素全局快门相机、UM980 RTK 接收机 | 静态 GNSS 锚点 + Leica TS16 全站仪测控制点，优于 1 cm | 空间较大 |
+| [SSIO Humanoid G1](https://huggingface.co/datasets/Open-IO/humanoid-g1-odometry) | 2026 | arXiv（SSIO） | 人形 / 双足 | 骨盆 IMU、29 个关节的位置 / 速度 / 估计力矩 | SuperOdom 激光惯性里程计输出的位姿与速度 | 空间较大 |
 <!-- datasets:end -->
 
 ## 评测前先检查这几件事

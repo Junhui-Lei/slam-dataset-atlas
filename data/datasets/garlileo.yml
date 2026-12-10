@@ -1,0 +1,53 @@
+name: GaRLILEO Dataset
+year: 2026
+venue: IJRR（GaRLILEO）
+directions: [novel, fusion]
+platform: quadruped
+platform_label: 波士顿动力 Spot 四足
+sensors: TI IWR1843 毫米波雷达、MicroStrain 3DM-GV7 IMU、Spot 关节与足端状态；Ouster OS1-32 仅用于生成真值
+sensor_tags: [雷达, IMU, LiDAR]
+scenes: 室内中庭、走廊回环、上下楼梯、斜坡加楼梯、天桥、隧道、室外广场；另有 2 条动捕室序列（含打滑）
+ground_truth: Leica RTC360 地面激光扫描先验地图上的 LiDAR 定位；动捕序列用 Vicon
+saturation: 2
+why: 把毫米波雷达多普勒和腿部运动学结合的足式数据，楼梯和高差场景多，还专门设计了打滑序列，适合研究上下楼时的高度漂移。
+url: https://garlileo.github.io/GaRLILEO/
+institution: 首尔大学 RPM 实验室、Robotics and AI Institute
+citations: 10
+citations_note: 随 GaRLILEO 论文发布，引用数为该论文
+repo: ChiyunNoh/GaRLILEO
+stars: 60
+applications: [GaRLILEO 论文评测]
+detail:
+  tagline: 雷达 + 腿 + IMU，重点在楼梯与坡道
+  motivation: 足式机器人上下楼和走斜坡时，LiDAR 或视觉里程计的竖直方向漂移明显；作者用单芯片雷达的多普勒速度和腿部运动学构建连续时间速度样条，并约束重力方向。
+  rig: 两套 Spot 平台：首尔大学的一套带 Ouster OS1-32 生成真值；RAI 的一套在 Vicon 动捕室采集。
+  sensors:
+  - [毫米波雷达, TI IWR1843BOOST（77 GHz FMCW）, 20 Hz]
+  - [IMU, MicroStrain 3DM-GV7-AHRS, 100 Hz]
+  - [腿部, Spot 关节状态与足端状态, 150 Hz]
+  - [LiDAR, Ouster OS1-32, 10 Hz；只在首尔大学序列中用于真值]
+  scale:
+  - [序列, 12 条：首尔大学 10 条（110–450 m），动捕室 2 条（约 43–45 m）]
+  - [高差, 楼梯和坡道序列高差 5–11 m]
+  - [获取, 填写 Google 表单申请]
+  - [许可, 数据许可未注明；代码为 MIT]
+  scenes: 首尔大学校园的室内中庭、桥廊和走廊回环、上下楼梯、斜坡加楼梯、天桥、隧道和室外广场；RAI 动捕室中有一条故意拖着纸箱经过湿滑区域的打滑序列，另一条速度更快。
+  ground_truth:
+  - [Leica RTC360 扫描生成稠密先验地图，FAST-LIO2 加回环与地图约束优化轨迹, 未给出实测精度]
+  - [Vicon 动捕（20 台相机，120 Hz）, 仅 MoCap-E / MoCap-H 两条]
+  metric: ATE / RPE，重点看竖直方向
+  format: ROS2 bag，附标定数据，以及真值地图或轨迹（如有）。
+  tips: [只能填表申请下载，没有直接链接。, 外参来自 CAD 模型。, 项目页与论文给出的雷达最大量程和距离分辨率不一致。]
+  first_try: 在 Upstair 或 Downstair 上对比纯腿部-IMU 里程计和加入雷达多普勒后的高度误差。
+  citation: Noh, Jung et al., GaRLILEO - Gravity-aligned Radar-Leg-Inertial Enhanced Odometry, IJRR 2026
+  paper: https://arxiv.org/abs/2511.13216
+figures_page: https://garlileo.github.io/GaRLILEO/
+figures:
+- src: images/garlileo/01.jpg
+  caption: 两套 Spot 平台的传感器布置
+  source: 项目主页
+  original: https://garlileo.github.io/GaRLILEO/static/images/robot_system.jpg
+- src: images/garlileo/02.png
+  caption: 足式机器人里程计的典型失效场景
+  source: 项目主页
+  original: https://garlileo.github.io/GaRLILEO/static/images/teaser_figure.png

@@ -1,0 +1,40 @@
+name: HR²-KILO Dataset
+year: 2025
+venue: RA-L（HR²-KILO）
+directions: [lio, fusion]
+platform: humanoid
+platform_label: 人形机器人（话题前缀 g1）
+sensors: Livox Mid-360 及内置 IMU、腿部运动学
+sensor_tags: [LiDAR, IMU]
+scenes: 4 条序列，官方未说明场景
+ground_truth: 官方 README 未说明
+saturation: 2
+why: 少有的公开人形机器人激光-惯性-运动学数据，可与 LIKO（双足）、KILVO（G1）对照不同平台。
+url: https://github.com/JixinGao/HR2-KILO
+institution: 哈尔滨工业大学
+repo: JixinGao/HR2-KILO
+stars: 57
+applications: [HR²-KILO 论文评测, KILVO（2026）评测]
+detail:
+  tagline: 高频率的人形机器人运动学-惯性-激光里程计
+  motivation: 配合 HR²-KILO 方法公开的人形机器人数据，与 KILVO 为同一团队。
+  sensors:
+  - [LiDAR, Livox Mid-360, 话题 /livox/lidar]
+  - [IMU, Mid-360 内置, 话题 /livox/imu]
+  - [腿部运动学, 足端位置（LiDAR 坐标系）, 话题 /g1/joint_state 与 /g1/joint_state_r]
+  scale:
+  - [序列, 4 条 rosbag]
+  - [许可, 仓库为 GPL-2.0，未单独说明数据许可]
+  - [获取, Google Drive]
+  ground_truth:
+  - [官方 README 未说明, 论文没有公开全文，未能核实]
+  format: ROS bag；腿部信息为由运动学算好的足端位置与速度，不是原始关节角。
+  tips: [真值方式未知，评测前先查论文或联系作者。, 话题前缀为 g1，推测为 Unitree G1，但 README 没有写明机器人型号。]
+  citation: Gao et al., HR²-KILO - A High-Rate, Robust, Kinematic-Inertial-LiDAR Odometry for Humanoid Robots, RA-L 2025
+  paper: https://ieeexplore.ieee.org/document/11206479
+figures_page: https://github.com/JixinGao/HR2-KILO
+figures:
+- src: images/hr2-kilo/01.png
+  caption: HR²-KILO 方法框图：含双足触地检测与腿部运动学残差
+  source: GitHub
+  original: https://github.com/JixinGao/HR2-KILO/raw/main/pics/system_overview.png

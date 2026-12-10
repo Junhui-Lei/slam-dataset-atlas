@@ -1,0 +1,51 @@
+name: LIKO Dataset
+year: 2024
+venue: ICRA（LIKO）
+directions: [lio, fusion]
+platform: humanoid
+platform_label: BHR-B3 双足人形
+sensors: Velodyne VLP-16、Xsens MTi-100、关节编码器、双脚六维力传感器
+sensor_tags: [LiDAR, IMU]
+scenes: 室内动捕场地：前进后退、走方形、原地转身、上下坡
+ground_truth: VICON 动捕
+saturation: 2
+why: 极少数公开的双足人形机器人状态估计数据，有动捕真值和足底力，适合研究人形机器人的运动学-惯性-激光融合。
+url: https://github.com/Mr-Zqr/LIKO
+institution: 北京理工大学
+citations: 15
+citations_note: 随 LIKO 论文发布，引用数为该论文
+repo: Mr-Zqr/LIKO
+stars: 52
+applications: [LIKO 论文评测, KILVO（2026）评测]
+detail:
+  tagline: 双足人形机器人的激光-惯性-运动学里程计
+  motivation: 双足行走的周期性冲击和支撑脚切换让 IMU 与 LiDAR 都受干扰，而公开的人形机器人状态估计数据几乎没有。
+  rig: 北理工 BHR-B3 双足机器人，IMU、关节编码器和力传感器通过 EtherCAT 接入，LiDAR 走以太网。
+  sensors:
+  - [LiDAR, Velodyne VLP-16, 10 Hz]
+  - [IMU, Xsens MTi-100, 200 Hz]
+  - [关节, 关节编码器, 1 kHz；bag 中给的是算好的足端位置与速度]
+  - [力传感器, SRI 六维力传感器（左右脚）, 1 kHz]
+  scale:
+  - - 序列
+    - forward_backward、square_walk、square_walk_dynamic、square_walk_long、walk_in_place、up_slope
+  - [许可, 仓库为 GPL-2.0，未单独说明数据许可]
+  - [获取, Google Drive]
+  scenes: 室内动捕场地内的直线往返、约 3 m 的方形行走（含从另一侧返回）、原地转 90°、走上斜坡再走下。
+  ground_truth:
+  - [VICON 动捕（话题 /vicon/bhr_b3）, 频率与精度未注明；速度真值由位置差分并平滑得到]
+  metric: ATE、线速度误差
+  format: ROS bag，话题 /bhr_b3/foot_state（足端运动学）、/bhr_b3/imu、/bhr_b3/l_foot_force 与 r_foot_force、/velodyne_points、/vicon/bhr_b3。
+  tips:
+  - bag 中没有原始关节角，只有算好的足端位置和速度，想自己算运动学要另找。
+  - 场景小、序列短，只能验证方法，不足以做大范围评测。
+  - 同类人形数据见 KILVO、HR²-KILO（同为哈工大团队）与 SSIO 的 G1 数据。
+  first_try: 在 square_walk 上对比 FAST-LIO2 与 LIKO 的线速度估计，看支撑脚切换时的误差。
+  citation: Zhao et al., LIKO - LiDAR, Inertial, and Kinematic Odometry for Bipedal Robots, ICRA 2024
+  paper: https://arxiv.org/abs/2404.18047
+figures_page: https://arxiv.org/html/2404.18047v1
+figures:
+- src: images/liko/01.png
+  caption: BHR-B3 机器人与线速度估计对比（论文图 1）
+  source: 论文
+  original: https://arxiv.org/html/2404.18047v1/teaser_3.png

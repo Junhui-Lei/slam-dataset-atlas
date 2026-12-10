@@ -1,0 +1,51 @@
+name: KILVO Dataset
+year: 2026
+venue: TMECH（KILVO）
+directions: [lio, fusion, vis]
+platform: humanoid
+platform_label: Unitree G1 人形
+sensors: G1 头部 Livox Mid-360 及内置 IMU、RealSense D455、海康工业相机、腿部运动学
+sensor_tags: [LiDAR, IMU, 相机, RGB-D]
+scenes: 走廊、原地旋转、室外、奔跑，以及传感器退化序列，共 15 条
+ground_truth: 只有起终点相对位移（机械装置人工测量），没有轨迹真值
+saturation: 2
+why: 目前公开的人形机器人 SLAM 数据里序列最多、同时带激光和相机的一组，覆盖室外与奔跑，适合研究人形平台上的多传感器融合。
+url: https://github.com/JixinGao/KILVO
+institution: 哈尔滨工业大学机器人技术与系统国家重点实验室
+citations: 1
+citations_note: 随 KILVO 论文发布，引用数为该论文
+repo: JixinGao/KILVO
+stars: 77
+applications: [KILVO 论文评测]
+detail:
+  tagline: Unitree G1 上的激光-视觉-惯性-运动学数据
+  motivation: 人形机器人行走时冲击大、视角晃动，LiDAR 和相机都可能退化；作者在 G1 上采集了多步态、多退化场景的数据，与代码一同公开。
+  rig: Unitree G1 人形机器人，Mid-360 装在头部，另加 RealSense D455 和一台海康工业相机。
+  sensors:
+  - [LiDAR, Livox Mid-360, 10 Hz]
+  - [IMU, Mid-360 内置, 200 Hz]
+  - [相机, RealSense D455 / 海康工业相机, 均为 10 Hz]
+  - [腿部运动学, 由关节编码器计算的足端位置（LiDAR 坐标系）, 1 kHz]
+  scale:
+  - [序列, 15 条：corridor、spin、outdoor、run、robust 等]
+  - [许可, 仓库为 GPL-2.0，未单独说明数据许可]
+  - [获取, OneDrive]
+  scenes: 室内走廊、原地旋转、室外多条路线、奔跑，以及人为制造传感器退化的 robust 序列。
+  ground_truth:
+  - [机械装置人工记录起点和终点位置, 每条序列只有一个起终点相对位移（0.06–1.03 m），用于计算闭合误差]
+  metric: 起终点闭合误差
+  format: ROS bag，话题包含 Mid-360 点云与 IMU、两路图像、腿部运动学（已算好的足端位置）。
+  tips:
+  - 没有完整轨迹真值，不能算 ATE / RPE。
+  - G1 没有足底接触传感器，部分序列无法使用运动学约束。
+  - bag 中的腿部信息是算好的足端位置，不是原始关节角。
+  - README 与论文对海康相机型号的写法不一致。
+  first_try: 在 corridor 和 run 序列上对比纯 LIO 与加入腿部运动学后的起终点误差。
+  citation: Gao et al., KILVO - Kinematic-Inertial-LiDAR-Visual Odometry with Robust Multimodal Adaptation for Humanoid Robots, TMECH 2026
+  paper: https://arxiv.org/abs/2608.05647
+figures_page: https://github.com/JixinGao/KILVO
+figures:
+- src: images/kilvo/01.jpg
+  caption: KILVO 方法框图：编码器、IMU、LiDAR 与相机的多速率融合
+  source: GitHub
+  original: https://github.com/JixinGao/KILVO/raw/main/pics/system_overview.jpg

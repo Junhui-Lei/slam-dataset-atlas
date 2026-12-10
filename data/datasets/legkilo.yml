@@ -1,0 +1,53 @@
+name: Leg-KILO Dataset
+year: 2024
+venue: RA-L（Leg-KILO）
+directions: [lio, fusion]
+platform: quadruped
+platform_label: 宇树 Go1 四足
+sensors: Velodyne VLP-16、Go1 内置 IMU、12 个关节编码器、足端力传感器
+sensor_tags: [LiDAR, IMU]
+scenes: 少特征带玻璃的长走廊、停车场、室内、草地、6 m 高差长坡、奔跑、原地旋转
+ground_truth: 先验地图或 GR-Fusion 等离线优化；走廊和斜坡序列起终点重合，用闭合误差评测
+saturation: 2
+why: 少见的带原始关节与足端力数据的四足 LiDAR 数据，配套开源的运动学-惯性-激光里程计，适合入门腿部运动学融合。
+url: https://github.com/ouguangjun/legkilo-dataset
+citations: 44
+citations_note: 随 Leg-KILO 论文发布，引用数为该论文
+repo: ouguangjun/legkilo-dataset
+stars: 82
+applications: [Leg-KILO 论文评测]
+detail:
+  tagline: 宇树 Go1 上的腿部运动学 + IMU + 激光
+  motivation: 四足机器人行走时冲击大、运动剧烈，纯 LIO 容易漂移；作者把腿部运动学和足端触地融进 LIO，并公开了采集数据。
+  rig: 宇树 Go1 背负 Velodyne VLP-16，通过 Unitree SDK 记录关节、足端力和 IMU。
+  sensors:
+  - [LiDAR, Velodyne VLP-16, 约 10 Hz]
+  - [IMU, Go1 内置, 以 500 Hz 发布，但 SDK 实际约 50 Hz 更新，有重复样本]
+  - [关节 / 足端, 12 个电机编码器、footForce 与 footForceEst, 同上]
+  scale:
+  - [序列, 7 条：corridor、park、indoor、running、slope、rotation、grass]
+  - [示例, corridor 约 445 s、3.0 GB]
+  - [许可, 数据与真值为 CC BY 4.0]
+  - [获取, Google Drive、百度网盘，每个链接附真值文件]
+  scenes: 走廊（少特征、玻璃窗，8 字形）、有车辆行人的半开放停车场、室内、不平整草地、高差 6 m 的长坡、约 1.5 m/s 的室外奔跑、原地旋转。
+  ground_truth:
+  - [先验地图定位或 GR-Fusion 等离线优化, README 未说明每条序列用哪种方法，也没有给出精度]
+  - [corridor 与 slope 起终点重合, 用起终点闭合误差评测]
+  format: ROS1 bag，话题 /high_state（unitree_legged_msgs/HighState，作者补了时间戳）、/imu_raw、/points_raw、/state_SDK（Go1 自带状态估计）；仓库附 unitree_legged_msgs 与参数文件。
+  tips:
+  - IMU 与关节数据名义 500 Hz，实际约 50 Hz 更新，预积分前要处理重复样本。
+  - 真值不是独立测量，评测 LiDAR 方法时要说明。
+  - Leg-KILO 代码仓库已大幅重构为通用 LiDAR SLAM，原论文实现见其 legkilo-v2 分支。
+  first_try: 在 slope 上对比纯 LIO 与 Leg-KILO，看高度方向的起终点闭合误差。
+  citation: Ou et al., Leg-KILO - Robust Kinematic-Inertial-Lidar Odometry for Dynamic Legged Robots, RA-L 2024
+  paper: https://ieeexplore.ieee.org/document/10631676
+figures_page: https://github.com/ouguangjun/legkilo-dataset
+figures:
+- src: images/legkilo/01.jpg
+  caption: Go1 采集平台与建图结果
+  source: GitHub
+  original: https://github.com/ouguangjun/kilo-dataset/raw/main/figure/map_dog.jpg
+- src: images/legkilo/02.png
+  caption: 传感器参数表（论文表格）
+  source: GitHub
+  original: https://github.com/ouguangjun/kilo-dataset/raw/main/figure/sensor.png

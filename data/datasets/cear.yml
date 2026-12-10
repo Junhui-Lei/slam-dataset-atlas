@@ -1,0 +1,53 @@
+name: CEAR
+year: 2024
+venue: RA-L
+directions: [novel, vis]
+platform: quadruped
+platform_label: MIT Mini Cheetah 四足
+sensors: DAVIS346 / DVXplorer Lite 事件相机、RealSense D455、VLP-16、VN-100 IMU、12 个关节编码器
+sensor_tags: [事件相机, RGB-D, 相机, LiDAR, IMU]
+scenes: 106 条序列：室内 50、室外 40、后空翻 16；白天、夜间、昏暗、闪烁和高动态范围光照
+ground_truth: 动捕室序列用 OptiTrack；其余用 Faster-LIO 估计
+saturation: 2
+why: 聚焦敏捷四足的事件相机数据：包含小跑、跳跃、连续后空翻等剧烈动作和多种极端光照，适合研究事件相机在冲击和高速旋转下的表现。
+url: https://daroslab.github.io/cear/
+institution: 马萨诸塞大学阿默斯特分校 DARoS 实验室
+citations: 26
+detail:
+  tagline: 后空翻的四足机器人看到了什么
+  motivation: 敏捷四足的落地冲击和快速旋转会让普通相机模糊，事件相机延迟低、动态范围大，但缺少在足式平台上采集的数据。
+  rig: MIT Mini Cheetah 搭载事件相机、RGB-D、LiDAR 和 IMU；室外序列用 DAVIS346，室内和后空翻序列用 DVXplorer Lite。
+  sensors:
+  - [事件相机, DAVIS346 / DVXplorer Lite, 346×260 / 320×240，分别 120 dB / 110 dB]
+  - [RGB-D, Intel RealSense D455, 640×480，60 Hz]
+  - [LiDAR, Velodyne VLP-16, 10 Hz；后空翻序列没有]
+  - [IMU, VectorNav VN-100, 400 Hz]
+  - [关节, Mini Cheetah 12 个电机编码器, 1 kHz 测量，记录为 100 Hz]
+  scale:
+  - [序列, 106 条：室内 50、室外 40、后空翻 16]
+  - [环境, 31 个：室外 10、室内 13、后空翻 8]
+  - [许可, 未注明]
+  - [获取, 项目主页按室内、室外、后空翻分别下载]
+  scenes: 室外有校园、市区、森林、草地、停车场、居民区和人行道，含白天与夜间；室内有动捕室、食堂、教室、厨房、实验室等，光照分为明亮、昏暗、闪烁和高动态范围。步态包括小跑，以及小跑、跳跃、四足齐跳的组合；后空翻序列每条连翻三次。
+  ground_truth:
+  - [OptiTrack 动捕（8 台相机，120 Hz）, 仅 mocap_* 序列]
+  - [Faster-LIO 估计（FasterLIO.txt）, 其余室内和全部室外序列；不是独立真值]
+  metric: ATE / RPE（evo）
+  format: 事件为 .aedat4；IMU、关节和真值为 txt；RGB-D 为图像文件夹（深度另投影到 RGB 与事件相机坐标系）；LiDAR 为 ROS bag。用 Kalibr 等工具标定。
+  tips:
+  - 只有动捕室序列有独立真值，其他序列的 Faster-LIO 轨迹不能用来评测 LiDAR 方法。
+  - 室内外用的是两款不同的事件相机，分辨率和动态范围不同。
+  - 时间同步靠起始时的俯仰摆动做互相关，开头这段不要截掉。
+  first_try: 在动捕室的昏暗和闪烁序列上，对比基于帧的 VIO 与事件相机方法的 ATE。
+  citation: Zhu, Xiong, Kim, CEAR - Comprehensive Event Camera Dataset for Rapid Perception of Agile Quadruped Robots, RA-L 2024
+  paper: https://arxiv.org/abs/2404.04698
+figures_page: https://arxiv.org/html/2404.04698v3
+figures:
+- src: images/cear/01.png
+  caption: Mini Cheetah 上的传感器配置（论文图 2）
+  source: 论文
+  original: https://arxiv.org/html/2404.04698v3/setup_comp.png
+- src: images/cear/02.png
+  caption: 各种步态与后空翻时的传感器数据（论文图 1）
+  source: 论文
+  original: https://arxiv.org/html/2404.04698v3/abs_final_comp_rotate.png

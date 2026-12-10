@@ -1,0 +1,51 @@
+name: SSIO Humanoid G1
+year: 2026
+venue: arXiv（SSIO）
+directions: [fusion]
+platform: humanoid
+platform_label: Unitree G1 人形
+sensors: 骨盆 IMU、29 个关节的位置 / 速度 / 估计力矩
+sensor_tags: [IMU]
+scenes: 导航、行走、组合动作、跳舞、踢腿、冲刺等，共 32 个片段
+ground_truth: SuperOdom 激光惯性里程计输出的位姿与速度
+saturation: 2
+why: 专门面向人形机器人惯性 / 本体感知里程计的数据，动作类型丰富，格式是现成的 NumPy 数组，适合直接训练学习式里程计。
+url: https://huggingface.co/datasets/Open-IO/humanoid-g1-odometry
+institution: Amazon FAR、卡内基梅隆大学、UC Berkeley、斯坦福大学、宾州州立大学
+citations: 2
+citations_note: 随 SSIO 论文发布，引用数为该论文
+repo: amazon-far/SSIO
+stars: 167
+applications: [SSIO 论文评测]
+detail:
+  tagline: 只靠 IMU 和关节估计人形机器人的速度
+  motivation: SSIO 想用机器人自己未标注的 IMU 数据自监督训练惯性里程计，这组 G1 数据是论文中的人形基准。
+  rig: Unitree G1，记录骨盆 IMU 与全部 29 个关节状态；参考位姿由机载 LiDAR 运行 SuperOdom 得到，数据中不含 LiDAR 原始点云。
+  sensors:
+  - [IMU, G1 骨盆 IMU, 名义 200 Hz]
+  - [关节, 29 个关节, 位置、速度与估计力矩]
+  scale:
+  - [片段, 32 个：训练 31、测试 1]
+  - [时长, 约 1.17 小时、84 万帧]
+  - [许可, CC BY 4.0]
+  - [获取, Hugging Face]
+  scenes: 按动作分为导航、行走、组合动作、跳舞、踢腿、冲刺和一般人形运动。
+  ground_truth:
+  - [SuperOdom 激光惯性里程计的位姿与机体系速度, 未给出精度；不是独立测量]
+  metric: 平均速度误差（AVE）与 ATE
+  format: 每个片段一个文件夹，NumPy 数组：imus.npy（14 个身体部位的加速度、角速度与真值速度，float16）、pose.npy、time_ns.npy、joints.npy，另有 spec.json 与 joints.json。
+  tips:
+  - 只有 IMU 和关节数据，没有 LiDAR 点云和图像。
+  - 14 个部位中只有骨盆是实测 IMU，其余 13 个是由身体运动推导出来的。
+  - 时间戳有最长 210 ms 的间隙，积分时要用真实的 dt。
+  - imus.npy 为 float16，使用前转成 float32。
+  - 测试片段与 8 个训练片段来自同一次采集。
+  first_try: 用骨盆 IMU 加关节速度训练一个速度回归网络，在测试片段上比较与纯 IMU 的速度误差。
+  citation: Qiu et al., SSIO - Self-Supervised Inertial Odometry, arXiv 2026
+  paper: https://arxiv.org/abs/2610.25988
+figures_page: https://huggingface.co/datasets/Open-IO/humanoid-g1-odometry
+figures:
+- src: images/ssio-g1/01.png
+  caption: 单个片段的文件结构与 14 个身体部位
+  source: Hugging Face
+  original: https://huggingface.co/datasets/Open-IO/humanoid-g1-odometry/resolve/main/assets/data_structure.png

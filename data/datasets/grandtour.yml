@@ -1,0 +1,59 @@
+name: GrandTour
+year: 2026
+venue: IJRR
+directions: [lio, fusion, robust]
+platform: quadruped
+platform_label: ANYmal-D 四足 + Boxi 传感器载荷
+sensors: Livox Mid-360、Hesai XT32、VLP-16；10 台相机与 6 台深度相机；多个 IMU；NovAtel CPT7 GNSS/INS；关节位置 / 速度 / 力矩
+sensor_tags: [LiDAR, 相机, RGB-D, IMU, GNSS]
+scenes: 49 次任务：高山、森林、雪地、冰面、沙地、泥地、城市、工业区、室内、地下、施工与拆除现场、车站、烟雾
+ground_truth: Leica 全站仪 + 双天线 RTK-GNSS/INS + IMU 因子图融合（Holistic Fusion）
+saturation: 2
+why: 作者称是目前规模最大的开放足式机器人数据集，传感器最全，真值是全站仪与 RTK 融合的测绘级轨迹，环境覆盖野外到地下。
+url: https://grand-tour.leggedrobotics.com/
+institution: 苏黎世联邦理工 RSL，牛津大学等
+citations: 44
+repo: leggedrobotics/grand_tour_dataset
+stars: 169
+detail:
+  tagline: 四足机器人走进野外
+  motivation: 足式机器人的感知与状态估计缺少大规模、多环境、带高精度真值的公开数据，已有数据要么场景单一，要么只有 LiDAR SLAM 伪真值。
+  rig: ANYmal-D 四足机器人背负 Boxi 传感器载荷（约 7.1 kg，120 W），用强化学习控制器行走。CPT7 作为 PTP 主时钟，官方称时间同步精度约 1 ms。
+  sensors:
+  - [LiDAR, Livox Mid-360 / Hesai XT32 / Velodyne VLP-16, 均为 10 Hz]
+  - [相机, 5× Sevensense CoreResearch 全局快门、3× TierIV C1 HDR、2× ZED2i, CoreResearch 10 Hz、ZED2i 15 Hz]
+  - [深度相机, 6× RealSense D435i（ANYmal 自带）, 15 Hz]
+  - [IMU, 论文列出 7 个（含 STIM320、HG4930、ANYmal IMU 等）, 100–500 Hz]
+  - [GNSS/INS, NovAtel SPAN CPT7 双天线, 后处理用 Inertial Explorer]
+  - [本体感知, 12 个关节编码器, 位置、速度、力矩；足端触地来自机载估计器]
+  - [参考, Leica MS60 全站仪 + AP20 棱镜, 仅用于生成真值]
+  scale:
+  - [任务, 49 次，每次 3–7 分钟]
+  - [规模, 超过 10 km、5 小时；Hugging Face 上共 2.11 TB]
+  - [许可, 官网写数据为 CC BY-SA 4.0、代码为 MIT；Hugging Face 卡片标 MIT]
+  - [获取, Hugging Face（Zarr + JPEG），另有 ROS1 bag 与 ROS2 MCAP 转换工具]
+  scenes: 高山步道、森林、雪地冰面、沙地泥地、城市与工业区、室内、地下通道、施工和拆除现场、火车站、校园，以及烟雾和水边场景；有白天、夜间和雨天。
+  ground_truth:
+  - - 全站仪位置、CPT7 / Inertial Explorer 位姿与 HG4930 IMU 在 GTSAM 因子图中融合
+    - 相对全站仪原始测量 RMSE 约 3.4 mm；只在有全站仪或 GNSS 后处理解的段落提供
+  metric: ATE / RPE；官方基准关闭回环
+  format: Hugging Face 上为不依赖 ROS 的 Zarr 与 JPEG，标定在 Zarr 属性和 YAML 中；也提供每个任务 34 个 LZ4 压缩的 ROS1 bag，以及转成 ROS2 Jazzy MCAP 的脚本；ETH 的 Kleinkram 平台提供网页与命令行下载。
+  tips:
+  - 真值覆盖率因任务而异，部分任务只有一小段有真值。
+  - 足端触地和腿部里程计是机载估计器的输出，不是真值。
+  - ZED2i 深度与 RGB 内参曾不一致，2026-01-22 已修正，用新版本。
+  - ZED2i 的 USB 时间戳不可靠。
+  - 数据许可两处写法不同，使用前以官网为准。
+  first_try: 选一个真值覆盖率高的室外任务，分别跑 FAST-LIO2 和加入腿部运动学的 LIO，比较 z 方向漂移。
+  citation: Tuna, Frey et al., GrandTour - A Legged Robotics Dataset in the Wild for Multi-Modal Perception and State Estimation, IJRR 2026
+  paper: https://arxiv.org/abs/2602.18164
+figures_page: https://arxiv.org/html/2602.18164v3
+figures:
+- src: images/grandtour/01.png
+  caption: Boxi 载荷与 ANYmal 上的传感器布置（论文图 2）
+  source: 论文
+  original: https://arxiv.org/html/2602.18164v3/robot_frames.png
+- src: images/grandtour/02.png
+  caption: 部分任务的航拍轨迹预览（论文图 1）
+  source: 论文
+  original: https://arxiv.org/html/2602.18164v3/fig_1.png

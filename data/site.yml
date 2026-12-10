@@ -4,6 +4,8 @@ platforms:
   car: 汽车
   uav: 无人机
   ground: 地面机器人
+  quadruped: 四足
+  humanoid: 人形 / 双足
   hand: 手持 / 头戴
   multi: 多平台
   water: 水下 / 水面
