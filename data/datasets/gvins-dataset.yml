@@ -1,0 +1,55 @@
+name: GVINS Dataset
+year: 2022
+venue: T-RO（GVINS）
+directions: [fusion, vis]
+platform: multi
+platform_label: 头盔式传感器套件；含城市驾驶序列
+sensors: VI-Sensor 双目（MT9V034）、ADIS16448 IMU、u-blox ZED-F9P 原始 GNSS 观测
+sensor_tags: [相机, IMU, GNSS]
+scenes: 体育场、室内外复杂环境、城市驾驶
+ground_truth: 同一台 ZED-F9P 的 RTK 解（开阔处标称 1 cm）
+saturation: 1
+why: 少数同时提供 GNSS 原始伪距 / 多普勒、星历和视觉惯性数据的公开数据，GNSS-视觉-惯性紧耦合方法的常用起点。
+url: https://github.com/HKUST-Aerial-Robotics/GVINS-Dataset
+institution: 香港科技大学 Aerial Robotics Group
+citations: 513
+citations_note: 随 GVINS 论文发布，引用数为该论文
+repo: HKUST-Aerial-Robotics/GVINS-Dataset
+stars: 270
+applications: [GVINS 论文评测, GNSS Odometry（arXiv 2312.02424）使用 sports_field 序列]
+detail:
+  tagline: GNSS 原始观测 + 视觉惯性，硬件同步
+  motivation: GNSS 在室内外切换和城市中断断续续，作者想验证把伪距、多普勒原始观测紧耦合进 VIO 后，轨迹能否既平滑又全局一致。为此公开了含原始观测和星历的数据。
+  rig: 传感器装在头盔上（见 README 照片）：一套 VI-Sensor 双目惯性模组加 u-blox ZED-F9P 接收机与 Tallysman TW3882 双频天线。GNSS 的 PPS 触发 VI-Sensor 外部中断，实现硬件时间同步。
+  sensors:
+  - [相机, VI-Sensor 双目（2× Aptina MT9V034）, 20 Hz，与 IMU 硬件同步]
+  - [IMU, ADIS16448（VI-Sensor 内置）, 200 Hz]
+  - [GNSS, u-blox ZED-F9P + TW3882 双频天线, 原始观测与 PVT 10 Hz；星历含 GPS、Galileo、北斗、GLONASS]
+  scale:
+  - [序列, 3 条：sports_field 25 min、complex_environment 32 min、urban_driving 41 min]
+  - [大小, 约 75 GB（22.0 + 17.3 + 35.9 GB）]
+  - [许可, CC BY-NC-SA 4.0，仅限非商业用途]
+  - [获取, 2026-08 起托管在 Hugging Face；原 OneDrive 链接已失效]
+  scenes: 体育场开阔区域、室内外交替的复杂环境，以及城市道路驾驶。官方 README 没有逐条说明每条序列的载体。
+  ground_truth:
+  - [ZED-F9P 内置 RTK 引擎，基站约 3 km 外, 开阔处标称 1 cm；遮挡环境下的真值质量官方未说明]
+  metric: ATE；GNSS 相关方法通常还看全局坐标下的位置误差
+  format: ROS bag；GNSS 话题为 gnss_comm 消息。仓库 toolkit 提供 bag2rinex（转 RINEX，可交给 RTKLIB 处理）和 bag2rtk_solution（把 RTK 解导出为 CSV），并附星历 RINEX 文件。
+  tips:
+  - 真值与 GNSS 输入来自同一台接收机，不是独立参考；评测 GNSS 融合方法时要说明这一点。
+  - 1 cm 只在开阔环境成立；complex_environment 和 urban_driving 应先用导出 CSV 中的 carr_soln、fix_type 字段筛掉非固定解。
+  - 相机与 GNSS 的时间对齐依赖 /external_trigger 话题。
+  - toolkit 依赖 gnss_comm，输入输出路径要在 C++ 源码里改好再编译。
+  first_try: 先在 sports_field 上跑 GVINS，再关掉 GNSS 因子跑一次 VINS，对比全局漂移。
+  citation: Cao et al., GVINS - Tightly Coupled GNSS-Visual-Inertial Fusion for Smooth and Consistent State Estimation, T-RO 2022
+  paper: https://arxiv.org/abs/2103.07899
+figures_page: https://github.com/HKUST-Aerial-Robotics/GVINS-Dataset
+figures:
+- src: images/gvins-dataset/01.jpg
+  caption: 头盔式传感器套件：GNSS 天线、IMU 与相机
+  source: GitHub
+  original: https://github.com/HKUST-Aerial-Robotics/GVINS-Dataset/raw/main/figures/sensorsuit.jpg
+- src: images/gvins-dataset/02.jpg
+  caption: 基于 GNSS PPS 的硬件时间同步
+  source: GitHub
+  original: https://github.com/HKUST-Aerial-Robotics/GVINS-Dataset/raw/main/figures/device_sync.jpg

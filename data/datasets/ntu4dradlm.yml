@@ -1,0 +1,57 @@
+name: NTU4DRadLM
+year: 2023
+venue: ITSC
+directions: [novel]
+platform: multi
+platform_label: 手推车 / 汽车
+sensors: Oculii Eagle 4D 雷达、iRay 热红外、Livox Horizon、网络相机、VN-100 IMU、u-blox F9P RTK
+sensor_tags: [雷达, 热红外, LiDAR, 相机, IMU, GNSS]
+scenes: 南洋理工校园：停车场、花园、校园道路
+ground_truth: R2LIVE 里程计，再用 RTK（仅汽车序列）与回环做位姿图优化
+saturation: 2
+why: 以 4D 雷达为中心、同时带热红外的定位建图数据，有低速和车速两种平台，并配套开源的 4DRadarSLAM 基线。
+url: https://github.com/junzhang2016/NTU4DRadLM
+institution: 南洋理工大学
+citations: 65
+repo: junzhang2016/NTU4DRadLM
+stars: 194
+applications: [4DRadarSLAM 基线评测]
+detail:
+  tagline: 4D 雷达 + 热红外的定位建图数据
+  motivation: 已有 4D 雷达数据集多面向目标检测，缺少为 SLAM 设计、带回环的数据。作者有意让路线重叠以产生回环，并给出纯雷达、雷达+IMU、雷达+热红外三类基线。
+  rig: 同一套传感器分别装在人推的手推车（约 1 m/s）和汽车（25–30 km/h）上，由 Intel NUC 记录。
+  sensors:
+  - [4D 雷达, Oculii Eagle, 12 Hz，输出 x、y、z、多普勒与功率]
+  - [热红外, iRay Micro III 640T, 25 Hz，640×512]
+  - [LiDAR, Livox Horizon, 10 Hz]
+  - [相机, USB 网络相机, 30 Hz，640×480]
+  - [IMU, VectorNav VN-100, 200 Hz]
+  - [RTK GPS, u-blox F9P, 20 Hz；仅汽车序列]
+  scale:
+  - [序列, 6 条：手推车 cp / garden / nyl，汽车 loop1–3]
+  - [规模, 约 17.6 km、85 分钟、50 GB]
+  - [许可, 仓库标注 MIT，未单独说明数据许可]
+  - [获取, README 给出下载短链接]
+  scenes: 结构化的停车场（cp）、非结构化的花园（garden）、半结构化的校园道路（nyl 与三条汽车环线）。没有恶劣天气序列。
+  ground_truth:
+  - [R2LIVE 激光-视觉-惯性里程计，再用 RTK 与回环做 g2o 位姿图优化, 论文未给出数值精度]
+  metric: rpg_trajectory_evaluation 计算 ATE 与相对误差
+  format: ROS1 bag（按 3 GB 分包），每条附 gt_odom.txt；calib/ 下为 KITTI 格式的内外参。
+  tips:
+  - 真值由 LiDAR SLAM 生成，不是独立测量；用它评测 LiDAR 方法时要说明。
+  - 手推车序列没有 GPS，真值只靠 R2LIVE 与回环。
+  - 把 LiDAR 轨迹当雷达真值时需要雷达-LiDAR 外参。
+  - 论文与 README 对 IMU、GPS 型号的写法略有不同。
+  first_try: 在 cp 上跑 4DRadarSLAM（论文中纯雷达 gicp 基线 ATE 3.96 m），再打开回环对比。
+  citation: Zhang et al., NTU4DRadLM - 4D Radar-centric Multi-Modal Dataset for Localization and Mapping, ITSC 2023
+  paper: https://arxiv.org/abs/2309.00962
+figures_page: https://github.com/junzhang2016/NTU4DRadLM
+figures:
+- src: images/ntu4dradlm/01.png
+  caption: 手推车与汽车两种采集平台
+  source: GitHub
+  original: https://github.com/junzhang2016/NTU4DRadLM/raw/main/docs/images/fig_intro.png
+- src: images/ntu4dradlm/02.png
+  caption: 六条轨迹在南洋理工校园的分布
+  source: GitHub
+  original: https://github.com/junzhang2016/NTU4DRadLM/raw/main/docs/images/fig_all_traj_google_earth.png

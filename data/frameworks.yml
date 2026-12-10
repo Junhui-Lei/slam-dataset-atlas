@@ -92,3 +92,14 @@
   note: 这是少数带真值的框架配套数据（Leica 全站仪），已作为正式数据集收录。
   open: ENWIDE
   stars: 528
+- n: LiLi-OM
+  org: 德国卡尔斯鲁厄理工 ISAS 实验室
+  gt: false
+  url: https://github.com/KIT-ISAS/lili-om
+  data:
+  - FR_IOSB 数据：Livox Horizon + Xsens MTi-670，Fraunhofer IOSB 园区的 Short、Tree（灌木丛）、Long 三段
+  - FR_IOSB_Short_64：Velodyne HDL-64E 版本，配合旋转式 LiDAR 分支 lili_om_rot
+  sensor: Livox Horizon（10 Hz）+ Xsens MTi-670（200 Hz）；另有 HDL-64E 版本
+  use: 港大以外较早的 Livox 固态激光惯性数据，也可改用 Horizon 内置 IMU 运行。
+  note: 数据放在 KIT 的服务器上；论文只报告起点到终点的闭合误差，没有真值轨迹。官方提醒系统要从静止状态启动。
+  stars: 616

@@ -1,0 +1,48 @@
+name: UTIL
+year: 2024
+venue: IJRR
+directions: [fusion]
+platform: uav
+platform_label: 室内四旋翼（Crazyflie Bolt）
+sensors: Decawave DWM1000 UWB（TDOA2 / TDOA3）、IMU、光流、ToF 测高
+sensor_tags: [UWB, IMU]
+scenes: 约 7×8×3.5 m 室内飞行场地，含纸板、金属、木头、塑料、泡沫等遮挡物和移动的金属障碍
+ground_truth: Vicon 动捕（200 Hz，毫米级）
+saturation: 2
+why: 专门研究 UWB TDOA 定位的数据，覆盖视距和多种材质的非视距遮挡，适合单独建模 UWB 偏差与 NLOS 误差。
+url: https://utiasdsl.github.io/util-uwb-dataset/
+institution: 多伦多大学 UTIAS 动态系统实验室
+citations: 79
+repo: learnsyslab/util-uwb-dataset
+stars: 62
+applications: [连续时间 UWB-惯性融合（SFUISE）, UWB TDOA 锚点布设研究（RA-L 2022）]
+detail:
+  tagline: UWB TDOA 在遮挡下的表现
+  motivation: UWB TDOA 可支持任意数量的标签，但多径、非视距和芯片自身的偏差会显著影响精度，缺少系统采集的公开数据。
+  rig: 基于 Crazyflie Bolt 飞控的定制四旋翼，顶部装 UWB 标签，记录到 microSD 卡。锚点用 Leica 全站仪测量位置。
+  sensors:
+  - [UWB, Decawave DWM1000（Bitcraze LPS）, TDOA2（集中式）与 TDOA3（分布式）；每种构型 8 个锚点]
+  - [IMU, 飞控板载, 频率未注明]
+  - [光流 / ToF, Bitcraze Flow deck, 频率未注明]
+  scale:
+  - [识别数据, 两锚点一标签的静态测试，每段 1 分钟；视距距离、角度和 6 种遮挡物]
+  - [飞行数据, 约 150 分钟，4 种锚点构型，平均速度 0.45 m/s]
+  scenes: 地面铺有 AprilTag 垫子的室内飞行场地；4 种锚点构型，既有无遮挡飞行，也有静态遮挡和移动金属障碍。
+  ground_truth:
+  - [Vicon Vantage+ 动捕，200 Hz, 毫米级]
+  metric: 位置 RMSE
+  format: 飞行数据提供 CSV 和 rosbag；数据解析仓库提供 Python 与 MATLAB 脚本。
+  tips: [DW1000 芯片有与姿态相关的测量偏差。, 第 4 种构型有障碍物，常规估计器的精度会明显下降。, 场地较小，只适合研究 UWB 定位本身，不适合大尺度建图。]
+  first_try: 在无遮挡的构型上跑 UWB + IMU 的 EKF，再换到第 4 种构型，观察非视距带来的误差。
+  citation: Zhao et al., UTIL - An Ultra-Wideband Time-Difference-of-Arrival Indoor Localization Dataset, IJRR 2024
+  paper: https://arxiv.org/abs/2203.14471
+figures_page: https://arxiv.org/html/2203.14471v6
+figures:
+- src: images/util/01.png
+  caption: 飞行场地，绿圈为 UWB 锚点（论文图 9）
+  source: 论文
+  original: https://arxiv.org/html/2203.14471v6/figure9.png
+- src: images/util/02.png
+  caption: 定制四旋翼（论文图 11）
+  source: 论文
+  original: https://arxiv.org/html/2203.14471v6/figure11.png

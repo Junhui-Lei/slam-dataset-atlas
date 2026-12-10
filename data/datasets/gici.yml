@@ -1,0 +1,51 @@
+name: GICI Dataset
+year: 2023
+venue: RA-L（GICI-LIB）
+directions: [fusion]
+platform: car
+platform_label: 车载
+sensors: Tersus David30 多频 GNSS、BMI088 IMU、MT9V034 相机、Livox Mid-70
+sensor_tags: [GNSS, IMU, 相机, LiDAR]
+scenes: 上海：开阔、林荫道、普通城区、密集城区，另有两条市中心长时序列
+ground_truth: 光纤 IMU 与 GNSS 原始观测联合后处理
+saturation: 2
+why: 作者称这是首个随原始 GNSS 观测附带实时 OSR / SSR 改正数的数据集，适合研究 RTK、PPP 与视觉惯性的融合，场景按遮挡程度分级。
+url: https://github.com/chichengcn/gici-open-dataset
+institution: 上海交通大学
+citations: 68
+citations_note: 随 GICI-LIB 论文发布，引用数为该论文
+repo: chichengcn/gici-open-dataset
+stars: 100
+applications: [GICI-LIB 论文评测]
+detail:
+  tagline: 带改正数的 GNSS / INS / 相机车载数据
+  motivation: 配合开源的 GICI-LIB 组合导航库发布，用同一套数据覆盖从开阔天空到密集城区的 GNSS 质量变化，方便比较 RTK、PPP 和多传感器融合。
+  rig: 汽车平台。自研 GICI 板集成 BMI088 IMU 与 MT9V034 相机，另有 Tersus David30 多频接收机、Livox Mid-70 和用于真值的光纤 IMU，各传感器硬件同步。
+  sensors:
+  - [GNSS, Tersus David30, 多频；RTK 基准数据来自千寻 SI，SSR 来自 IGS 数据流]
+  - [IMU, Bosch BMI088, 频率未注明]
+  - [相机, Onsemi MT9V034, 内外参见 intrinsics_and_extrinsics.yaml]
+  - [LiDAR, Livox Mid-70, 频率未注明]
+  - [参考 IMU, 光纤 IMU, 仅用于生成真值]
+  scale:
+  - [序列, 12 条：短时 10 条（4 类场景各 2–3 条，每条数分钟），长时 2 条（数十分钟）]
+  - [大小, 每条 0.5–8.2 GB]
+  - [许可, 仓库标注 GPL-3.0，未单独说明数据许可]
+  - [获取, OneDrive、百度网盘]
+  scenes: 短时序列按开阔、林荫道、普通城区、密集城区四类场景分组；两条长时序列在上海市中心，覆盖以上几类场景。
+  ground_truth:
+  - [光纤 IMU 与 GNSS 原始观测联合后处理, 精度官方未注明；真值在光纤 IMU 坐标系下]
+  metric: 位置误差（GNSS 解比较天线位置，融合解比较本体位姿）
+  format: 原始数据为 .bin，用 gici_files_to_rosbag 转成 ROS bag；每条序列附 ground_truth.txt。GICI-LIB 的 tools/evaluation 提供 ie_to_nmea、nmea_pose_to_pose（转到本体系）、nmea_to_tum 等转换工具。
+  tips:
+  - 比较前先把真值从光纤 IMU 坐标系转到本体系；纯 GNSS 解还要再平移到天线位置。
+  - 传感器频率和 GNSS 频点没写在 README 里，需看标定文件和 GICI-LIB 手册。
+  first_try: 用 GICI-LIB 在开阔场景 1.1 上跑 RTK，再换到密集城区 4.x，比较 RTK 单独定位与 RTK/INS/相机融合的差别。
+  citation: Chi et al., GICI-LIB - A GNSS/INS/Camera Integrated Navigation Library, RA-L 2023
+  paper: https://arxiv.org/abs/2306.13268
+figures_page: https://github.com/chichengcn/gici-open-dataset
+figures:
+- src: images/gici/01.png
+  caption: 车顶传感器布置（左）与各坐标系（右）
+  source: GitHub
+  original: https://github.com/chichengcn/gici-open-dataset/raw/master/figures/platform_and_coordinates_sideway.png

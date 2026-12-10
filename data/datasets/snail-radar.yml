@@ -1,0 +1,59 @@
+name: SNAIL Radar
+year: 2025
+venue: IJRR
+directions: [novel, robust]
+platform: multi
+platform_label: 手持 / 电动自行车 / SUV
+sensors: Oculii Eagle 与 Continental ARS548 两款 4D 雷达、Hesai XT32、ZED2i、MTi3DK IMU、Bynav X36D GNSS/INS
+sensor_tags: [雷达, LiDAR, 相机, IMU, GNSS]
+scenes: 武汉大学校园、城市峡谷、高楼、带隧道与高架的快速路；超过一半序列为雨天、黄昏或夜间
+ground_truth: 地面激光扫描（TLS）地图上的 LIO 定位，覆盖起止段；全程另有融合轨迹
+saturation: 2
+why: 规模大、雨夜比例高的 4D 雷达 SLAM 基准，同时装有点密度相差很大的两款 4D 雷达，可直接对照。
+url: https://snail-radar.github.io
+institution: 武汉大学测绘遥感信息工程国家重点实验室
+citations: 39
+repo: snail-radar/dataset_tools
+stars: 25
+detail:
+  tagline: 雨夜、隧道与高架下的 4D 雷达 SLAM
+  motivation: 4D 雷达在雨雾和黑暗中仍可用，但缺少大规模、多平台、带可靠参考轨迹的 SLAM 基准。
+  rig: 三种平台共用一套核心传感器（XT32、Eagle、ZED2i、X36D）；电动车与 SUV 另加 ARS548 和 MTi3DK，X36D 为双天线。
+  sensors:
+  - [4D 雷达, Oculii Eagle, 15 Hz，增强点云约 7500 点/帧]
+  - [4D 雷达, Continental ARS548, 15 Hz，约 150 点/帧；仅电动车与 SUV，2023-11-01 起]
+  - [LiDAR, Hesai Pandar XT32, 10 Hz]
+  - [相机, ZED2i 双目, 20 Hz，1280×720；2023-12-08 起降为 640×360]
+  - [IMU, ZED2i 内置 / XSens MTi3DK, 400 Hz / 100 Hz]
+  - [GNSS/INS, Bynav X36D, 100 Hz 实时解]
+  scale:
+  - [序列, 44 条、8 条路线：手持 6、电动车 14、SUV 24]
+  - [规模, 按官方逐序列表格合计约 124 km、9 小时]
+  - [许可, ODbL 1.0（数据库）/ DbCL 1.0（内容）]
+  - [获取, OneDrive、百度网盘]
+  scenes: 植被茂密的校园、城市峡谷、星湖大楼等高楼区，以及带长隧道和高架的八一路快速路；包含小雨到大雨、黄昏与夜间。
+  ground_truth:
+  - - Leica RTC360 扫描 93 站拼成 TLS 地图，再用扩展 FAST-LIO2 在地图上定位，正反向结果取平均
+    - 只覆盖 TLS 范围内的起止段；正反向中位偏差 0.5–1.4 cm
+  - [CPGO 融合 KISS-ICP、TLS 定位、GNSS/INS 与 IMU 的全程轨迹, 水平优于 0.15 m、垂直 1 m 内；官方说明只用于地点识别]
+  metric: 起止段参考轨迹上的 ATE / RPE；全程轨迹用于地点识别评测
+  format: 每条序列有 ROS1 bag 和文件夹两种形式（点云 .pcd、图像 .jpg、IMU 与 GNSS .txt）；dataset_tools 提供 Python 读取转换和 MATLAB 标定脚本。
+  tips:
+  - 用 2025-05-01 及之后上传的版本，它修正了时间偏差和外参；参考轨迹在 2025-07 重新生成过。
+  - 长序列只有起止段（TLS 覆盖范围内）有参考位姿，中间段不能用来算 ATE。
+  - CPGO 全程轨迹精度不够评测里程计。
+  - 2023-11-05 当天 ARS548 安装倾斜，外参按序列单独给出。
+  - 所有手持序列和部分电动车序列没有 ARS548 与 MTi3DK。
+  first_try: 选一条 2023-11 之后的电动车序列，分别用 Eagle 和 ARS548 跑雷达里程计，比较点密度对漂移的影响。
+  citation: Huai et al., SNAIL Radar - A Large-Scale Diverse Benchmark for Evaluating 4D-Radar-Based SLAM, IJRR 2025
+  paper: https://arxiv.org/abs/2407.11705
+figures_page: https://arxiv.org/html/2407.11705v3
+figures:
+- src: images/snail-radar/01.jpg
+  caption: 部分采集路线（论文图 2）
+  source: 论文
+  original: https://arxiv.org/html/2407.11705v3/figures/route1.jpg
+- src: images/snail-radar/02.jpg
+  caption: SUV 上的传感器布置（论文图 3）
+  source: 论文
+  original: https://arxiv.org/html/2407.11705v3/figures/blur_suv-rig.jpg
