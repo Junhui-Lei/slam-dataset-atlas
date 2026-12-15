@@ -227,13 +227,24 @@
 2. 在 [Actions 设置](https://github.com/Junhui-Lei/slam-dataset-atlas/settings/actions) 的 **Workflow permissions** 下启用 **Allow GitHub Actions to create and approve pull requests**。工作流只创建 PR，合并由维护者决定。
 3. 在 **Actions → Discover SLAM datasets → Run workflow** 选择 `main` 可立即运行。勾选仅检索或未设置密钥时，只在运行摘要中列出检索线索，跳过模型调用和 PR。
 
-每次最多调用 DeepSeek 20 次，按 API 用量计费。脚本根据论文摘要、备注和仓库 README 整理双语条目，入口链接必须来自检索结果。没有入口的论文保留在运行摘要。脚本按项目链接、论文和名称去重，也会检查待审 PR 中的数据集文件名。通过校验后，同批新增条目、译文、中英文 README 总表和站点索引一起提交到候选分支。没有新增时不创建 PR。
+[检索脚本](scripts/discover.py) 按顺序查询两个来源。
+
+- **arXiv** 按提交时间从新到旧取最多 100 篇。标题需含 `dataset`、`data set` 或 `benchmark`，摘要需含 `SLAM`、`odometry`、`visual localization` 或 `lidar localization`。摘要和备注没有外部链接的论文只列在运行摘要里。
+- **GitHub** 在新仓库的名称、简介和主题中搜索 `SLAM dataset` 和 `odometry dataset`。每组按星数取前 50 个，排除复刻和已归档仓库。
+
+脚本按项目链接、论文和名称去重，也会检查待审 PR 中的数据集文件名。每次最多调用 DeepSeek 20 次，按 API 用量计费。模型从论文摘要和备注，或仓库简介及 README 前 7,000 个字符中整理双语条目。入口链接必须来自检索结果，实际下载情况需人工核实。通过校验后，同批新增条目、译文、中英文 README 总表和站点索引一起提交到候选分支。没有新增时不创建 PR。
 
 如果候选分支已推送但创建 PR 失败，在运行摘要中找到分支名。修复权限后，手动运行时选择该 `datasets/weekly-…` 分支并取消勾选“仅检索”。工作流会校验已有数据并尝试创建 PR，无需再次调用 DeepSeek。向候选分支推送修改也会触发这项检查。已有 PR 时会沿用原 PR。
 
-审核时请打开原始链接，确认数据可获取，核对年份、许可、传感器、真值覆盖范围和译文。年份默认取论文首次提交年或仓库创建年，饱和度默认标为“空间较大”。如需编辑，修改候选分支的 YAML 后重新运行 `python scripts/build.py`。合并到 `main` 后沿用网站的发布流程。
-
 本地可用 `python scripts/discover.py --dry-run` 只检索。设置同名环境变量后，运行 `python scripts/discover.py --days 14 --limit 20` 将候选写入工作区，再运行构建脚本更新索引。定时频率和调用上限在 `.github/workflows/discover.yml` 中配置。
+
+### 在 PR 里选择要收录的数据集
+
+候选默认全部保留。要只收录第 2 和第 3 项，在每周 PR 的 **Conversation** 页底部新发一条评论，单独写一行 `/keep 2 3`。编号见 PR 正文。只有具备仓库写入权限的人可以筛选。
+
+机器人会在原分支同步条目、译文、中英文总表和网站索引，更新 PR 正文并回复。无需重新检索或调用 DeepSeek。编号始终不变，每次都要列出要保留的全部编号。例如改发 `/keep 1 3` 会从首次提交恢复第 1 项，并移除第 2 项。请新发评论，编辑旧评论不会触发更新。编号无效时整条指令不生效。全部放弃时可直接关闭 PR。
+
+等机器人回复后，在 **Files changed** 确认最终变更。请打开原始链接，确认数据可获取，核对年份、许可、传感器、真值覆盖范围和译文。年份默认取论文首次提交年或仓库创建年，饱和度默认标为“空间较大”。如需编辑，选好后修改候选分支的 YAML 并重新运行 `python scripts/build.py`。维护者合并到 `main` 后网站才会发布。
 
 ## 添加或修改数据集
 

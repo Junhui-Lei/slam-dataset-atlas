@@ -27,6 +27,8 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -65,29 +67,31 @@ jobs:
       - name: Validate saved candidates without repeating the search
         if: startsWith(github.ref, 'refs/heads/datasets/weekly-') && !inputs.dry_run
         run: |
-          git fetch --depth=1 origin main
-          git diff --name-only --diff-filter=A FETCH_HEAD HEAD -- 'data/datasets/*.yml' > "$RUNNER_TEMP/entries"
-          if [[ ! -s "$RUNNER_TEMP/entries" ]]; then
+          if git diff --quiet --diff-filter=A origin/main...HEAD -- 'data/datasets/*.yml'; then
             exit 0
           fi
           python scripts/build.py
           git diff --exit-code -- data/site.json README.md README.en.md
-          python scripts/review.py < "$RUNNER_TEMP/entries" | tee "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
           echo "REVIEW_BRANCH=$GITHUB_REF_NAME" >> "$GITHUB_ENV"
       - name: Open a pull request for review
         if: env.REVIEW_BRANCH != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          existing=$(gh pr list --base main --head "$REVIEW_BRANCH" --state open --json url --jq '.[].url')
+          python scripts/review.py | tee "$RUNNER_TEMP/review.md" >> "$GITHUB_STEP_SUMMARY"
+          existing=$(gh pr list --base main --head "$REVIEW_BRANCH" --state open --json number --jq '.[].number')
           if [[ -n "$existing" ]]; then
-            echo "已有待审核的 PR $existing" >> "$GITHUB_STEP_SUMMARY"
+            endpoint="repos/$GITHUB_REPOSITORY/pulls/$existing"
+            if [[ "$(gh api "$endpoint" --jq .user.login)" == 'github-actions[bot]' ]]; then
+              gh api "$endpoint" -X PATCH -F "body=@$RUNNER_TEMP/review.md" --silent
+            fi
+            echo "已有待审核的 PR #$existing" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           repo="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
           echo "[查看候选分支]($repo/compare/main...$REVIEW_BRANCH)" >> "$GITHUB_STEP_SUMMARY"
           if ! gh pr create --base main --head "$REVIEW_BRANCH" --title "新增 SLAM 数据集 $(date -u +%F)" \
-            --body-file "$RUNNER_TEMP/report.md" > "$RUNNER_TEMP/pr.log" 2>&1; then
+            --body-file "$RUNNER_TEMP/review.md" > "$RUNNER_TEMP/pr.log" 2>&1; then
             cat "$RUNNER_TEMP/pr.log"
             if grep -q 'not permitted to create or approve pull requests' "$RUNNER_TEMP/pr.log"; then
               echo "::error::请在 Settings → Actions → General 开启 Allow GitHub Actions to create and approve pull requests"

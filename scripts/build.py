@@ -30,8 +30,8 @@ X_KEYS = {"tagline": "tag", "motivation": "mot", "rig": "rig", "sensors": "senso
           "tips": "tips", "first_try": "try", "citation": "cite", "paper": "paper"}
 
 
-def load_all():
-    data_dir = ROOT / "data"
+def load_all(root=ROOT):
+    data_dir = root / "data"
     datasets = [(p, load(p)) for p in sorted((data_dir / "datasets").glob("*.yml")) if not p.name.startswith("_")]
     return {
         "datasets": datasets,
@@ -120,23 +120,27 @@ def standalone(site, out, embed_images):
     (out / "standalone.html").write_text(html, encoding="utf-8")
 
 
+def write_catalog(root):
+    src = load_all(root)
+    errors = validate(src)
+    if errors:
+        print("数据校验未通过：", *errors, sep="\n  - ")
+        sys.exit(1)
+    site = to_site_json(src)
+    update_readme(src, root / "README.md", "zh")
+    update_readme(src, root / "README.en.md", "en")
+    site_json = json.dumps(site, ensure_ascii=False, separators=(",", ":"))
+    (root / "data/site.json").write_text(site_json, encoding="utf-8")
+    return site
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default="_site")
     ap.add_argument("--embed-images", action="store_true")
     args = ap.parse_args()
 
-    src = load_all()
-    errors = validate(src)
-    if errors:
-        print("数据校验未通过：", *errors, sep="\n  - ")
-        sys.exit(1)
-    site = to_site_json(src)
-    update_readme(src, ROOT / "README.md", "zh")
-    update_readme(src, ROOT / "README.en.md", "en")
-    site_json = json.dumps(site, ensure_ascii=False, separators=(",", ":"))
-    (ROOT / "data/site.json").write_text(site_json, encoding="utf-8")
-
+    site = write_catalog(ROOT)
     out = ROOT / args.out
     if out.exists():
         shutil.rmtree(out)
@@ -146,7 +150,7 @@ def main():
     if (ROOT / "images").is_dir():
         shutil.copytree(ROOT / "images", out / "images")
     (out / "data").mkdir()
-    (out / "data/site.json").write_text(site_json, encoding="utf-8")
+    shutil.copy(ROOT / "data/site.json", out / "data/site.json")
     (out / ".nojekyll").touch()
     standalone(json.loads(json.dumps(site)), out, args.embed_images)
     print(f"完成：{len(site['D'])} 个数据集，{len(site['FW'])} 个框架 → {out.relative_to(ROOT)}/")
