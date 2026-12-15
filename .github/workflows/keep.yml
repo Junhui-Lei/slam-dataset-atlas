@@ -1,0 +1,32 @@
+name: Select SLAM datasets
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  select:
+    if: >-
+      github.event.issue.pull_request &&
+      github.event.issue.state == 'open' &&
+      github.event.issue.user.login == 'github-actions[bot]' &&
+      startsWith(github.event.comment.body, '/keep')
+    concurrency: keep-datasets-${{ github.event.issue.number }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Update the weekly PR from the maintainer's selection
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/keep.py

@@ -221,13 +221,26 @@ An absolute trajectory error of 0.1 m means different things with a motion captu
 2. Under **Workflow permissions** in [Actions settings](https://github.com/Junhui-Lei/slam-dataset-atlas/settings/actions), enable **Allow GitHub Actions to create and approve pull requests**. The workflow opens a pull request (PR) for a maintainer to review and merge.
 3. To run immediately, select **Actions → Discover SLAM datasets → Run workflow** on `main`. The search-only option lists leads in the run summary without calling DeepSeek or opening a PR. The same behavior applies when the key is missing.
 
-Each run makes up to 20 billable DeepSeek requests. The script uses abstracts, paper comments and repository READMEs to propose bilingual entries. Dataset links must come from the search results. The summary retains papers without access links. The script checks for duplicates by project URL, paper and name, including dataset filenames in open PRs.
+The [discovery script](scripts/discover.py) searches two sources in order.
+
+- **arXiv** returns up to 100 papers, newest submissions first. The title must contain `dataset`, `data set` or `benchmark`. The abstract must contain `SLAM`, `odometry`, `visual localization` or `lidar localization`. Papers with no external links in the abstract or comments appear only in the run summary.
+- **GitHub** searches new repository names, descriptions and topics for `SLAM dataset` and `odometry dataset`. Each query returns up to 50 results by star count, excluding forks and archived repositories.
+
+The script checks for duplicates by project URL, paper and name, including dataset filenames in open PRs. Each run makes up to 20 billable DeepSeek requests. The model uses the abstract and comments or the repository description and the first 7,000 characters of its README to propose bilingual entries. Links must come from the search results. Reviewers check that the data is available for download.
 
 When candidates pass validation, the workflow submits the dataset files, translations, both README tables and the site index together. A run with no new entries creates no PR. Check access, year, license, sensors, reference coverage and translations before merging. The initial year comes from the first arXiv submission or the repository creation date. New entries default to **Room to improve**.
 
 If PR creation fails after the branch is pushed, find the branch in the run summary. After fixing permissions, select that `datasets/weekly-…` branch under **Run workflow** and leave the search-only option unchecked. The workflow validates the saved entries and opens the PR without calling DeepSeek again. Pushing changes to a candidate branch also runs this check. An existing PR stays open for the same branch.
 
 To preview locally, run `python scripts/discover.py --dry-run`. To write candidates, set the environment variable `DEEPSEEK_API_KEY`, run `python scripts/discover.py --days 14 --limit 20` and rebuild. The [workflow file](.github/workflows/discover.yml) sets the schedule and request limit.
+
+### Select datasets in a pull request
+
+The weekly PR includes all candidates by default. To keep only entries 2 and 3, post `/keep 2 3` on its own line in a new comment under **Conversation**. Use the numbers in the PR description. This command requires write access to the repository.
+
+The bot updates the candidate files, translations, both README tables and the site index on the same branch. It updates the PR description and replies without running another search or calling DeepSeek. Numbers stay fixed. List the entire selection each time. For example, a new comment with `/keep 1 3` restores entry 1 from the first commit and removes entry 2. Editing a comment has no effect. An invalid number leaves the whole selection unchanged. Close the PR to skip all candidates.
+
+Wait for the reply and check **Files changed**. Make any manual edits after selecting candidates, then run `python scripts/build.py`. The website updates when a maintainer merges the PR into `main`.
 
 ## Add or update a dataset
 
