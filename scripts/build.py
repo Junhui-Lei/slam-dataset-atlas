@@ -68,32 +68,34 @@ def to_site_json(src):
             "FW": FW, "FWSTARS": FWSTARS, "EN": src["en"], "UPDATED": s["updated"]}
 
 
-def readme_table(src):
-    """生成 README 里的数据集总表（按年份排序）。"""
+def readme_table(src, lang):
+    """中英文总表共用站点的分类、译文和排序。"""
     site = src["site"]
     plats, sat = site["platforms"], site["saturation_labels"]
-    rows = ["| 数据集 | 年份 | 出处 | 平台 | 传感器 | 轨迹参考 | 饱和度 |", "|---|---|---|---|---|---|---|"]
-    cell = lambda t: str(t).replace("|", "\\|").replace("\n", " ")
+    translations = src["en"] if lang == "en" else {}
+    header = ("| Dataset | Year | Venue | Platform | Sensors | Trajectory reference | Saturation |"
+              if lang == "en" else "| 数据集 | 年份 | 出处 | 平台 | 传感器 | 轨迹参考 | 饱和度 |")
+    rows = [header, "|---|---|---|---|---|---|---|"]
+
+    def cell(text):
+        return text.replace("|", "\\|").replace("\n", " ")
+
     for d in sorted((d for _, d in src["datasets"]), key=lambda d: (d["year"], d["name"].lower())):
-        rows.append(f"| [{cell(d['name'])}]({d['url']}) | {d['year']} | {cell(d['venue'])} | {cell(plats[d['platform']])} "
-                    f"| {cell(d['sensors'])} | {cell(d['ground_truth'])} | {sat[d['saturation']]} |")
+        fields = [d["venue"], plats[d["platform"]], d["sensors"], d["ground_truth"], sat[d["saturation"]]]
+        values = " | ".join(cell(translations.get(value, value)) for value in fields)
+        rows.append(f"| [{cell(d['name'])}]({d['url']}) | {d['year']} | {values} |")
     return "\n".join(rows)
 
 
-def update_readme(src):
-    path = ROOT / "README.md"
-    if not path.is_file():
-        return
+def update_readme(src, path, lang):
     text = path.read_text(encoding="utf-8")
     start, end = "<!-- datasets:start -->", "<!-- datasets:end -->"
-    if start not in text or end not in text:
-        return
     head, rest = text.split(start, 1)
     tail = rest.split(end, 1)[1]
-    new = f"{head}{start}\n{readme_table(src)}\n{end}{tail}"
+    new = f"{head}{start}\n{readme_table(src, lang)}\n{end}{tail}"
     if new != text:
         path.write_text(new, encoding="utf-8")
-        print("已更新 README.md 的数据集总表")
+        print(f"已更新 {path.name} 的数据集总表")
 
 
 def data_uri(path):
@@ -130,7 +132,8 @@ def main():
         print("数据校验未通过：", *errors, sep="\n  - ")
         sys.exit(1)
     site = to_site_json(src)
-    update_readme(src)
+    update_readme(src, ROOT / "README.md", "zh")
+    update_readme(src, ROOT / "README.en.md", "en")
     site_json = json.dumps(site, ensure_ascii=False, separators=(",", ":"))
     (ROOT / "data/site.json").write_text(site_json, encoding="utf-8")
 

@@ -1,10 +1,12 @@
 # SLAM Dataset Atlas · SLAM 数据集导航
 
+**简体中文** · [English README](README.en.md)
+
 公开 SLAM / 里程计数据集导览：按研究方向、传感器和平台检索，标出哪些已经饱和、哪些还有空间，并说明每个数据集的轨迹真值能说明什么、不能说明什么。
 
 *A guide to public SLAM and odometry datasets, organized by research question. This repository only links to the official sources; it does not host any dataset files.*
 
-## [中文网站](https://junhui-lei.github.io/slam-dataset-atlas/?lang=zh) · [English](https://junhui-lei.github.io/slam-dataset-atlas/?lang=en)
+## [中文网站](https://junhui-lei.github.io/slam-dataset-atlas/?lang=zh) · [English website](https://junhui-lei.github.io/slam-dataset-atlas/?lang=en)
 
 首页和数据集专页右上角可切换语言，浏览器会记住选择。搜索同时匹配中英文。分享英文专页时可用 [GEODE 的英文链接](https://junhui-lei.github.io/slam-dataset-atlas/?lang=en#ds=GEODE) 这样的格式。
 
@@ -67,8 +69,8 @@
 这些传感器单独都不能定位，但能提供某一维度的稳定约束：气压/水压约束高度，UWB提供到锚点的距离，轮速约束平面速度。研究它们在主传感器退化时能补上多少。
 
 - **可以追问：** 辅助测量的误差（如气压漂移）怎样在线估计？
-- **建议先看：** [ADVIO](https://github.com/AaltoVision/ADVIO)，目录中带气压计的数据很少（气压/水压只有ADVIO与AQUALOC），ADVIO还覆盖多楼层与电梯。
-- **相关数据集：** [ADVIO](https://github.com/AaltoVision/ADVIO)、[AQUALOC](https://www.lirmm.fr/aqualoc/)、[NTU VIRAL](https://ntu-aris.github.io/ntu_viral_dataset/) ★、[MCD](https://mcdviral.github.io/)、[Complex Urban](https://sites.google.com/view/complex-urban-dataset)、[NCLT](https://robots.engin.umich.edu/nclt/index.html)、[Boreas](https://www.boreas.utias.utoronto.ca/) ★、[M3DGR](https://github.com/sjtuyinjie/M3DGR)、[i2Nav-Robot](https://github.com/i2Nav-WHU/i2Nav-Robot)、[UTIL](https://utiasdsl.github.io/util-uwb-dataset/)、[GrandTour](https://grand-tour.leggedrobotics.com/)、[Leg-KILO](https://github.com/ouguangjun/legkilo-dataset)、[LIKO](https://github.com/Mr-Zqr/LIKO)、[KILVO](https://github.com/JixinGao/KILVO)、[HR²-KILO](https://github.com/JixinGao/HR2-KILO)、[SSIO Humanoid G1](https://huggingface.co/datasets/Open-IO/humanoid-g1-odometry)
+- **建议先看：** [ADVIO](https://github.com/AaltoVision/ADVIO)，可以用手机气压计研究楼层变化与电梯运动。森林越野场景可看 [FoMo](https://fomo.norlab.ulaval.ca)，水下压力测量可看 [AQUALOC](https://www.lirmm.fr/aqualoc/)。
+- **相关数据集：** [ADVIO](https://github.com/AaltoVision/ADVIO)、[FoMo](https://fomo.norlab.ulaval.ca)、[AQUALOC](https://www.lirmm.fr/aqualoc/)、[NTU VIRAL](https://ntu-aris.github.io/ntu_viral_dataset/) ★、[MCD](https://mcdviral.github.io/)、[Complex Urban](https://sites.google.com/view/complex-urban-dataset)、[NCLT](https://robots.engin.umich.edu/nclt/index.html)、[Boreas](https://www.boreas.utias.utoronto.ca/) ★、[M3DGR](https://github.com/sjtuyinjie/M3DGR)、[i2Nav-Robot](https://github.com/i2Nav-WHU/i2Nav-Robot)、[UTIL](https://utiasdsl.github.io/util-uwb-dataset/)、[GrandTour](https://grand-tour.leggedrobotics.com/)、[Leg-KILO](https://github.com/ouguangjun/legkilo-dataset)、[LIKO](https://github.com/Mr-Zqr/LIKO)、[KILVO](https://github.com/JixinGao/KILVO)、[HR²-KILO](https://github.com/JixinGao/HR2-KILO)、[SSIO Humanoid G1](https://huggingface.co/datasets/Open-IO/humanoid-g1-odometry)
 
 ### 08. 低成本与消费级传感器：手机、行人、AR
 
@@ -225,7 +227,9 @@
 2. 在 [Actions 设置](https://github.com/Junhui-Lei/slam-dataset-atlas/settings/actions) 的 **Workflow permissions** 下启用 **Allow GitHub Actions to create and approve pull requests**。工作流只创建 PR，合并由维护者决定。
 3. 在 **Actions → Discover SLAM datasets → Run workflow** 选择 `main` 可立即运行。勾选仅检索或未设置密钥时，只在运行摘要中列出检索线索，跳过模型调用和 PR。
 
-每次最多调用 DeepSeek 20 次，按 API 用量计费。脚本根据论文摘要、备注和仓库 README 整理双语条目，入口链接必须来自检索结果。没有入口的论文保留在运行摘要。脚本按项目链接、论文和名称去重，也会检查待审 PR 中的数据集文件名。通过校验后，同批新增条目、译文、README 总表和站点索引一起提交到候选分支。没有新增时不创建 PR。
+每次最多调用 DeepSeek 20 次，按 API 用量计费。脚本根据论文摘要、备注和仓库 README 整理双语条目，入口链接必须来自检索结果。没有入口的论文保留在运行摘要。脚本按项目链接、论文和名称去重，也会检查待审 PR 中的数据集文件名。通过校验后，同批新增条目、译文、中英文 README 总表和站点索引一起提交到候选分支。没有新增时不创建 PR。
+
+如果候选分支已推送但创建 PR 失败，在运行摘要中找到分支名。修复权限后，手动运行时选择该 `datasets/weekly-…` 分支并取消勾选“仅检索”。工作流会校验已有数据并尝试创建 PR，无需再次调用 DeepSeek。向候选分支推送修改也会触发这项检查。已有 PR 时会沿用原 PR。
 
 审核时请打开原始链接，确认数据可获取，核对年份、许可、传感器、真值覆盖范围和译文。年份默认取论文首次提交年或仓库创建年，饱和度默认标为“空间较大”。如需编辑，修改候选分支的 YAML 后重新运行 `python scripts/build.py`。合并到 `main` 后沿用网站的发布流程。
 
@@ -236,8 +240,8 @@
 1. 复制 `data/datasets/_template.yml`，改名为小写加连字符的文件名，例如 `my-dataset.yml`。
 2. 填写必填字段，删除留空的可选段。在 `data/en.yml` 添加对应译文，例如 `"室内长廊": "Indoor corridor"`。相同原文共用译文，缺少译文时显示原文。将 `data/site.yml` 的 `updated` 设为更新月份（YYYY-MM）。
 3. 如果图片用的是外链，可以运行 `python scripts/fetch_images.py my-dataset` 下载到 `images/`。
-4. 运行 `python scripts/build.py`，校验字段并更新数据集总表和 `data/site.json`。
-5. 将更新后的 YAML、图片、`data/site.json` 和 README 一并提交。
+4. 运行 `python scripts/build.py`，校验字段并更新两份 README 的数据集总表和 `data/site.json`。
+5. 将更新后的 YAML、图片、`data/site.json`、`README.md` 和 `README.en.md` 一并提交。
 
 想放进“代表数据集”，在 `data/site.yml` 的 `tour` 里加上名称。新增研究方向改 `data/directions.yml`，新增传感器标签或平台改 `data/site.yml`。
 

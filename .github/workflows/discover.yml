@@ -3,6 +3,8 @@ name: Discover SLAM datasets
 on:
   schedule:
     - cron: "17 0 * * 1"
+  push:
+    branches: ['datasets/weekly-*']
   workflow_dispatch:
     inputs:
       dry_run:
@@ -20,16 +22,17 @@ concurrency:
 
 jobs:
   discover:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/datasets/weekly-')
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - name: Search arXiv and GitHub
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
@@ -44,25 +47,52 @@ jobs:
           python scripts/discover.py --days 14 --limit 20 "${options[@]}" \
             --pending "$RUNNER_TEMP/pending" --report "$RUNNER_TEMP/report.md"
           cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
-      - name: Validate and build candidate catalog
-        id: build
+      - name: Validate and save new candidates
+        if: github.ref == 'refs/heads/main'
         run: |
-          if [[ -n "$(git status --porcelain -- data/datasets)" ]]; then
-            python scripts/build.py
-            echo "changed=true" >> "$GITHUB_OUTPUT"
+          if [[ -z "$(git status --porcelain -- data/datasets)" ]]; then
+            exit 0
           fi
-      - name: Open a pull request for review
-        if: steps.build.outputs.changed == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
+          python scripts/build.py
           branch="datasets/weekly-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git switch -c "$branch"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/datasets data/en.yml data/site.yml data/site.json README.md
+          git add data/datasets data/en.yml data/site.yml data/site.json README.md README.en.md
           git commit -m "收录近期公开的 SLAM 数据集"
           git push origin "$branch"
-          echo "[在 GitHub 查看候选分支并发起审阅]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch)" >> "$GITHUB_STEP_SUMMARY"
-          gh pr create --base main --head "$branch" --title "新增 SLAM 数据集 $(date -u +%F)" \
-            --body-file "$RUNNER_TEMP/report.md"
+          echo "REVIEW_BRANCH=$branch" >> "$GITHUB_ENV"
+      - name: Validate saved candidates without repeating the search
+        if: startsWith(github.ref, 'refs/heads/datasets/weekly-') && !inputs.dry_run
+        run: |
+          git fetch --depth=1 origin main
+          git diff --name-only --diff-filter=A FETCH_HEAD HEAD -- 'data/datasets/*.yml' > "$RUNNER_TEMP/entries"
+          if [[ ! -s "$RUNNER_TEMP/entries" ]]; then
+            exit 0
+          fi
+          python scripts/build.py
+          git diff --exit-code -- data/site.json README.md README.en.md
+          python scripts/review.py < "$RUNNER_TEMP/entries" | tee "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+          echo "REVIEW_BRANCH=$GITHUB_REF_NAME" >> "$GITHUB_ENV"
+      - name: Open a pull request for review
+        if: env.REVIEW_BRANCH != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          existing=$(gh pr list --base main --head "$REVIEW_BRANCH" --state open --json url --jq '.[].url')
+          if [[ -n "$existing" ]]; then
+            echo "已有待审核的 PR $existing" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          repo="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          echo "[查看候选分支]($repo/compare/main...$REVIEW_BRANCH)" >> "$GITHUB_STEP_SUMMARY"
+          if ! gh pr create --base main --head "$REVIEW_BRANCH" --title "新增 SLAM 数据集 $(date -u +%F)" \
+            --body-file "$RUNNER_TEMP/report.md" > "$RUNNER_TEMP/pr.log" 2>&1; then
+            cat "$RUNNER_TEMP/pr.log"
+            if grep -q 'not permitted to create or approve pull requests' "$RUNNER_TEMP/pr.log"; then
+              echo "::error::请在 Settings → Actions → General 开启 Allow GitHub Actions to create and approve pull requests"
+              echo "在 [Workflow permissions]($repo/settings/actions) 允许创建 PR 并保存。重新手动运行时选择分支 \`$REVIEW_BRANCH\`，即可复用本次数据。" >> "$GITHUB_STEP_SUMMARY"
+            fi
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/pr.log" >> "$GITHUB_STEP_SUMMARY"
