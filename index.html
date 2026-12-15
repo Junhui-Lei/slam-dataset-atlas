@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SLAM 公开数据集导览：从数据集看研究方向</title>
+<title data-en="SLAM Dataset Atlas">SLAM 公开数据集导览：从数据集看研究方向</title>
 <meta name="description" content="公开 SLAM 数据集导览：按研究方向、传感器和平台检索，标注饱和度，附传感器配置、真值来源、评测注意、被引次数与 GitHub Star。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,17 +15,18 @@
 
 <header class="bar">
   <div class="wrap">
-    <span class="title">SLAM 数据集导览</span>
+    <span class="title" data-en="SLAM Dataset Atlas">SLAM 数据集导览</span>
     <nav aria-label="页面目录">
-      <a href="#catalog">数据集总览</a>
-      <a href="#map">研究方向</a>
-      <a href="#tour">代表数据集</a>
-      <a href="#framework">框架自带数据</a>
-      <a href="#timeline">时间线</a>
-      <a href="#about">收录原则</a>
-      <a href="#pitfalls">评测注意</a>
-      <a href="#resources">资源</a>
+      <a href="#catalog" data-en="Catalog">数据集总览</a>
+      <a href="#map" data-en="Topics">研究方向</a>
+      <a href="#tour" data-en="Tour">代表数据集</a>
+      <a href="#framework" data-en="Frameworks">框架自带数据</a>
+      <a href="#timeline" data-en="Timeline">时间线</a>
+      <a href="#about" data-en="About">收录原则</a>
+      <a href="#pitfalls" data-en="Evaluation">评测注意</a>
+      <a href="#resources" data-en="Resources">资源</a>
     </nav>
+    <button class="btn language" type="button" lang="en">English</button>
     <a class="btn" href="https://github.com/Junhui-Lei/slam-dataset-atlas" target="_blank" rel="noopener">GitHub</a>
   </div>
 </header>
@@ -34,15 +35,15 @@
 <section class="slide hero" id="hero">
   <div class="wrap grid">
     <div>
-      <h1>选数据集，<br>就是在选问题</h1>
-      <p class="sub"><span data-count="all">59</span> 个公开 SLAM 数据集，按研究方向、传感器和平台检索，并标出哪些已经饱和、哪些还有空间。每个数据集一页：传感器配置、真值来源、使用注意，以及被引次数和 GitHub Star。</p>
+      <h1><span data-en="Which dataset">选数据集，</span><br><span data-en="fits your question?">就是在选问题</span></h1>
+      <p class="sub"><span data-count="all">73</span><span data-en=" public SLAM datasets, searchable by research topic, sensor and platform. See where there’s room to improve, how each reference trajectory was measured and what to check before evaluating a method."> 个公开 SLAM 数据集，按研究方向、传感器和平台检索，并标出哪些已经饱和、哪些还有空间。每个数据集一页：传感器配置、真值来源、使用注意，以及被引次数和 GitHub Star。</span></p>
       <div class="hero-actions">
-        <a class="btn solid" href="#catalog">查看数据集总览</a>
-        <a class="btn" href="https://github.com/Junhui-Lei/slam-dataset-atlas#添加或修改数据集" target="_blank" rel="noopener">提交新数据集或纠错</a>
+        <a class="btn solid" href="#catalog" data-en="Browse datasets">查看数据集总览</a>
+        <a class="btn" href="https://github.com/Junhui-Lei/slam-dataset-atlas#添加或修改数据集" target="_blank" rel="noopener" data-en="Suggest a dataset or correction">提交新数据集或纠错</a>
       </div>
       <div class="meta">
-        <div><b>收录</b><span data-count="all">37</span> 个数据集，8 个研究方向</div>
-        <div><b>更新</b>2026 年 12 月</div>
+        <div><b data-en="Coverage">收录</b><span data-count="all">73</span><span data-en=" datasets across 8 research topics"> 个数据集，8 个研究方向</span></div>
+        <div><b data-en="Updated">更新</b><span id="updated">2026 年 12 月</span></div>
       </div>
     </div>
     <svg class="traj" viewBox="0 0 520 440" role="img" aria-label="示意图：真值轨迹与存在累积漂移的估计轨迹">
@@ -55,38 +56,38 @@
       <path id="gtPath" class="gt draw" d="M90 360 L90 150 C90 100 120 80 170 80 L380 80 C430 80 450 110 450 150 L450 250 C450 290 425 310 385 310 L250 310 C215 310 200 290 200 255 L200 200 C200 170 225 150 260 150 L330 150 C360 150 370 170 370 195 L370 230 C370 250 355 262 335 262 L290 262"/>
       <path class="est draw-est" d="M90 360 L92 152 C94 103 126 84 177 86 L389 95 C440 99 459 132 456 173 L448 274 C444 316 417 336 376 333 L240 326 C204 323 190 301 192 265 L195 209 C197 178 223 159 259 161 L330 168 C361 171 370 192 368 218 L365 254 C363 275 347 287 326 285 L280 281"/>
       <circle cx="90" cy="360" r="6" fill="var(--ink)"/>
-      <text x="102" y="380">起点</text>
-      <text class="lbl-gt" x="300" y="64">真值轨迹</text>
-      <text class="lbl-est draw-est" x="505" y="362" text-anchor="end">估计轨迹：误差逐渐累积</text>
+      <text x="102" y="380" data-en="Start">起点</text>
+      <text class="lbl-gt" x="300" y="64" data-en="Ground truth">真值轨迹</text>
+      <text class="lbl-est draw-est" x="505" y="362" text-anchor="end" data-en="Estimated trajectory with accumulating drift">估计轨迹：误差逐渐累积</text>
     </svg>
   </div>
 </section>
 
 <section class="slide" id="catalog">
   <div class="wrap">
-    <h2>数据集总览</h2>
-    <p class="lede">点击任意一行展开：适合做什么、场景、官方主页。点表头的“被引次数”或“GitHub Star”可以按影响力排序。</p>
+    <h2 data-en="Dataset catalog">数据集总览</h2>
+    <p class="lede" data-en="Select a row to see research uses, scenes and links. Sort by year, citations or GitHub stars using the column headers.">点击任意一行展开：适合做什么、场景、官方主页。点表头的“被引次数”或“GitHub Star”可以按影响力排序。</p>
     <div class="filters">
-      <div class="frow" id="fDir"><span class="fl">方向</span></div>
-      <div class="frow" id="fSen"><span class="fl">传感器</span></div>
-      <div class="frow" id="fPlat"><span class="fl">平台</span></div>
-      <div class="frow" id="fSat"><span class="fl">饱和度</span>
+      <div class="frow" id="fDir"><span class="fl" data-en="Topic">方向</span></div>
+      <div class="frow" id="fSen"><span class="fl" data-en="Sensors">传感器</span></div>
+      <div class="frow" id="fPlat"><span class="fl" data-en="Platform">平台</span></div>
+      <div class="frow" id="fSat"><span class="fl" data-en="Saturation">饱和度</span>
         <input class="search" id="q" type="search" placeholder="搜索名称、单位或场景" aria-label="搜索数据集">
-        <button class="fbtn" id="reset" type="button">清除筛选</button>
+        <button class="fbtn" id="reset" type="button" data-en="Clear filters">清除筛选</button>
         <span class="count" id="count"></span>
       </div>
     </div>
     <div class="tablewrap">
       <table>
         <thead><tr>
-          <th scope="col">数据集</th>
-          <th scope="col"><button type="button" class="sortbtn" data-sort="y">年份 / 出处 ↓</button></th>
-          <th scope="col">平台</th>
-          <th scope="col">传感器</th>
-          <th scope="col">真值来源</th>
-          <th scope="col" class="num"><button type="button" class="sortbtn" data-sort="cite">被引次数</button></th>
+          <th scope="col" data-en="Dataset">数据集</th>
+          <th scope="col"><button type="button" class="sortbtn" data-sort="y" data-en="Year / venue ↓">年份 / 出处 ↓</button></th>
+          <th scope="col" data-en="Platform">平台</th>
+          <th scope="col" data-en="Sensors">传感器</th>
+          <th scope="col" data-en="Ground truth">真值来源</th>
+          <th scope="col" class="num"><button type="button" class="sortbtn" data-sort="cite" data-en="Citations">被引次数</button></th>
           <th scope="col" class="num"><button type="button" class="sortbtn" data-sort="stars">GitHub Star</button></th>
-          <th scope="col">饱和度</th>
+          <th scope="col" data-en="Saturation">饱和度</th>
         </tr></thead>
         <tbody id="tbody"></tbody>
       </table>
@@ -97,12 +98,12 @@
 
 <section class="slide" id="map">
   <div class="wrap">
-    <h2>研究方向地图</h2>
-    <p class="lede">八个方向，每个方向列出核心问题、常用开源基线、评测指标和代表数据集。点“在总览中查看”可以直接筛出这个方向的全部数据集。</p>
+    <h2 data-en="Research topics">研究方向地图</h2>
+    <p class="lede" data-en="Explore eight topics through their research questions, open-source baselines, metrics and datasets. Follow a topic’s catalog link to filter the full list.">八个方向，每个方向列出核心问题、常用开源基线、评测指标和代表数据集。点“在总览中查看”可以直接筛出这个方向的全部数据集。</p>
     <div class="legend" aria-label="饱和度图例">
-      <span><i class="dot s2"></i>空间较大：近年发布或场景更难，优先考虑</span>
-      <span><i class="dot s1"></i>常用：已有较多结果，仍有改进空间</span>
-      <span><i class="dot s0"></i>已饱和：结果接近上限，主要用于和已有工作对比</span>
+      <span><i class="dot s2"></i><span data-en="Room to improve · Recent releases or challenging environments">空间较大：近年发布或场景更难，优先考虑</span></span>
+      <span><i class="dot s1"></i><span data-en="Widely used · Many published results with open questions">常用：已有较多结果，仍有改进空间</span></span>
+      <span><i class="dot s0"></i><span data-en="Saturated · Results near the ceiling, useful for comparing prior work">已饱和：结果接近上限，主要用于和已有工作对比</span></span>
     </div>
     <div id="dirList"></div>
   </div>
@@ -110,16 +111,16 @@
 
 <section class="slide" id="tour">
   <div class="wrap">
-    <h2>代表数据集</h2>
-    <p class="lede"><span data-count="tour">13</span> 个代表数据集覆盖全部八个研究方向，以近几年发布、场景更难的为主。每个数据集一页，配有论文或官网的原图，介绍动机、传感器、真值、使用注意和论文里的关键发现。</p>
+    <h2 data-en="Featured datasets">代表数据集</h2>
+    <p class="lede"><span data-count="tour">13</span><span data-en=" datasets span all eight topics, with an emphasis on recent releases and challenging settings. Each profile includes figures from the paper or project, sensor details, reference methods, practical notes and key findings."> 个代表数据集覆盖全部八个研究方向，以近几年发布、场景更难的为主。每个数据集一页，配有论文或官网的原图，介绍动机、传感器、真值、使用注意和论文里的关键发现。</span></p>
     <ol class="tour" id="tourList"></ol>
     <div class="tour-actions">
-      <button class="btn solid" type="button" id="tourStart">逐个浏览</button>
-      <span class="seqinfo">专页中按 ← / → 切换，Esc 返回。其余 <span data-count="rest">24</span> 个数据集可在总览中点开。</span>
+      <button class="btn solid" type="button" id="tourStart" data-en="Start the tour">逐个浏览</button>
+      <span class="seqinfo"><span data-en="Use ← / → to navigate and Esc to return. Explore the other ">专页中按 ← / → 切换，Esc 返回。其余 </span><span data-count="rest">60</span><span data-en=" datasets in the catalog."> 个数据集可在总览中点开。</span></span>
     </div>
-    <div class="new26">
-      <span class="new26-label">2026 年新数据集</span>
-      <div class="chips" id="new26"></div>
+    <div class="latest">
+      <span class="latest-label" data-en="New in 2026">2026 年新数据集</span>
+      <div class="chips" id="latest"></div>
     </div>
   </div>
 </section>
@@ -127,82 +128,82 @@
 
 <section class="slide" id="framework">
   <div class="wrap">
-    <h2>开源框架自带数据</h2>
-    <p class="lede">很多开源 LIO / LIVO 框架都附带作者自己采集的数据包。它们和前面的基准不同：大多没有真值，作者用它们展示方法的卖点，而不是做定量对比。</p>
+    <h2 data-en="Data bundled with open-source frameworks">开源框架自带数据</h2>
+    <p class="lede" data-en="Many LIO and LIVO projects release their own recordings. Most lack ground truth. They demonstrate how a method handles particular conditions and help you set up experiments.">很多开源 LIO / LIVO 框架都附带作者自己采集的数据包。它们和前面的基准不同：大多没有真值，作者用它们展示方法的卖点，而不是做定量对比。</p>
     <div class="fw-use">
-      <div><h3>跑通环境</h3><p>官方数据包配官方启动文件就是“标准答案”。跑不出来，基本可以确定是编译、驱动或参数问题。</p></div>
-      <div><h3>看懂方法想解决什么</h3><p>每个框架的数据都对准自己的卖点：Point-LIO 测 IMU 饱和，DLIO 测激烈运动，FAST-LIVO2 测激光退化。读论文时配着跑，最容易理解。</p></div>
-      <div><h3>练数据格式和参数</h3><p>Livox 自定义消息与标准点云、IMU 单位和重力、外参写法，这些坑在自带数据上踩一遍，换自己的设备时就快了。</p></div>
-      <div><h3>定性测试与演示</h3><p>看建图效果、首尾是否闭合、退化段会不会漂，适合做演示图和快速对比，但不能用来报精度。</p></div>
+      <div><h3 data-en="Check your installation">跑通环境</h3><p data-en="Try the official recording with the supplied launch file. If it fails, check the build, drivers and parameters.">官方数据包配官方启动文件就是“标准答案”。跑不出来，基本可以确定是编译、驱动或参数问题。</p></div>
+      <div><h3 data-en="Understand the method">看懂方法想解决什么</h3><p data-en="Point-LIO tests IMU saturation, DLIO tests aggressive motion and FAST-LIVO2 tests LiDAR degeneracy. Run the examples as you read the papers.">每个框架的数据都对准自己的卖点：Point-LIO 测 IMU 饱和，DLIO 测激烈运动，FAST-LIVO2 测激光退化。读论文时配着跑，最容易理解。</p></div>
+      <div><h3 data-en="Learn the data formats">练数据格式和参数</h3><p data-en="Practice with Livox messages, standard point clouds, IMU units, gravity and extrinsics before connecting your own equipment.">Livox 自定义消息与标准点云、IMU 单位和重力、外参写法，这些坑在自带数据上踩一遍，换自己的设备时就快了。</p></div>
+      <div><h3 data-en="Inspect the results">定性测试与演示</h3><p data-en="Look at map quality, endpoint closure and drift in weak geometry. These visual checks help with demos and quick comparisons.">看建图效果、首尾是否闭合、退化段会不会漂，适合做演示图和快速对比，但不能用来报精度。</p></div>
     </div>
-    <p class="fw-warn">没有真值的数据不能用来报 ATE。论文中的定量对比要放到有真值的数据集上做，这些框架的作者自己也是这样做的。</p>
+    <p class="fw-warn" data-en="Reporting ATE requires a reference trajectory. For quantitative comparisons, use datasets with ground truth as the framework authors do.">没有真值的数据不能用来报 ATE。论文中的定量对比要放到有真值的数据集上做，这些框架的作者自己也是这样做的。</p>
     <div id="fwList"></div>
   </div>
 </section>
 
 <section class="slide" id="timeline">
   <div class="wrap">
-    <h2>时间线</h2>
-    <p class="lede">2019 年之后，新数据集明显转向多传感器、退化场景、异构 LiDAR 和多平台。</p>
+    <h2 data-en="Timeline">时间线</h2>
+    <p class="lede" data-en="Since 2019, more datasets have combined sensors, challenging environments, different LiDAR designs and multiple platforms.">2019 年之后，新数据集明显转向多传感器、退化场景、异构 LiDAR 和多平台。</p>
     <div class="tl" id="tl"></div>
-    <p class="tl-note">按论文发表年份排列；Hilti 挑战赛按首届 2021 年计，2026 年的挑战赛数据单独列为 Hilti-Trimble-Oxford。</p>
+    <p class="tl-note" data-en="Ordered by publication year. Hilti starts with its first challenge in 2021. The 2026 Hilti-Trimble-Oxford release has a separate entry.">按论文发表年份排列；Hilti 挑战赛按首届 2021 年计，2026 年的挑战赛数据单独列为 Hilti-Trimble-Oxford。</p>
   </div>
 </section>
 
 <section class="slide" id="about">
   <div class="wrap">
-    <h2>收录原则</h2>
-    <p class="lede">一个方向值不值得做、好不好做，很大程度上能从它的数据集里看出来。所以每个数据集都标了饱和度，并写清真值从哪里来。</p>
+    <h2 data-en="How we select datasets">收录原则</h2>
+    <p class="lede" data-en="A benchmark can reveal which questions remain open and what experiments are feasible. Each entry describes its reference trajectory and how much room we see for improvement.">一个方向值不值得做、好不好做，很大程度上能从它的数据集里看出来。所以每个数据集都标了饱和度，并写清真值从哪里来。</p>
     <div class="why-grid">
       <div class="item">
-        <h3>数据集定义了问题</h3>
-        <p>GEODE 把注意力引向几何退化，M3DGR 系统地制造传感器失效，HeLiPR 提出了“换一种 LiDAR 还能认出这里吗”。新数据集出现的地方，往往就是社区认为还没解决的地方。</p>
+        <h3 data-en="Datasets shape research questions">数据集定义了问题</h3>
+        <p data-en="GEODE highlights weak geometry. M3DGR deliberately degrades sensors. HeLiPR asks whether a different LiDAR can recognize the same place. New datasets often point to unsolved problems.">GEODE 把注意力引向几何退化，M3DGR 系统地制造传感器失效，HeLiPR 提出了“换一种 LiDAR 还能认出这里吗”。新数据集出现的地方，往往就是社区认为还没解决的地方。</p>
       </div>
       <div class="item">
-        <h3>已饱和的基准单独标出</h3>
-        <p>KITTI、EuRoC、TUM RGB-D、ICL-NUIM、Replica 这类经典基准也收录了，方便查找和对比，但标为“已饱和”：结果已接近上限。想做出贡献，更值得去近几年、带挑战场景的数据集上找失效案例。</p>
+        <h3 data-en="Recognize mature benchmarks">已饱和的基准单独标出</h3>
+        <p data-en="KITTI, EuRoC, TUM RGB-D, ICL-NUIM and Replica remain useful for comparison. We mark them as saturated because results approach the ceiling. Look for failure cases on newer, more demanding runs.">KITTI、EuRoC、TUM RGB-D、ICL-NUIM、Replica 这类经典基准也收录了，方便查找和对比，但标为“已饱和”：结果已接近上限。想做出贡献，更值得去近几年、带挑战场景的数据集上找失效案例。</p>
       </div>
       <div class="item">
-        <h3>先看真值，再看指标</h3>
-        <p>真值来自动捕、激光跟踪仪、测绘地图配准，还是另一个 SLAM 算法？伪真值本身可能有分米级误差，在它上面比较厘米级差异没有意义。</p>
+        <h3 data-en="Check the reference first">先看真值，再看指标</h3>
+        <p data-en="Did the poses come from motion capture, a laser tracker, alignment to a survey map or another SLAM system? A reference with decimeter errors cannot resolve centimeter differences.">真值来自动捕、激光跟踪仪、测绘地图配准，还是另一个 SLAM 算法？伪真值本身可能有分米级误差，在它上面比较厘米级差异没有意义。</p>
       </div>
     </div>
-    <div class="quote">
+    <div class="quote"><span data-en="Liu and colleagues warn that overusing a few datasets can bias evaluation while practical SLAM deployment still faces major challenges.">
       Liu 等人在 SLAM 数据集综述中提醒：部分数据集被过度使用，导致评测结果有偏，而 SLAM 离成熟部署仍有距离。
-      <cite>Liu et al., Simultaneous Localization and Mapping Related Datasets: A Comprehensive Survey, arXiv:2102.04036</cite>
+      </span><cite>Liu et al., Simultaneous Localization and Mapping Related Datasets: A Comprehensive Survey, arXiv:2102.04036</cite>
     </div>
   </div>
 </section>
 
 <section class="slide" id="pitfalls">
   <div class="wrap">
-    <h2>评测前先检查</h2>
-    <p class="lede">同一个“ATE = 0.1 m”，在动捕真值、RTK 参考和地图配准参考下含义完全不同。</p>
+    <h2 data-en="Before you evaluate">评测前先检查</h2>
+    <p class="lede" data-en="An ATE of 0.1 m has different implications with motion capture, RTK and map registration.">同一个“ATE = 0.1 m”，在动捕真值、RTK 参考和地图配准参考下含义完全不同。</p>
     <dl class="pit">
-      <dt>参考轨迹与被评输入同源</dt>
-      <dd>参考轨迹由数据集自己的 LiDAR、IMU 或图像算出来（地图配准、SLAM 优化），再用来评测基于同一批数据的算法。论文中应写明参考来源；有条件时换用独立测量（动捕、全站仪）的序列交叉验证。<span>例：NCLT、Newer College、SubT-MRS、MCD、KITTI-360、i2Nav-Robot 室内序列、Backpack2025</span></dd>
-      <dt>只有首尾段真值</dt>
-      <dd>动捕只覆盖起点和终点附近，中间长距离段没有真值。按官方协议计算首尾对齐后的累计漂移，不要报告全程 ATE。<span>例：TUM-VI、TUM-VIE、TUM monoVO</span></dd>
-      <dt>只有位置，或只有稀疏点位</dt>
-      <dd>全站仪或 RTK 只给 3D 位置，有的只在少数控制点上有真值。只报位置误差，按官方脚本做杆臂补偿，稀疏点位要说明点数与评分规则。<span>例：NTU VIRAL、Hilti、MARS-LVIG</span></dd>
-      <dt>降维参考：SE(2) 平面位姿</dt>
-      <dd>参考只包含平面内的 x、y 和航向，高度、横滚、俯仰固定为零。评测时投影到平面，并说明只评了 3 个自由度。<span>例：Oxford Radar RobotCar</span></dd>
-      <dt>真值信息泄漏进输入</dt>
-      <dd>部分输入已经用参考位姿处理过，或输入与参考来自同一套导航系统。View of Delft 的雷达点云做过自车运动补偿，应优先用原始速度字段；Boreas 应使用 imu_raw.csv 而非后处理的 imu.csv；GNSS 输入与 RTK 参考同源时要排除。<span>例：View of Delft、Boreas、FusionPortableV2、i2Nav-Robot、Backpack2025</span></dd>
-      <dt>版本与硬件配置混淆</dt>
-      <dd>同名或相近数据集的不同版本，传感器和真值方式往往完全不同，要写明具体版本和序列名。<span>常见易混：M2DGR 与 M3DGR、Boreas 与 Boreas-RT、ColoRadar 与 ColoRadar+、FusionPortable 与 V2、Hilti 各年份、i2Nav-Robot 与 IC-GVINS Robot</span></dd>
-      <dt>坐标系、外参与时间同步</dt>
-      <dd>参考轨迹的参考系（IMU、LiDAR、棱镜、相机）可能与算法输出不一致，不同传感器的频率和时钟也不同。评测前把轨迹转换到同一参考系，按时间戳插值而不是按帧号对齐，注意没有硬件同步的序列。<span>例：NTU VIRAL、Hilti、DSEC、UrbanNav、BotanicGarden、i2Nav-Robot、IC-GVINS Robot</span></dd>
-      <dt>官方没有轨迹真值</dt>
-      <dd>有些常用数据本身不提供轨迹真值。只做鲁棒性、失败率、闭环端点误差或地图一致性分析，并写明参考来源。<span>例：DSEC、ColoRadar+，以及多数开源框架自带的数据包</span></dd>
+      <dt data-en="Shared inputs and references">参考轨迹与被评输入同源</dt>
+      <dd><span data-en="Map registration or SLAM optimization can reuse the LiDAR, IMU or images being evaluated. Document the source and cross-check on sequences with independent motion capture or total station measurements where possible.">参考轨迹由数据集自己的 LiDAR、IMU 或图像算出来（地图配准、SLAM 优化），再用来评测基于同一批数据的算法。论文中应写明参考来源；有条件时换用独立测量（动捕、全站仪）的序列交叉验证。</span><span data-en="Examples include NCLT, Newer College, SubT-MRS, MCD, KITTI-360, indoor i2Nav-Robot and Backpack2025.">例：NCLT、Newer College、SubT-MRS、MCD、KITTI-360、i2Nav-Robot 室内序列、Backpack2025</span></dd>
+      <dt data-en="Endpoint coverage only">只有首尾段真值</dt>
+      <dd><span data-en="Motion capture can cover only the start and finish. Follow the official alignment protocol and report cumulative drift. Full-trajectory ATE requires continuous coverage.">动捕只覆盖起点和终点附近，中间长距离段没有真值。按官方协议计算首尾对齐后的累计漂移，不要报告全程 ATE。</span><span data-en="Examples include TUM-VI, TUM-VIE and TUM monoVO.">例：TUM-VI、TUM-VIE、TUM monoVO</span></dd>
+      <dt data-en="Positions or sparse targets">只有位置，或只有稀疏点位</dt>
+      <dd><span data-en="A total station or RTK may provide only 3D positions or a few surveyed targets. Report position errors, apply the official lever-arm correction and specify the number of targets and scoring rule.">全站仪或 RTK 只给 3D 位置，有的只在少数控制点上有真值。只报位置误差，按官方脚本做杆臂补偿，稀疏点位要说明点数与评分规则。</span><span data-en="Examples include NTU VIRAL, Hilti and MARS-LVIG.">例：NTU VIRAL、Hilti、MARS-LVIG</span></dd>
+      <dt data-en="Planar SE(2) poses">降维参考：SE(2) 平面位姿</dt>
+      <dd><span data-en="The reference contains x, y and heading, with height, roll and pitch fixed at zero. Project estimates onto the plane and report the three evaluated degrees of freedom.">参考只包含平面内的 x、y 和航向，高度、横滚、俯仰固定为零。评测时投影到平面，并说明只评了 3 个自由度。</span><span data-en="Oxford Radar RobotCar uses planar poses.">例：Oxford Radar RobotCar</span></dd>
+      <dt data-en="Reference leakage">真值信息泄漏进输入</dt>
+      <dd><span data-en="Input data may already incorporate reference poses. Check raw velocity fields in View of Delft because radar points include ego-motion compensation. Use imu_raw.csv on Boreas and exclude GNSS inputs shared with the RTK reference.">部分输入已经用参考位姿处理过，或输入与参考来自同一套导航系统。View of Delft 的雷达点云做过自车运动补偿，应优先用原始速度字段；Boreas 应使用 imu_raw.csv 而非后处理的 imu.csv；GNSS 输入与 RTK 参考同源时要排除。</span><span data-en="Check View of Delft, Boreas, FusionPortableV2, i2Nav-Robot and Backpack2025.">例：View of Delft、Boreas、FusionPortableV2、i2Nav-Robot、Backpack2025</span></dd>
+      <dt data-en="Versions and hardware">版本与硬件配置混淆</dt>
+      <dd><span data-en="Similar names can hide different sensors and reference systems. Report release and sequence identifiers.">同名或相近数据集的不同版本，传感器和真值方式往往完全不同，要写明具体版本和序列名。</span><span data-en="Distinguish M2DGR from M3DGR, Boreas from Boreas-RT, ColoRadar from ColoRadar+, FusionPortable from V2, the Hilti editions and i2Nav-Robot from IC-GVINS Robot.">常见易混：M2DGR 与 M3DGR、Boreas 与 Boreas-RT、ColoRadar 与 ColoRadar+、FusionPortable 与 V2、Hilti 各年份、i2Nav-Robot 与 IC-GVINS Robot</span></dd>
+      <dt data-en="Frames, extrinsics and time">坐标系、外参与时间同步</dt>
+      <dd><span data-en="Convert IMU, LiDAR, prism or camera trajectories to a common frame. Interpolate by timestamp to account for different rates and clocks. Check which sequences lack hardware synchronization.">参考轨迹的参考系（IMU、LiDAR、棱镜、相机）可能与算法输出不一致，不同传感器的频率和时钟也不同。评测前把轨迹转换到同一参考系，按时间戳插值而不是按帧号对齐，注意没有硬件同步的序列。</span><span data-en="Check NTU VIRAL, Hilti, DSEC, UrbanNav, BotanicGarden, i2Nav-Robot and IC-GVINS Robot.">例：NTU VIRAL、Hilti、DSEC、UrbanNav、BotanicGarden、i2Nav-Robot、IC-GVINS Robot</span></dd>
+      <dt data-en="No official trajectory">官方没有轨迹真值</dt>
+      <dd><span data-en="Use robustness, failure rate, loop endpoint error or map consistency when reference trajectories are unavailable. Document any reference you derive.">有些常用数据本身不提供轨迹真值。只做鲁棒性、失败率、闭环端点误差或地图一致性分析，并写明参考来源。</span><span data-en="Examples include DSEC, ColoRadar+ and most framework recordings.">例：DSEC、ColoRadar+，以及多数开源框架自带的数据包</span></dd>
     </dl>
     <div class="pit-basics">
-      <h3>几个基本概念</h3>
+      <h3 data-en="Evaluation basics">几个基本概念</h3>
       <ul>
-        <li><b>ATE</b>：先把估计轨迹与参考对齐，再算逐点位置误差的 RMSE，反映全局一致性，受回环影响大。</li>
-        <li><b>RPE / KITTI 相对误差</b>：比较固定距离或时间间隔内的相对运动，反映局部漂移，里程计论文更常用。</li>
-        <li><b>对齐方式</b>：双目、LiDAR、VIO 用 SE(3) 对齐；单目尺度不可观，用 Sim(3) 对齐并单独讨论尺度漂移。</li>
-        <li><b>里程计与 SLAM</b>：评测里程计时关闭回环与全局优化，否则测到的是整个 SLAM 系统。</li>
+        <li><b>ATE</b><span data-en=" measures the root mean square position error after aligning the estimated and reference trajectories. It reflects global consistency and depends strongly on loop closure.">：先把估计轨迹与参考对齐，再算逐点位置误差的 RMSE，反映全局一致性，受回环影响大。</span></li>
+        <li><b data-en="RPE and KITTI relative error">RPE / KITTI 相对误差</b><span data-en=" compare relative motion over fixed distances or time intervals. They reveal local drift in odometry.">：比较固定距离或时间间隔内的相对运动，反映局部漂移，里程计论文更常用。</span></li>
+        <li><b data-en="Alignment">对齐方式</b><span data-en=" uses SE(3) for stereo, LiDAR and VIO. For monocular vision with unknown scale, use Sim(3) and report scale drift separately.">：双目、LiDAR、VIO 用 SE(3) 对齐；单目尺度不可观，用 Sim(3) 对齐并单独讨论尺度漂移。</span></li>
+        <li><b data-en="Odometry and SLAM">里程计与 SLAM</b><span data-en=" measure different capabilities. Disable loop closure and global optimization when evaluating odometry.">：评测里程计时关闭回环与全局优化，否则测到的是整个 SLAM 系统。</span></li>
       </ul>
     </div>
   </div>
@@ -210,30 +211,30 @@
 
 <section class="slide" id="resources">
   <div class="wrap">
-    <h2>延伸资源</h2>
+    <h2 data-en="Further resources">延伸资源</h2>
     <div class="res">
       <div>
-        <h3>综述</h3>
+        <h3 data-en="Surveys">综述</h3>
         <ul>
-          <li><a href="https://arxiv.org/abs/2102.04036">SLAM Related Datasets: A Comprehensive Survey</a><span>Liu 等，覆盖到 2021 年，讨论了数据集的局限与未来方向</span></li>
-          <li><a href="https://arxiv.org/abs/2402.13255">How NeRFs and 3D Gaussian Splatting are Reshaping SLAM</a><span>Tosi 等，神经与 3DGS SLAM 的方法与数据集</span></li>
-          <li><a href="https://arxiv.org/abs/2602.04251">A Survey on 3DGS-SLAM</a><span>2026 年，附 SLAM 与 3DGS 常用数据集汇总表</span></li>
+          <li><a href="https://arxiv.org/abs/2102.04036">SLAM Related Datasets: A Comprehensive Survey</a><span data-en="Liu et al. review datasets through 2021, limitations and future directions.">Liu 等，覆盖到 2021 年，讨论了数据集的局限与未来方向</span></li>
+          <li><a href="https://arxiv.org/abs/2402.13255">How NeRFs and 3D Gaussian Splatting are Reshaping SLAM</a><span data-en="Tosi et al. cover neural and Gaussian splatting SLAM methods and data.">Tosi 等，神经与 3DGS SLAM 的方法与数据集</span></li>
+          <li><a href="https://arxiv.org/abs/2602.04251">A Survey on 3DGS-SLAM</a><span data-en="A 2026 survey with dataset tables for SLAM and 3DGS.">2026 年，附 SLAM 与 3DGS 常用数据集汇总表</span></li>
         </ul>
       </div>
       <div>
-        <h3>数据集列表</h3>
+        <h3 data-en="Dataset lists">数据集列表</h3>
         <ul>
-          <li><a href="https://github.com/youngguncho/awesome-slam-datasets">youngguncho/awesome-slam-datasets</a><span>最常被引用的英文列表，按传感器与平台分类，总表多年未更新</span></li>
-          <li><a href="https://github.com/PaoPaoRobot/awesome-slam-datasets">PaoPaoRobot/awesome-slam-datasets</a><span>泡泡机器人的中文译本</span></li>
-          <li><a href="https://github.com/Junhui-Lei/slam-dataset-atlas">Junhui-Lei/slam-dataset-atlas</a><span>本页面对应的仓库，欢迎提交新数据集或纠错</span></li>
+          <li><a href="https://github.com/youngguncho/awesome-slam-datasets">youngguncho/awesome-slam-datasets</a><span data-en="A widely cited English list by sensor and platform. Its main table has seen few recent updates.">最常被引用的英文列表，按传感器与平台分类，总表多年未更新</span></li>
+          <li><a href="https://github.com/PaoPaoRobot/awesome-slam-datasets">PaoPaoRobot/awesome-slam-datasets</a><span data-en="Chinese translation by PaoPaoRobot">泡泡机器人的中文译本</span></li>
+          <li><a href="https://github.com/Junhui-Lei/slam-dataset-atlas">Junhui-Lei/slam-dataset-atlas</a><span data-en="This atlas on GitHub. Contributions and corrections are welcome.">本页面对应的仓库，欢迎提交新数据集或纠错</span></li>
         </ul>
       </div>
       <div>
-        <h3>评测工具</h3>
+        <h3 data-en="Evaluation tools">评测工具</h3>
         <ul>
-          <li><a href="https://github.com/MichaelGrupp/evo">evo</a><span>轨迹对齐、ATE/RPE 计算与画图，几乎所有论文都在用</span></li>
-          <li><a href="https://github.com/uzh-rpg/rpg_trajectory_evaluation">rpg_trajectory_evaluation</a><span>UZH 的 VO/VIO 评测工具，支持分段相对误差</span></li>
-          <li><a href="https://hilti-challenge.com/">Hilti SLAM Challenge</a><span>毫米级控制点评分的在线排行榜，可直接提交结果</span></li>
+          <li><a href="https://github.com/MichaelGrupp/evo">evo</a><span data-en="Trajectory alignment, ATE, RPE and plotting">轨迹对齐、ATE/RPE 计算与画图，几乎所有论文都在用</span></li>
+          <li><a href="https://github.com/uzh-rpg/rpg_trajectory_evaluation">rpg_trajectory_evaluation</a><span data-en="UZH tools for VO and VIO, including segment-wise relative errors">UZH 的 VO/VIO 评测工具，支持分段相对误差</span></li>
+          <li><a href="https://hilti-challenge.com/">Hilti SLAM Challenge</a><span data-en="Submit results online for scoring against millimeter-level control points.">毫米级控制点评分的在线排行榜，可直接提交结果</span></li>
         </ul>
       </div>
     </div>
@@ -243,7 +244,7 @@
 
 <footer>
   <div class="wrap">
-    <p>信息整理于 2026 年 12 月，来自各数据集论文与官方主页，专页内容均为转述；图片标明图源，版权归原作者；“见官方主页”表示真值细节因序列而异。饱和度为整理者的主观判断，用于帮助选方向，不代表数据集本身的质量；已饱和的经典基准单独标注。被引次数来自 OpenAlex（2026 年 12 月），与 Google Scholar 的统计口径不同，通常偏低，适合横向比较；GitHub Star 统计于 2026 年 12 月 4 日，部分仓库是数据工具包而非数据本身。本页只介绍和链接官方资源，不托管数据集文件。发现错误或想补充数据集，欢迎在 <a href="https://github.com/Junhui-Lei/slam-dataset-atlas" target="_blank" rel="noopener">GitHub</a> 提交 issue 或 pull request。</p>
+    <p><span data-en="Profiles summarize papers and project websites. Figures belong to their credited authors. “See official website” indicates that references vary by sequence. Saturation reflects our judgment of research opportunities and says little about dataset quality. OpenAlex citation counts from December 2026 use different criteria from Google Scholar and tend to be lower. GitHub stars reflect December 4, 2026. Some repositories contain tools only. The atlas links to official sources and hosts no dataset files. Suggest an addition or correction on ">信息来自各数据集论文与官方主页，专页内容均为转述；图片标明图源，版权归原作者；“见官方主页”表示真值细节因序列而异。饱和度为整理者的主观判断，用于帮助选方向，不代表数据集本身的质量；已饱和的经典基准单独标注。被引次数来自 OpenAlex（2026 年 12 月），与 Google Scholar 的统计口径不同，通常偏低，适合横向比较；GitHub Star 统计于 2026 年 12 月 4 日，部分仓库是数据工具包而非数据本身。本页只介绍和链接官方资源，不托管数据集文件。发现错误或想补充数据集，欢迎在 </span><a href="https://github.com/Junhui-Lei/slam-dataset-atlas" target="_blank" rel="noopener">GitHub</a><span data-en=" by opening an issue or pull request."> 提交 issue 或 pull request。</span></p>
   </div>
 </footer>
 
@@ -251,7 +252,8 @@
   <div class="dsv-bar"><div class="wrap">
     <span class="crumb" id="dsvCrumb"></span>
     <span class="seqinfo" id="dsvSeq"></span>
-    <button class="btn" type="button" id="dsvClose">返回总览</button>
+    <button class="btn language" type="button" lang="en">English</button>
+    <button class="btn" type="button" id="dsvClose" data-en="Back to catalog">返回总览</button>
   </div></div>
   <div class="wrap" id="dsvContent"></div>
 </div>

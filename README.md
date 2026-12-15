@@ -4,7 +4,9 @@
 
 *A guide to public SLAM and odometry datasets, organized by research question. This repository only links to the official sources; it does not host any dataset files.*
 
-## 网站： <https://junhui-lei.github.io/slam-dataset-atlas/>
+## [中文网站](https://junhui-lei.github.io/slam-dataset-atlas/?lang=zh) · [English](https://junhui-lei.github.io/slam-dataset-atlas/?lang=en)
+
+首页和数据集专页右上角可切换语言，浏览器会记住选择。搜索同时匹配中英文。分享英文专页时可用 [GEODE 的英文链接](https://junhui-lei.github.io/slam-dataset-atlas/?lang=en#ds=GEODE) 这样的格式。
 
 网站支持按研究方向、传感器、平台和饱和度筛选，可按年份、被引次数和 GitHub Star 排序；每个数据集有一页详细介绍（传感器配置、真值来源、使用注意、论文图片）。下面是文字版的研究问题索引、数据集总表和评测注意事项。
 
@@ -211,10 +213,24 @@
 - **里程计 vs SLAM**：评测里程计时关闭回环与全局优化，否则测到的是整个SLAM系统。
 - **工具**：常用evo（Python）计算ATE/RPE；部分数据集（Hilti、Boreas、KITTI）有官方评测脚本或在线榜单，以官方为准。
 
+## 每周检索新数据集
+
+[Discover SLAM datasets](https://github.com/Junhui-Lei/slam-dataset-atlas/actions/workflows/discover.yml) 每周一 UTC 00:17（北京时间 08:17，日本时间 09:17）检索最近 14 天的 arXiv 论文和 GitHub 新仓库。两周的检索窗口让前一周尚未被索引的条目有机会出现在下次结果里。
+
+1. 在 [Actions secrets](https://github.com/Junhui-Lei/slam-dataset-atlas/settings/secrets/actions) 添加仓库密钥 `DEEPSEEK_API_KEY`。只填写密钥原文。
+2. 在 [Actions 设置](https://github.com/Junhui-Lei/slam-dataset-atlas/settings/actions) 的 **Workflow permissions** 下启用 **Allow GitHub Actions to create and approve pull requests**。工作流只创建 PR，合并由维护者决定。
+3. 在 **Actions → Discover SLAM datasets → Run workflow** 选择 `main` 可立即运行。勾选仅检索或未设置密钥时，只在运行摘要中列出检索线索，跳过模型调用和 PR。
+
+每次最多调用 DeepSeek 20 次，按 API 用量计费。脚本根据论文摘要、备注和仓库 README 整理双语条目，入口链接必须来自检索结果。没有入口的论文保留在运行摘要。脚本按项目链接、论文和名称去重，也会检查待审 PR 中的数据集文件名。通过校验后，同批新增条目、译文、README 总表和站点索引一起提交到候选分支。没有新增时不创建 PR。
+
+审核时请打开原始链接，确认数据可获取，核对年份、许可、传感器、真值覆盖范围和译文。年份默认取论文首次提交年或仓库创建年，饱和度默认标为“空间较大”。如需编辑，修改候选分支的 YAML 后重新运行 `python scripts/build.py`。合并到 `main` 后沿用网站的发布流程。
+
+本地可用 `python scripts/discover.py --dry-run` 只检索。设置同名环境变量后，运行 `python scripts/discover.py --days 14 --limit 20` 将候选写入工作区，再运行构建脚本更新索引。定时频率和调用上限在 `.github/workflows/discover.yml` 中配置。
+
 ## 添加或修改数据集
 
 1. 复制 `data/datasets/_template.yml`，改名为小写加连字符的文件名，例如 `my-dataset.yml`。
-2. 填写必填字段；`detail`、`figures` 等可选段没有内容就删掉。
+2. 填写必填字段，删除留空的可选段。在 `data/en.yml` 添加对应译文，例如 `"室内长廊": "Indoor corridor"`。相同原文共用译文，缺少译文时显示原文。将 `data/site.yml` 的 `updated` 设为更新月份（YYYY-MM）。
 3. 如果图片用的是外链，可以运行 `python scripts/fetch_images.py my-dataset` 下载到 `images/`。
 4. 运行 `python scripts/build.py`，校验字段并更新数据集总表和 `data/site.json`。
 5. 将更新后的 YAML、图片、`data/site.json` 和 README 一并提交。
@@ -240,11 +256,12 @@ assets/                 样式与页面逻辑
 data/datasets/*.yml     每个数据集一个文件（_template.yml 是模板）
 data/directions.yml     研究方向
 data/frameworks.yml     开源 LIO 框架自带的数据
-data/site.yml           传感器标签、平台、饱和度说明、代表数据集列表
+data/site.yml           更新月份、传感器标签、平台、饱和度说明、代表数据集列表
+data/en.yml             数据集、研究方向和框架的英文译文
 data/site.json          build.py 生成的站点索引，用于从 main 根目录发布
 images/                 下载到仓库里的论文 / 官网图片
-scripts/                build.py（校验 + 构建）、validate.py、fetch_images.py
-.github/workflows/      推送后自动构建并发布到 GitHub Pages
+scripts/                build.py（校验 + 构建）、discover.py（定期检索）、validate.py、fetch_images.py
+.github/workflows/      每周检索、构建并发布到 GitHub Pages
 ```
 
 GitHub Pages 从 `main` 根目录发布时，首页使用随提交更新的 `data/site.json`。如需发布包含离线单文件在内的完整 `_site/`，可在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。

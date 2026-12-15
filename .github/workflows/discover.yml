@@ -1,0 +1,68 @@
+name: Discover SLAM datasets
+
+on:
+  schedule:
+    - cron: "17 0 * * 1"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "仅检索，不调用 DeepSeek 或创建 PR"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: discover-datasets
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Search arXiv and GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          gh pr list --state open --json files --jq '.[].files[].path' > "$RUNNER_TEMP/pending"
+          options=()
+          if [[ "$DRY_RUN" == true || -z "$DEEPSEEK_API_KEY" ]]; then
+            options+=(--dry-run)
+            echo '仅检索。正式整理需要仓库 Secret DEEPSEEK_API_KEY。' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          python scripts/discover.py --days 14 --limit 20 "${options[@]}" \
+            --pending "$RUNNER_TEMP/pending" --report "$RUNNER_TEMP/report.md"
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Validate and build candidate catalog
+        id: build
+        run: |
+          if [[ -n "$(git status --porcelain -- data/datasets)" ]]; then
+            python scripts/build.py
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Open a pull request for review
+        if: steps.build.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="datasets/weekly-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git switch -c "$branch"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/datasets data/en.yml data/site.yml data/site.json README.md
+          git commit -m "收录近期公开的 SLAM 数据集"
+          git push origin "$branch"
+          echo "[在 GitHub 查看候选分支并发起审阅]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch)" >> "$GITHUB_STEP_SUMMARY"
+          gh pr create --base main --head "$branch" --title "新增 SLAM 数据集 $(date -u +%F)" \
+            --body-file "$RUNNER_TEMP/report.md"

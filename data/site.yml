@@ -1,3 +1,4 @@
+updated: 2026-12
 saturation_labels: [已饱和, 常用, 空间较大]
 sensor_tags: [相机, RGB-D, IMU, LiDAR, 事件相机, 热红外, 雷达, GNSS, 轮速, UWB, 气压 / 高度计]
 platforms:

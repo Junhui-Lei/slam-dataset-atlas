@@ -35,7 +35,19 @@
   .bar nav{display:flex;gap:18px;flex:1;overflow-x:auto;scrollbar-width:none}
   .bar nav a{color:var(--muted);text-decoration:none;font-size:14px;white-space:nowrap}
   .bar nav a:hover{color:var(--ink)}
-  .bar .wrap > .btn{margin-left:auto}
+  .bar .language{margin-left:auto}
+  .language{border-color:var(--gt);color:var(--gt);font-weight:600}
+  .language:hover{background:var(--gt);color:var(--surface)}
+  html:lang(en){--serif:Georgia,"Times New Roman",serif;--sans:system-ui,sans-serif}
+  html:lang(en) .hero h1{font-size:clamp(34px,4.5vw,59px);letter-spacing:-.025em}
+  html:lang(en) .hero .sub{font-size:18px}
+  html:lang(en) .frow .fl{width:72px}
+  html:lang(en) .search{width:245px}
+  html:lang(en) .spec td:first-child,html:lang(en) .gal figcaption .src{white-space:normal}
+  html:lang(en) .kv{grid-template-columns:fit-content(36%) 1fr}
+  html:lang(en) .dsv-body,html:lang(en) .dsv-foot,.res,.tour,.fw{overflow-wrap:anywhere}
+  .dsv-body > div,.tour li,.hero .grid > div{min-width:0}
+  .slide{scroll-margin-top:54px}
   .btn{font:inherit;font-size:14px;border:1px solid var(--ink);background:transparent;color:var(--ink);padding:6px 14px;border-radius:3px;cursor:pointer;white-space:nowrap}
   .btn:hover{background:var(--ink);color:var(--paper)}
 
@@ -164,8 +176,8 @@
   .btn.solid{background:var(--ink);color:var(--paper)}
   .btn.solid:hover{background:var(--est);border-color:var(--est)}
 
-  .new26{margin-top:22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-  .new26-label{font-family:var(--serif);font-weight:600;font-size:16px}
+  .latest{margin-top:22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .latest-label{font-family:var(--serif);font-weight:600;font-size:16px}
   /* dataset page */
   .dsv{position:fixed;inset:0;z-index:50;background:var(--paper);overflow-y:auto;display:none}
   .dsv.open{display:block}
@@ -270,6 +282,19 @@
     .dir{grid-template-columns:1fr;gap:16px}
     .bar nav{display:none}
     section.slide{padding:64px 0}
+  }
+  @media (max-width:520px){
+    .bar .wrap,.dsv-bar .wrap{gap:8px;padding:0 12px}
+    .bar .title{font-size:14px}
+    .bar .btn,.dsv-bar .btn{padding:5px 8px;font-size:13px}
+    .hero-actions .btn{white-space:normal}
+    .tour button.hasthumb{grid-template-columns:30px 1fr 76px}
+    .tour .thumb{width:76px}
+    .tour button.hasthumb .tt{grid-column:2/-1}
+    .tour .thumb{grid-row:1;grid-column:3}
+    .gal-grid{grid-template-columns:1fr}
+    .spec th{white-space:normal}
+    .lb img{max-height:62vh}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}

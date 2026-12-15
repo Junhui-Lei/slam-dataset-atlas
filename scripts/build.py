@@ -38,6 +38,7 @@ def load_all():
         "directions": load(data_dir / "directions.yml"),
         "frameworks": load(data_dir / "frameworks.yml"),
         "site": load(data_dir / "site.yml"),
+        "en": load(data_dir / "en.yml"),
     }
 
 
@@ -64,7 +65,7 @@ def to_site_json(src):
     s = src["site"]
     return {"DIRS": src["directions"], "SAT": s["saturation_labels"], "SENS": s["sensor_tags"],
             "PLATS": s["platforms"], "TOUR": s["tour"], "D": D, "META": META, "X": X, "FIGS": FIGS,
-            "FW": FW, "FWSTARS": FWSTARS}
+            "FW": FW, "FWSTARS": FWSTARS, "EN": src["en"], "UPDATED": s["updated"]}
 
 
 def readme_table(src):
