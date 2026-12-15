@@ -26,6 +26,7 @@ const attributes=[
   [".bar nav","aria-label","Page sections"],
   [".traj","aria-label","Ground truth trajectory and an estimate with accumulating drift"],
   [".legend","aria-label","Benchmark saturation"],
+  ["#contribute","href","https://github.com/Junhui-Lei/slam-dataset-atlas/blob/main/README.en.md#add-or-update-a-dataset"],
   ["#q","placeholder","Name, institution or scene"],
   ["#q","aria-label","Search datasets"]
 ].map(([selector,key,english])=>{
