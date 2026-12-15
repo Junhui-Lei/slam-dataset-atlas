@@ -184,11 +184,13 @@
 | [i2Nav-Robot](https://github.com/i2Nav-WHU/i2Nav-Robot) | 2025 | arXiv | 地面机器人 | 双目、双LiDAR、IMU、4D雷达、GNSS位置解、轮速/转角 | 室外GNSS/INS；室内AT128地图匹配＋INS，与激光输入同源 | 空间较大 |
 | [M3DGR](https://github.com/sjtuyinjie/M3DGR) | 2025 | arXiv | 地面机器人 | RGB-D、全景相机、Livox Avia + MID360、IMU、轮速、GNSS / RTK | RTK（室外）/ OptiTrack 动捕（室内） | 空间较大 |
 | [SNAIL Radar](https://snail-radar.github.io) | 2025 | IJRR | 多平台 | Oculii Eagle 与 Continental ARS548 两款 4D 雷达、Hesai XT32、ZED2i、MTi3DK IMU、Bynav X36D GNSS/INS | 地面激光扫描（TLS）地图上的 LIO 定位，覆盖起止段；全程另有融合轨迹 | 空间较大 |
+| [AquaTriV](https://github.com/Water-Scanner/AquaTriV-Kit) | 2026 | GitHub | 水下 / 水面 | 单目与双目相机、事件相机、3D 激光扫描仪、IMU、DVL 声学传感器、压力传感器 | 室内为动作捕捉系统（MCS），室外为 INS + Colmap（OpenGT）的连续 6-DoF 定位真值；稠密建图真值来自毫米级 3D 激光重建 | 空间较大 |
 | [CAVERS](https://github.com/spaceuma/cavers) | 2026 | RA-L | 多平台 | RealSense D435i（RGB-D + IMU）、Optris PI640i 热红外、Velodyne VLP-16 | 洞内 OptiTrack 动捕（10 台），约 120 Hz，毫米级；少数序列缺失 | 空间较大 |
 | [FoMo](https://fomo.norlab.ulaval.ca) | 2026 | IJRR | 地面机器人 | 两台激光雷达、Navtech 雷达、双目 + 单目相机、两台 IMU、三台 GNSS、气压计、麦克风、轮速 | 三台车载 GNSS + 基站的 PPK 后处理（只有位置） | 空间较大 |
 | [GaRLILEO Dataset](https://garlileo.github.io/GaRLILEO/) | 2026 | IJRR（GaRLILEO） | 四足 | TI IWR1843 毫米波雷达、MicroStrain 3DM-GV7 IMU、Spot 关节与足端状态；Ouster OS1-32 仅用于生成真值 | Leica RTC360 地面激光扫描先验地图上的 LiDAR 定位；动捕序列用 Vicon | 空间较大 |
 | [GrandTour](https://grand-tour.leggedrobotics.com/) | 2026 | IJRR | 四足 | Livox Mid-360、Hesai XT32、VLP-16；10 台相机与 6 台深度相机；多个 IMU；NovAtel CPT7 GNSS/INS；关节位置 / 速度 / 力矩 | Leica 全站仪 + 双天线 RTK-GNSS/INS + IMU 因子图融合（Holistic Fusion） | 空间较大 |
 | [Hilti-Trimble-Oxford](https://hilti-trimble-challenge.com/dataset-2026) | 2026 | 2026 挑战赛，arXiv | 手持 / 头戴 | Insta360 ONE RS 一英寸 360° 相机（双鱼眼）与内置 IMU；真值用激光惯性 SLAM 系统 | 激光惯性 SLAM 轨迹经联合标定转到相机坐标系 | 空间较大 |
+| [Journey Dataset](https://journey.insait.ai) | 2026 | arXiv | 手持 / 头戴 | 第一人称视频、360°全景相机、GPS | GPS 轨迹，覆盖约 430 km 路线；未说明更高精度参考轨迹 | 空间较大 |
 | [KILVO Dataset](https://github.com/JixinGao/KILVO) | 2026 | TMECH（KILVO） | 人形 / 双足 | G1 头部 Livox Mid-360 及内置 IMU、RealSense D455、海康工业相机、腿部运动学 | 只有起终点相对位移（机械装置人工测量），没有轨迹真值 | 空间较大 |
 | [RTK-SLAM Dataset](https://rtk-slam-dataset.github.io/) | 2026 | ISPRS Congress 2026 | 手持 / 头戴 | Livox MID360（内置 IMU）、200 万像素全局快门相机、UM980 RTK 接收机 | 静态 GNSS 锚点 + Leica TS16 全站仪测控制点，优于 1 cm | 空间较大 |
 | [SSIO Humanoid G1](https://huggingface.co/datasets/Open-IO/humanoid-g1-odometry) | 2026 | arXiv（SSIO） | 人形 / 双足 | 骨盆 IMU、29 个关节的位置 / 速度 / 估计力矩 | SuperOdom 激光惯性里程计输出的位姿与速度 | 空间较大 |

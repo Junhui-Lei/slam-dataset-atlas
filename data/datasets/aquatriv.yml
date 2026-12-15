@@ -1,0 +1,17 @@
+name: AquaTriV
+year: 2026
+venue: GitHub
+url: https://github.com/Water-Scanner/AquaTriV-Kit
+saturation: 2
+directions: [vis, lio, fusion, novel, neural, robust]
+sensor_tags: [相机, 事件相机, IMU, 雷达, 气压 / 高度计]
+platform: water
+platform_label: 水下机器人 / 潜水器
+sensors: 单目与双目相机、事件相机、3D 激光扫描仪、IMU、DVL 声学传感器、压力传感器
+scenes: 泳池、洞穴、河流、海洋
+ground_truth: 室内为动作捕捉系统（MCS），室外为 INS + Colmap（OpenGT）的连续 6-DoF 定位真值；稠密建图真值来自毫米级 3D 激光重建
+why: 适用于水下稠密 SLAM、视觉与事件里程计、多传感器融合、退化鲁棒性及神经渲染/3DGS 研究
+detail:
+  tagline: 水下多场景多模态稠密 SLAM 数据集
+  tips: [页面标注数据下载为“Coming soon”，当前仅提供 DevKit 与说明，获取数据前需确认开放状态]
+repo: Water-Scanner/AquaTriV-Kit

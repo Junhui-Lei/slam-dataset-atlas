@@ -1,0 +1,18 @@
+name: Journey Dataset
+year: 2026
+venue: arXiv
+url: https://journey.insait.ai
+saturation: 2
+directions: [vis, longterm]
+sensor_tags: [相机, GNSS]
+platform: hand
+platform_label: 步行手持采集装置
+sensors: 第一人称视频、360°全景相机、GPS
+scenes: 城市与自然环境中沿单一路线的步行探索，包含道路内外区域
+ground_truth: GPS 轨迹，覆盖约 430 km 路线；未说明更高精度参考轨迹
+why: 适用于长时程视觉定位、SLAM 评测、地理定位及世界模型研究
+detail:
+  tagline: 400 公里步行视角视频与全景数据集
+  tips: [数据与代码计划在官网发布，使用前需确认实际开放状态与许可]
+  paper: https://arxiv.org/abs/2612.12714v2
+  citation: 'Journey Dataset: Connecting Scenes and Motion Along a 400km Walk'

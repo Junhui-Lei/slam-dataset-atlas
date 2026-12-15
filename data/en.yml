@@ -2277,3 +2277,19 @@
 "测试片段与 8 个训练片段来自同一次采集。": "The test clip shares a recording session with eight training clips."
 "用骨盆 IMU 加关节速度训练一个速度回归网络，在测试片段上比较与纯 IMU 的速度误差。": "Train a velocity regressor with pelvis IMU and joint velocities. Compare its test error with IMU alone."
 "单个片段的文件结构与 14 个身体部位": "Clip file layout and 14 body parts"
+
+# 2026-12-15
+步行手持采集装置: Pedestrian handheld rig
+第一人称视频、360°全景相机、GPS: Egocentric video, 360° panoramas, GPS
+城市与自然环境中沿单一路线的步行探索，包含道路内外区域: On-foot exploration along a single route in varied urban and natural environments, on and off roads
+GPS 轨迹，覆盖约 430 km 路线；未说明更高精度参考轨迹: GPS track covering about 430 km along the route; no higher-accuracy reference trajectory is stated
+适用于长时程视觉定位、SLAM 评测、地理定位及世界模型研究: Suitable for long-horizon visual localization, SLAM evaluation, geolocalization, and world-model research
+400 公里步行视角视频与全景数据集: 400 km on-foot egocentric video and panorama dataset
+数据与代码计划在官网发布，使用前需确认实际开放状态与许可: Data and code are planned for release on the official site; confirm availability and license before use
+水下机器人 / 潜水器: Underwater robot / submersible
+单目与双目相机、事件相机、3D 激光扫描仪、IMU、DVL 声学传感器、压力传感器: Monocular and stereo cameras, event camera, 3D laser scanner, IMU, DVL acoustic sensor, pressure sensor
+泳池、洞穴、河流、海洋: Pool, cave, river, sea
+室内为动作捕捉系统（MCS），室外为 INS + Colmap（OpenGT）的连续 6-DoF 定位真值；稠密建图真值来自毫米级 3D 激光重建: 'Indoor: motion capture system (MCS); outdoor: INS + Colmap (OpenGT) continuous 6-DoF localization ground truth; dense mapping ground truth from millimeter-level 3D laser reconstruction'
+适用于水下稠密 SLAM、视觉与事件里程计、多传感器融合、退化鲁棒性及神经渲染/3DGS 研究: Suitable for underwater dense SLAM, visual and event-based odometry, multi-sensor fusion, degradation robustness, and neural rendering/3DGS research
+水下多场景多模态稠密 SLAM 数据集: Multi-scene multi-modal underwater dense SLAM dataset
+页面标注数据下载为“Coming soon”，当前仅提供 DevKit 与说明，获取数据前需确认开放状态: The page marks download as 'Coming soon'; only the DevKit and documentation are currently provided, so confirm availability before use
