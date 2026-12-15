@@ -2277,3 +2277,33 @@
 "测试片段与 8 个训练片段来自同一次采集。": "The test clip shares a recording session with eight training clips."
 "用骨盆 IMU 加关节速度训练一个速度回归网络，在测试片段上比较与纯 IMU 的速度误差。": "Train a velocity regressor with pelvis IMU and joint velocities. Compare its test error with IMU alone."
 "单个片段的文件结构与 14 个身体部位": "Clip file layout and 14 body parts"
+
+# 2026-12-15
+步行手持采集装置: Pedestrian handheld rig
+第一人称视频、360°全景相机、GPS: Egocentric video, 360° panoramas, GPS
+城市与自然环境中沿单一路线的步行探索，包含道路内外区域: On-foot exploration along a single route in varied urban and natural environments, on and off roads
+GPS 轨迹，覆盖约 430 km 路线；未说明更高精度参考轨迹: GPS track covering about 430 km along the route; no higher-accuracy reference trajectory is stated
+适用于长时程视觉定位、SLAM 评测、地理定位及世界模型研究: Suitable for long-horizon visual localization, SLAM evaluation, geolocalization, and world-model research
+400 公里步行视角视频与全景数据集: 400 km on-foot egocentric video and panorama dataset
+数据与代码计划在官网发布，使用前需确认实际开放状态与许可: Data and code are planned for release on the official site; confirm availability and license before use
+多平台采集（含接收机位姿）: Multi-platform collection (with receiver poses)
+射频测量（28.5/60.5/83.5 GHz）、RGB 相机、LiDAR、接收机位姿: RF measurements (28.5/60.5/83.5 GHz), RGB cameras, LiDAR, receiver poses
+大规模多频段真实世界场景: Large-scale multi-band real-world scenes
+来源未说明轨迹真值；提供接收机位姿与精化三维模型: Trajectory ground truth not specified; receiver poses and refined 3D models are provided
+可用于射频成像、定位、射频 SLAM 与感知研究，并支持多频段空间-频谱与信道特性预测评测: Supports RF imaging, localization, RF-based SLAM and sensing, and benchmarking multi-band spatial-spectrum and channel-property prediction
+大规模多频段射频渲染真实世界基准: Large-scale multi-band real-world RF rendering benchmark
+该基准主要面向射频渲染与信道预测，未说明轨迹真值，用于 SLAM 定位评测前需确认位姿参考的可用性: The benchmark targets RF rendering and channel prediction and does not specify trajectory ground truth; verify pose reference availability before SLAM localization evaluation
+真实机器人平台: Real robot platform
+机器人传感器 rosbag（激光/视觉里程计原始数据）: Robot sensor rosbags (raw LiDAR/visual odometry data)
+真实机器人采集场景: Real robot collection scenes
+来源未说明轨迹真值: Trajectory ground truth source not specified
+可用于 3DGS-SLAM、激光/视觉里程计与建图实验: Suitable for 3DGS-SLAM, LiDAR/visual odometry, and mapping experiments
+3DGS 与激光/视觉 SLAM 源码及实测 rosbag 归档: Archive of 3DGS and LiDAR/vision SLAM code with real rosbags
+大文件通过 Git LFS 管理，克隆后需执行 git lfs pull: Large files use Git LFS; run git lfs pull after cloning
+水下机器人 / 潜水器: Underwater robot / submersible
+单目与双目相机、事件相机、3D 激光扫描仪、IMU、DVL 声学传感器、压力传感器: Monocular and stereo cameras, event camera, 3D laser scanner, IMU, DVL acoustic sensor, pressure sensor
+泳池、洞穴、河流、海洋: Pool, cave, river, sea
+室内为动作捕捉系统（MCS），室外为 INS + Colmap（OpenGT）的连续 6-DoF 定位真值；稠密建图真值来自毫米级 3D 激光重建: 'Indoor: motion capture system (MCS); outdoor: INS + Colmap (OpenGT) continuous 6-DoF localization ground truth; dense mapping ground truth from millimeter-level 3D laser reconstruction'
+适用于水下稠密 SLAM、视觉与事件里程计、多传感器融合、退化鲁棒性及神经渲染/3DGS 研究: Suitable for underwater dense SLAM, visual and event-based odometry, multi-sensor fusion, degradation robustness, and neural rendering/3DGS research
+水下多场景多模态稠密 SLAM 数据集: Multi-scene multi-modal underwater dense SLAM dataset
+页面标注数据下载为“Coming soon”，当前仅提供 DevKit 与说明，获取数据前需确认开放状态: The page marks download as 'Coming soon'; only the DevKit and documentation are currently provided, so confirm availability before use

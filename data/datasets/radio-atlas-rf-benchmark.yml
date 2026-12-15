@@ -1,0 +1,18 @@
+name: Radio-Atlas RF Benchmark
+year: 2026
+venue: arXiv
+url: https://radio-atlas.github.io/benchmark/
+saturation: 2
+directions: [fusion, novel]
+sensor_tags: [相机, LiDAR, 雷达]
+platform: multi
+platform_label: 多平台采集（含接收机位姿）
+sensors: 射频测量（28.5/60.5/83.5 GHz）、RGB 相机、LiDAR、接收机位姿
+scenes: 大规模多频段真实世界场景
+ground_truth: 来源未说明轨迹真值；提供接收机位姿与精化三维模型
+why: 可用于射频成像、定位、射频 SLAM 与感知研究，并支持多频段空间-频谱与信道特性预测评测
+detail:
+  tagline: 大规模多频段射频渲染真实世界基准
+  tips: [该基准主要面向射频渲染与信道预测，未说明轨迹真值，用于 SLAM 定位评测前需确认位姿参考的可用性]
+  paper: https://arxiv.org/abs/2612.08298v1
+  citation: Benchmarking Radio-Frequency Rendering with Large-Scale Multi-Band Real-World Measurements

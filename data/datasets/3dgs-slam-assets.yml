@@ -1,0 +1,17 @@
+name: 3DGS-SLAM Assets
+year: 2026
+venue: GitHub
+url: https://github.com/lemonbaby2/3dgs-slam-assets
+saturation: 2
+directions: [vis, lio, neural]
+sensor_tags: [相机, LiDAR]
+platform: ground
+platform_label: 真实机器人平台
+sensors: 机器人传感器 rosbag（激光/视觉里程计原始数据）
+scenes: 真实机器人采集场景
+ground_truth: 来源未说明轨迹真值
+why: 可用于 3DGS-SLAM、激光/视觉里程计与建图实验
+detail:
+  tagline: 3DGS 与激光/视觉 SLAM 源码及实测 rosbag 归档
+  tips: [大文件通过 Git LFS 管理，克隆后需执行 git lfs pull]
+repo: lemonbaby2/3dgs-slam-assets
