@@ -1,18 +1,28 @@
-# [![SLAM Dataset Atlas · SLAM 数据集导航](assets/atlas.svg)](https://junhui-lei.github.io/slam-dataset-atlas/?lang=zh)
+[![SLAM Dataset Atlas · 点击打开交互式网站](assets/atlas.svg)](https://junhui-lei.github.io/slam-dataset-atlas/?lang=zh)
+
+<h1 align="center">
+  <a href="https://junhui-lei.github.io/slam-dataset-atlas/?lang=zh">打开数据集网站 ↗</a>
+</h1>
 
 <p align="center">
-  <a href="README.en.md">English</a> ·
-  <a href="https://junhui-lei.github.io/slam-dataset-atlas/?lang=zh#catalog"><strong>在线筛选 ↗</strong></a> ·
+  <a href="https://junhui-lei.github.io/slam-dataset-atlas/">junhui-lei.github.io/slam-dataset-atlas/</a>
+</p>
+
+<p align="center">
+  按研究方向、传感器和平台筛选 SLAM 与里程计数据集，查看轨迹真值和评测建议。
+</p>
+
+<p align="center">
+  <a href="https://junhui-lei.github.io/slam-dataset-atlas/?lang=en"><strong>English site ↗</strong></a> ·
+  <a href="README.en.md">EN docs</a> ·
   <a href="#数据集总表">总表</a> ·
   <a href="#评测指南">评测</a> ·
   <a href="#添加或修改数据集">反馈</a>
 </p>
 
-选 SLAM 与里程计数据集时，先看场景和传感器是否合适，再看参考轨迹能支持哪些评测。
-
 ## 按研究问题
 
-点击主题查看实验思路，点击名称打开数据集专页。
+点主题看实验思路，点数据集名称打开专页。
 
 | 研究问题 | 推荐数据集与实验 |
 | --- | --- |

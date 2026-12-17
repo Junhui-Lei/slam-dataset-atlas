@@ -1,14 +1,24 @@
-# [![SLAM Dataset Atlas](assets/atlas.svg)](https://junhui-lei.github.io/slam-dataset-atlas/?lang=en)
+[![SLAM Dataset Atlas · Open the interactive website](assets/atlas.svg)](https://junhui-lei.github.io/slam-dataset-atlas/?lang=en)
+
+<h1 align="center">
+  <a href="https://junhui-lei.github.io/slam-dataset-atlas/?lang=en">Visit the website ↗</a>
+</h1>
 
 <p align="center">
-  <a href="README.md">中文</a> ·
-  <a href="https://junhui-lei.github.io/slam-dataset-atlas/?lang=en#catalog"><strong>Browse ↗</strong></a> ·
-  <a href="#dataset-catalog">Catalog</a> ·
-  <a href="#evaluation-guide">Metrics</a> ·
-  <a href="#add-or-update-a-dataset">Suggest</a>
+  <a href="https://junhui-lei.github.io/slam-dataset-atlas/">junhui-lei.github.io/slam-dataset-atlas/</a>
 </p>
 
-Find SLAM and odometry datasets by research question, sensor setup and trajectory reference.
+<p align="center">
+  Filter SLAM and odometry datasets by topic, sensor and platform. Compare trajectory references and evaluation methods.
+</p>
+
+<p align="center">
+  <a href="https://junhui-lei.github.io/slam-dataset-atlas/?lang=zh"><strong>中文网站 ↗</strong></a> ·
+  <a href="README.md">中文版</a> ·
+  <a href="#dataset-catalog">Catalog</a> ·
+  <a href="#evaluation-guide">Metrics</a> ·
+  <a href="#add-or-update-a-dataset">Edit</a>
+</p>
 
 ## Research questions
 

@@ -1,6 +1,6 @@
 # Choosing a dataset by research question
 
-[← Back to the atlas](../README.en.md#research-questions) · [简体中文](research.zh.md)
+**[Open the atlas website ↗](https://junhui-lei.github.io/slam-dataset-atlas/?lang=en#catalog)** · [Research index](../README.en.md#research-questions) · [简体中文](research.zh.md)
 
 A ★ marks datasets used in at least two papers evaluating different methods between 2024 and 2026. The links below lead to project pages and papers.
 

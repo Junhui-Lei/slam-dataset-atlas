@@ -1,6 +1,6 @@
 # 按研究问题选数据集
 
-[← 返回数据集导航](../README.md#按研究问题) · [English](research.en.md)
+**[打开数据集网站 ↗](https://junhui-lei.github.io/slam-dataset-atlas/?lang=zh#catalog)** · [研究问题索引](../README.md#按研究问题) · [English](research.en.md)
 
 ★ 表示 2024–2026 年间，至少两篇研究不同算法的论文用过该数据集。下方链接指向论文或项目的官方页面。
 
