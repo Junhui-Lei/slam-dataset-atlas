@@ -26,7 +26,8 @@ const attributes=[
   [".bar nav","aria-label","Page sections"],
   [".traj","aria-label","Ground truth trajectory and an estimate with accumulating drift"],
   [".legend","aria-label","Benchmark saturation"],
-  ["#contribute","href","https://github.com/Junhui-Lei/slam-dataset-atlas/blob/main/README.en.md#add-or-update-a-dataset"],
+  ["#addNote","placeholder","Describe the scenes, sensors or research questions it supports."],
+  ["#fixNote","placeholder","Point out the error and describe the change you suggest."],
   ["#q","placeholder","Name, institution or scene"],
   ["#q","aria-label","Search datasets"]
 ].map(([selector,key,english])=>{
@@ -225,6 +226,81 @@ latestChips.innerHTML = latest.map(n=>`<button type="button" class="chip" data-o
 latestChips.addEventListener("click",e=>{ const o=e.target.closest("[data-open]"); if(o) openDS(o.dataset.open, latest, latestLabel); });
 document.getElementById("tourStart").addEventListener("click",()=>openDS(TOUR[0], TOUR, ()=>t("代表数据集","Featured datasets")));
 
+/* Contributions */
+const feedback=document.getElementById("feedback");
+const feedbackForm=document.getElementById("feedbackForm");
+const feedbackStatus=document.getElementById("feedbackStatus");
+const feedbackText=document.getElementById("feedbackText");
+const addFields=document.getElementById("addFields"), fixFields=document.getElementById("fixFields");
+const fixName=document.getElementById("fixName");
+for(const name of D.map(x=>x.n).sort((a,b)=>a.localeCompare(b,"en"))){
+  fixName.add(new Option(name,name));
+}
+function clearFeedbackStatus(){
+  feedbackStatus.textContent="";
+  feedbackText.hidden=true;
+}
+function setFeedbackMode(fix){
+  feedback.querySelector(`[name=mode][value="${fix?"fix":"add"}"]`).checked=true;
+  addFields.hidden=addFields.disabled=fix;
+  fixFields.hidden=fixFields.disabled=!fix;
+  clearFeedbackStatus();
+}
+function openFeedback(name=""){
+  feedbackForm.reset();
+  fixName.value=name;
+  setFeedbackMode(!!name);
+  feedback.showModal();
+  document.getElementById(name?"fixNote":"addName").focus();
+}
+document.querySelectorAll("#contribute, #footerContribute").forEach(link=>link.addEventListener("click",e=>{
+  e.preventDefault();
+  openFeedback();
+}));
+document.getElementById("feedbackClose").addEventListener("click",()=>feedback.close());
+feedback.querySelectorAll("[name=mode]").forEach(radio=>radio.addEventListener("change",()=>{
+  setFeedbackMode(radio.value==="fix");
+}));
+feedbackForm.addEventListener("input",clearFeedbackStatus);
+feedbackForm.addEventListener("submit",async e=>{
+  const fix=!fixFields.disabled;
+  const fields=fix?fixFields:addFields;
+  const nameField=fields.querySelector("input[type=text], select");
+  const noteField=fields.querySelector("textarea");
+  const requiredText=fix?noteField:nameField;
+  if(!requiredText.value.trim()){
+    e.preventDefault();
+    requiredText.value="";
+    requiredText.reportValidity();
+    return;
+  }
+  const name=nameField.value.trim();
+  const link=fields.querySelector("input[type=url]").value.trim();
+  const note=noteField.value.trim();
+  const title=(fix?t("[纠错] ","[Correction] "):t("[新增数据集] ","[New dataset] "))+name;
+  const dataset=fix?`[${name}](https://junhui-lei.github.io/slam-dataset-atlas/?lang=${t("zh","en")}#ds=${encodeURIComponent(name)})`:name;
+  const parts=[[t("数据集","Dataset"),dataset],
+    [fix?t("建议修改","Suggested correction"):t("推荐理由","Why add this dataset"),note],
+    [fix?t("参考链接","Source"):t("官方主页或论文","Project website or paper"),link]];
+  const body=parts.filter(([,v])=>v).map(([k,v])=>`### ${k}\n\n${v}`).join("\n\n");
+  if(e.submitter?.id!=="copyFeedback"){
+    feedbackForm.elements.title.value=title;
+    feedbackForm.elements.body.value=body;
+    return;
+  }
+  e.preventDefault();
+  const text=title+"\n\n"+body;
+  try{
+    await navigator.clipboard.writeText(text);
+    feedbackStatus.textContent=t("已复制标题和正文。","Title and description copied.");
+  }catch{
+    feedbackStatus.textContent=t("请手动复制下方内容。","Select and copy the text below.");
+    feedbackText.value=text;
+    feedbackText.hidden=false;
+    feedbackText.select();
+  }
+});
+
 /* dataset page */
 const dsv=document.getElementById("dsv"), dsvContent=document.getElementById("dsvContent");
 let view={seq:[],label:"",i:0,returnFocus:null};
@@ -275,7 +351,10 @@ function renderDS(){
   document.getElementById("dsvSeq").textContent = view.seq.length>1 ? `${view.i+1} / ${view.seq.length}` : "";
   dsvContent.innerHTML = `
   <header class="dsv-head">
-    <h2 id="dsvTitle">${esc(n)}</h2>
+    <div class="dsv-heading">
+      <h2 id="dsvTitle">${esc(n)}</h2>
+      <button type="button" class="linkbtn" data-correct aria-haspopup="dialog">${t("纠正此条目","Suggest a correction")}</button>
+    </div>
     ${m.tag?`<div class="tag">${esc(m.tag)}</div>`:""}
     <div class="dsv-meta">
       <span><b>${t("发表","Published")}</b>${x.y}${t("，",", ")}${esc(x.v)}</span>
@@ -343,10 +422,12 @@ function closeDS(){
 }
 document.getElementById("dsvClose").addEventListener("click",closeDS);
 dsvContent.addEventListener("click",e=>{
+  if(e.target.closest("[data-correct]")){ openFeedback(view.seq[view.i]); return; }
   const f=e.target.closest("[data-lb]"); if(f){ openLB(view.seq[view.i], +f.dataset.lb); return; }
   const b=e.target.closest("[data-step]"); if(b) stepDS(+b.dataset.step);
 });
 document.addEventListener("keydown",e=>{
+  if(feedback.open) return;
   if(lb.classList.contains("open")){
     if(e.key==="ArrowRight"){e.preventDefault(); e.stopImmediatePropagation(); stepLB(1);}
     else if(e.key==="ArrowLeft"){e.preventDefault(); e.stopImmediatePropagation(); stepLB(-1);}

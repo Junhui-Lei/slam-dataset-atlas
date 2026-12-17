@@ -246,7 +246,11 @@ Wait for the reply and check **Files changed**. Make any manual edits after sele
 
 ## Add or update a dataset
 
-[Open an issue](https://github.com/Junhui-Lei/slam-dataset-atlas/issues/new) with the dataset name, official link and suggested change, or submit a pull request.
+Select **Suggest a dataset or correction** on the [atlas homepage](https://junhui-lei.github.io/slam-dataset-atlas/?lang=en). To suggest a dataset, enter its name and a link to the project website or paper. To correct an entry, select **Suggest a correction** on its profile to preselect the dataset.
+
+Select **Review on GitHub**, sign in, check the title and description, and submit the public issue. A maintainer will review the suggestion before updating the catalog. You can also select **Copy text** to save a draft.
+
+### Submit a pull request
 
 1. For a new entry, copy [the template](data/datasets/_template.yml) to a lowercase, hyphenated filename such as `data/datasets/my-dataset.yml`.
 2. Fill in the required fields and remove unused optional sections. Add translations to [data/en.yml](data/en.yml), for example `"室内长廊": "Indoor corridor"`. Identical source strings share translations. Missing translations fall back to the source text. Set `updated` in [data/site.yml](data/site.yml) to the current month in `YYYY-MM` format.

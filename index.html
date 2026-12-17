@@ -39,7 +39,7 @@
       <p class="sub"><span data-count="all">73</span><span data-en=" public SLAM datasets, searchable by research topic, sensor and platform. See where there’s room to improve, how each reference trajectory was measured and what to check before evaluating a method."> 个公开 SLAM 数据集，按研究方向、传感器和平台检索，并标出哪些已经饱和、哪些还有空间。每个数据集一页：传感器配置、真值来源、使用注意，以及被引次数和 GitHub Star。</span></p>
       <div class="hero-actions">
         <a class="btn solid" href="#catalog" data-en="Browse datasets">查看数据集总览</a>
-        <a class="btn" id="contribute" href="https://github.com/Junhui-Lei/slam-dataset-atlas#添加或修改数据集" target="_blank" rel="noopener" data-en="Suggest a dataset or correction">提交新数据集或纠错</a>
+        <a class="btn" id="contribute" href="https://github.com/Junhui-Lei/slam-dataset-atlas/issues/new" aria-haspopup="dialog" data-en="Suggest a dataset or correction">提交新数据集或纠错</a>
       </div>
       <div class="meta">
         <div><b data-en="Coverage">收录</b><span data-count="all">73</span><span data-en=" datasets across 8 research topics"> 个数据集，8 个研究方向</span></div>
@@ -244,7 +244,7 @@
 
 <footer>
   <div class="wrap">
-    <p><span data-en="Profiles summarize papers and project websites. Figures belong to their credited authors. “See official website” indicates that references vary by sequence. Saturation reflects our judgment of research opportunities and says little about dataset quality. OpenAlex citation counts from December 2026 use different criteria from Google Scholar and tend to be lower. GitHub stars reflect December 4, 2026. Some repositories contain tools only. The atlas links to official sources and hosts no dataset files. Suggest an addition or correction on ">信息来自各数据集论文与官方主页，专页内容均为转述；图片标明图源，版权归原作者；“见官方主页”表示真值细节因序列而异。饱和度为整理者的主观判断，用于帮助选方向，不代表数据集本身的质量；已饱和的经典基准单独标注。被引次数来自 OpenAlex（2026 年 12 月），与 Google Scholar 的统计口径不同，通常偏低，适合横向比较；GitHub Star 统计于 2026 年 12 月 4 日，部分仓库是数据工具包而非数据本身。本页只介绍和链接官方资源，不托管数据集文件。发现错误或想补充数据集，欢迎在 </span><a href="https://github.com/Junhui-Lei/slam-dataset-atlas" target="_blank" rel="noopener">GitHub</a><span data-en=" by opening an issue or pull request."> 提交 issue 或 pull request。</span></p>
+    <p><span data-en="Profiles summarize papers and project websites. Figures belong to their credited authors. “See official website” indicates that references vary by sequence. Saturation reflects our judgment of research opportunities and says little about dataset quality. OpenAlex citation counts from December 2026 use different criteria from Google Scholar and tend to be lower. GitHub stars reflect December 4, 2026. Some repositories contain tools only. The atlas links to official sources and hosts no dataset files. ">信息来自各数据集论文与官方主页，专页内容均为转述；图片标明图源，版权归原作者；“见官方主页”表示真值细节因序列而异。饱和度为整理者的主观判断，用于帮助选方向，不代表数据集本身的质量；已饱和的经典基准单独标注。被引次数来自 OpenAlex（2026 年 12 月），与 Google Scholar 的统计口径不同，通常偏低，适合横向比较；GitHub Star 统计于 2026 年 12 月 4 日，部分仓库是数据工具包而非数据本身。本页只介绍和链接官方资源，不托管数据集文件。</span><a id="footerContribute" href="https://github.com/Junhui-Lei/slam-dataset-atlas/issues/new" aria-haspopup="dialog" data-en="Suggest a dataset or correction">提交新数据集或纠错</a></p>
   </div>
 </footer>
 
@@ -257,6 +257,51 @@
   </div></div>
   <div class="wrap" id="dsvContent"></div>
 </div>
+<dialog id="feedback" aria-labelledby="feedbackTitle">
+  <div class="feedback-head">
+    <h2 id="feedbackTitle" data-en="Contribute">完善数据集导览</h2>
+    <button type="button" id="feedbackClose" data-en="Close">关闭</button>
+  </div>
+  <div class="feedback-modes">
+    <label><input type="radio" name="mode" value="add" checked><span data-en="New dataset">新增数据集</span></label>
+    <label><input type="radio" name="mode" value="fix"><span data-en="Correction">纠正已有条目</span></label>
+  </div>
+  <form id="feedbackForm" method="get" action="https://github.com/Junhui-Lei/slam-dataset-atlas/issues/new" target="_blank" rel="noopener">
+    <fieldset id="addFields">
+      <label><span data-en="Dataset name">数据集名称</span>
+        <input id="addName" type="text" maxlength="120" required>
+      </label>
+      <label><span data-en="Project website or paper">官方主页或论文链接</span>
+        <input id="addUrl" type="url" pattern="https?://.+" placeholder="https://" required>
+      </label>
+      <label><span data-en="Why recommend it? (optional)">推荐理由（选填）</span>
+        <textarea id="addNote" rows="3" placeholder="可以介绍采集场景、传感器或适合研究的问题"></textarea>
+      </label>
+    </fieldset>
+    <fieldset id="fixFields" hidden disabled>
+      <label><span data-en="Dataset">数据集</span>
+        <select id="fixName" required>
+          <option value="" data-en="Choose a dataset">请选择数据集</option>
+        </select>
+      </label>
+      <label><span data-en="What needs to change?">需要更正的内容</span>
+        <textarea id="fixNote" rows="3" placeholder="请指出有误的位置，并写出建议的改法" required></textarea>
+      </label>
+      <label><span data-en="Source link (optional)">参考链接（选填）</span>
+        <input id="fixUrl" type="url" pattern="https?://.+" placeholder="https://">
+      </label>
+    </fieldset>
+    <p class="feedback-help"><span data-en="Sign in to GitHub to review and submit a public issue. ">登录 GitHub 确认提交后，反馈将公开。</span><a href="https://github.com/Junhui-Lei/slam-dataset-atlas/issues" target="_blank" rel="noopener" data-en="View existing issues">查看已有反馈</a></p>
+    <input type="hidden" name="title">
+    <input type="hidden" name="body">
+    <div class="feedback-actions">
+      <button class="btn solid" type="submit" data-en="Review on GitHub ↗">前往 GitHub 确认 ↗</button>
+      <button class="btn" type="submit" id="copyFeedback" data-en="Copy text">复制内容</button>
+    </div>
+    <p id="feedbackStatus" role="status"></p>
+    <textarea id="feedbackText" aria-labelledby="feedbackStatus" rows="4" readonly hidden></textarea>
+  </form>
+</dialog>
 <script src="assets/app.js"></script>
 </body>
 </html>

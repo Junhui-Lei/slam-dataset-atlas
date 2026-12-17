@@ -246,6 +246,12 @@
 
 ## 添加或修改数据集
 
+在[网站首页](https://junhui-lei.github.io/slam-dataset-atlas/?lang=zh)点击「提交新数据集或纠错」。推荐新数据集时，请填写名称和官方主页或论文链接。纠错时也可以在数据集专页点击「纠正此条目」，表单会自动选中该数据集。
+
+点击「前往 GitHub 确认」后，登录 GitHub，核对标题和正文并提交公开的 Issue。维护者审核后更新目录。也可以点「复制内容」保存草稿。
+
+### 通过 Pull Request 修改目录
+
 1. 复制 `data/datasets/_template.yml`，改名为小写加连字符的文件名，例如 `my-dataset.yml`。
 2. 填写必填字段，删除留空的可选段。在 `data/en.yml` 添加对应译文，例如 `"室内长廊": "Indoor corridor"`。相同原文共用译文，缺少译文时显示原文。将 `data/site.yml` 的 `updated` 设为更新月份（YYYY-MM）。
 3. 如果图片用的是外链，可以运行 `python scripts/fetch_images.py my-dataset` 下载到 `images/`。
