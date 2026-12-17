@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="176" viewBox="0 0 1080 176" role="img" aria-labelledby="title">
+  <title id="title">SLAM Dataset Atlas</title>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 24V0H24" stroke="#94c0c5" stroke-opacity=".16" fill="none"/>
+    </pattern>
+    <linearGradient id="shade">
+      <stop stop-color="#142634"/>
+      <stop offset=".45" stop-color="#142634"/>
+      <stop offset="1" stop-color="#142634" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="176" fill="#183742"/>
+  <rect width="1080" height="176" fill="url(#grid)"/>
+  <rect width="1080" height="176" fill="url(#shade)"/>
+  <g transform="translate(840 72) rotate(-7) scale(.88 .74)" fill="none" stroke-linejoin="round">
+    <g stroke="#90c5c7" stroke-opacity=".38" stroke-width="1.5">
+      <path d="M-300 80H-148V-78H72V-38H220V48H298M-300 112H-116V-46H40V-6H188V80H298"/>
+      <path d="M-186 -156V-114H-54V-78M-84 -114V-156M-22 -78V-152M10 -78V-152M45 -78V-120H144V-72H104V-38"/>
+      <path d="M-148 -30H-218V48H-148M-218 8H-326M220 -2H292M188 46H-48V-4H-84V112H-28V78H166V160M8 78V145M76 78V145"/>
+    </g>
+    <path d="M-242 96H-153Q-132 96-132 75V-45Q-132-62-114-62H37Q56-62 56-44V-40Q56-22 76-22H184Q204-22 204-2V42Q204 62 184 62H-45Q-66 62-66 41V-3Q-66-22-47-22H-10Q8-22 8-3V11" stroke="#70e0bd" stroke-width="4"/>
+    <path d="M-242 96L-154 96Q-131 96-131 77L-128-44Q-128-64-111-63L42-56Q62-55 61-36V-32Q60-13 79-12L186-5Q205-4 203 15L199 59Q197 81 177 80L-57 68Q-83 66-81 46L-76-3Q-73-29-54-29L-13-27Q5-26 4-8L2 3" stroke="#ff91ae" stroke-width="3" stroke-dasharray="8 6"/>
+    <circle cx="-242" cy="96" r="6" fill="#fff"/>
+    <circle cx="8" cy="11" r="5" fill="#70e0bd"/>
+    <circle cx="2" cy="3" r="4" fill="#ff91ae"/>
+  </g>
+  <text x="43" y="92" font-family="Georgia, 'Liberation Serif', serif" font-size="56" font-weight="bold" fill="#f6fafc">SLAM Dataset Atlas</text>
+  <path d="M46 128H87" stroke="#70e0bd" stroke-width="4"/>
+  <path d="M255 128H296" stroke="#ff91ae" stroke-width="3" stroke-dasharray="8 6"/>
+  <g font-family="Arial, sans-serif" font-size="18" fill="#c1d7dd">
+    <text x="98" y="134">Reference path</text>
+    <text x="307" y="134">Estimated path</text>
+  </g>
+</svg>

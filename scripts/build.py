@@ -69,21 +69,34 @@ def to_site_json(src):
 
 
 def readme_table(src, lang):
-    """中英文总表共用站点的分类、译文和排序。"""
+    """按站点的平台分类生成可折叠的中英文目录。"""
     site = src["site"]
     plats, sat = site["platforms"], site["saturation_labels"]
-    translations = src["en"] if lang == "en" else {}
-    header = ("| Dataset | Year | Venue | Platform | Sensors | Trajectory reference | Saturation |"
-              if lang == "en" else "| 数据集 | 年份 | 出处 | 平台 | 传感器 | 轨迹参考 | 饱和度 |")
-    rows = [header, "|---|---|---|---|---|---|---|"]
+    english = lang == "en"
+    translations = src["en"] if english else {}
+    header = ("| Dataset | Sensors | Trajectory reference | Saturation |"
+              if english else "| 数据集 | 传感器 | 轨迹参考 | 饱和度 |")
+    groups = {key: [] for key in plats}
+    for _, d in src["datasets"]:
+        groups[d["platform"]].append(d)
+
+    count = len(src["datasets"])
+    rows = [f"**{count} datasets** · Newest first within each platform. Dataset names link to official sources."
+            if english else f"**{count} 个数据集** · 按平台展开，组内按年份从新到旧排列。点击名称访问官方来源。"]
 
     def cell(text):
-        return text.replace("|", "\\|").replace("\n", " ")
+        return translations.get(text, text).replace("|", "\\|").replace("\n", " ")
 
-    for d in sorted((d for _, d in src["datasets"]), key=lambda d: (d["year"], d["name"].lower())):
-        fields = [d["venue"], plats[d["platform"]], d["sensors"], d["ground_truth"], sat[d["saturation"]]]
-        values = " | ".join(cell(translations.get(value, value)) for value in fields)
-        rows.append(f"| [{cell(d['name'])}]({d['url']}) | {d['year']} | {values} |")
+    for key, datasets in groups.items():
+        if not datasets:
+            continue
+        rows.extend(["", "<details>", f"<summary><strong>{cell(plats[key])}</strong> · {len(datasets)}</summary>",
+                     "", header, "|---|---|---|---|"])
+        for d in sorted(datasets, key=lambda d: (-d["year"], d["name"].lower())):
+            name = d["name"].replace("|", "\\|")
+            entry = f"[{name}]({d['url']})<br>{d['year']} · {cell(d['venue'])}"
+            rows.append(f"| {entry} | {cell(d['sensors'])} | {cell(d['ground_truth'])} | {cell(sat[d['saturation']])} |")
+        rows.extend(["", "</details>"])
     return "\n".join(rows)
 
 
