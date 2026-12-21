@@ -44,13 +44,14 @@ Choose a topic for more experiments or a dataset name for its profile.
 [Search the atlas](https://junhui-lei.github.io/slam-dataset-atlas/?lang=en#catalog) in English or Chinese. Filter by topic, sensor, platform and saturation. Sort by year, citations or GitHub stars. Check **Multiple platforms** for datasets recorded on several rigs.
 
 <!-- datasets:start -->
-**75 datasets** · Newest first within each platform. Dataset names link to official sources.
+**78 datasets** · Newest first within each platform. Dataset names link to official sources.
 
 <details>
-<summary><strong>Car</strong> · 17</summary>
+<summary><strong>Car</strong> · 18</summary>
 
 | Dataset | Sensors | Trajectory reference | Saturation |
 |---|---|---|---|
+| [SPECTRA](https://litis-spectra.univ-rouen.fr/)<br>2026 · arXiv | Stereo event cameras, stereo RGB cameras, 32-beam LiDAR, RTK-aided GNSS/INS | Trajectories anchored to GNSS/INS; depth frames provide measured LiDAR sparse ground truth and dense depth maps filled from them | Room to improve |
 | [HeRCULES](https://sites.google.com/view/herculesdataset)<br>2025 · ICRA | Continental ARS548 4D radar, Navtech RAS6 scanning radar, Aeva FMCW LiDAR, stereo, IMU, RTK-GPS | RTK-GPS/INS poses per sensor | Room to improve |
 | [HeLiPR](https://sites.google.com/view/heliprdataset)<br>2024 · IJRR | Ouster 128-beam, Velodyne 16-beam, Livox Avia, Aeva FMCW LiDAR | Global UTM poses per LiDAR | Room to improve |
 | [Boreas](https://www.boreas.utias.utoronto.ca/)<br>2023 · IJRR | 128-beam LiDAR, Navtech radar, camera, Applanix GNSS/INS | Centimeter-level Applanix post-processing | Room to improve |
@@ -125,10 +126,11 @@ Choose a topic for more experiments or a dataset name for its profile.
 </details>
 
 <details>
-<summary><strong>Handheld / wearable</strong> · 19</summary>
+<summary><strong>Handheld / wearable</strong> · 20</summary>
 
 | Dataset | Sensors | Trajectory reference | Saturation |
 |---|---|---|---|
+| [60GHz Indoor Radio SLAM Dataset](https://github.com/BaiLiping/60GHz_Indoor_Data)<br>2026 · GitHub | 60 GHz mmWave transceivers (Sivers EVK06002, shared clock, 400 MHz nominal bandwidth, beam sweeping) | Trajectory ground truth not stated; surveyed coordinates of 45 receiver positions are provided (survey.csv) | Room to improve |
 | [Hilti-Trimble-Oxford](https://hilti-trimble-challenge.com/dataset-2026)<br>2026 · 2026 Challenge, arXiv | Insta360 ONE RS 1-Inch 360 dual fisheye with IMU, LiDAR–inertial SLAM for reference | LiDAR–inertial SLAM transformed to camera frame by joint calibration | Room to improve |
 | [Journey Dataset](https://journey.insait.ai)<br>2026 · arXiv | Egocentric video, 360° panoramas, GPS | GPS track covering about 430 km along the route; no higher-accuracy reference trajectory is stated | Room to improve |
 | [RTK-SLAM Dataset](https://rtk-slam-dataset.github.io/)<br>2026 · ISPRS Congress 2026 | Livox MID360 with IMU, 2 MP global-shutter camera, UM980 RTK | Static GNSS anchors and Leica TS16 control points, better than 1 cm | Room to improve |
@@ -152,11 +154,12 @@ Choose a topic for more experiments or a dataset name for its profile.
 </details>
 
 <details>
-<summary><strong>Multiple platforms</strong> · 13</summary>
+<summary><strong>Multiple platforms</strong> · 14</summary>
 
 | Dataset | Sensors | Trajectory reference | Saturation |
 |---|---|---|---|
 | [CAVERS](https://github.com/spaceuma/cavers)<br>2026 · RA-L | RealSense D435i (RGB-D + IMU), Optris PI640i thermal, Velodyne VLP-16 | 10 OptiTrack cameras at about 120 Hz, millimeter-level with some gaps | Room to improve |
+| [MTG](https://github.com/osayed11/MTG)<br>2026 · GitHub | LiDAR, cameras, IMU (ROS 2 recordings with calibration files) | OptiTrack optical motion-capture reference positions covering robot trajectories in all 25 recordings | Room to improve |
 | [ColoRadar+](https://arpg.colorado.edu/coloradarplus/)<br>2025 · Project page | Millimeter-wave radar, IMU, RGB-D. Full list unconfirmed. | Improved odometry claimed, method and coverage unconfirmed | Room to improve |
 | [FusionPortableV2](https://fusionportable.github.io/dataset/fusionportable_v2)<br>2025 · IJRR | LiDAR, stereo, stereo events, IMU, GNSS/INS, wheel speed / leg kinematics | Total station for handheld and quadruped, RTK-INS for vehicles, color maps | Room to improve |
 | [GEODE](https://thisparticle.github.io/geode/)<br>2025 · IJRR | VLP-16, OS1-64, Livox Avia, stereo, IMU | Motion capture / total station / RTK-INS / map localization by site | Room to improve |

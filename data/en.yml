@@ -2293,3 +2293,25 @@ GPS 轨迹，覆盖约 430 km 路线；未说明更高精度参考轨迹: GPS tr
 适用于水下稠密 SLAM、视觉与事件里程计、多传感器融合、退化鲁棒性及神经渲染/3DGS 研究: Suitable for underwater dense SLAM, visual and event-based odometry, multi-sensor fusion, degradation robustness, and neural rendering/3DGS research
 水下多场景多模态稠密 SLAM 数据集: Multi-scene multi-modal underwater dense SLAM dataset
 页面标注数据下载为“Coming soon”，当前仅提供 DevKit 与说明，获取数据前需确认开放状态: The page marks download as 'Coming soon'; only the DevKit and documentation are currently provided, so confirm availability before use
+
+# 2026-12-21
+车载平台: Car-mounted platform
+双目事件相机、双目RGB相机、32线LiDAR、RTK辅助GNSS/INS: Stereo event cameras, stereo RGB cameras, 32-beam LiDAR, RTK-aided GNSS/INS
+白天、黎明、夜间及隧道道路场景: Daytime, dawn, nighttime, and tunnel driving scenes
+轨迹以GNSS/INS为锚定参考；深度帧提供实测LiDAR稀疏真值及由其填充的稠密深度图: Trajectories anchored to GNSS/INS; depth frames provide measured LiDAR sparse ground truth and dense depth maps filled from them
+适用于双目事件相机深度估计、LiDAR里程计及多模态感知研究: Suitable for stereo event-based depth estimation, LiDAR odometry, and multimodal perception research
+双目事件相机多模态驾驶数据集: Stereo event camera multimodal driving dataset
+深度标签仅在LiDAR地图与实时扫描确认处提供，使用时需注意覆盖范围: Depth labels are provided only where the LiDAR map is confirmed by the live scan; note the coverage when using them
+多机器人团队（2–10 台地面机器人）: Multi-robot teams (2–10 ground robots)
+LiDAR、相机、IMU（ROS 2 记录，含标定文件）: LiDAR, cameras, IMU (ROS 2 recordings with calibration files)
+25 段室内多机器人采集，覆盖相遇、共享视角、会合、车队规模、动态遮挡、通信与覆盖等场景: 25 indoor multi-robot recordings covering encounters, shared views, rendezvous, fleet size, dynamic obstruction, communication and coverage
+OptiTrack 光学动捕参考位置，覆盖全部 25 段记录中的机器人轨迹: OptiTrack optical motion-capture reference positions covering robot trajectories in all 25 recordings
+适用于多机器人协同 SLAM、轨迹图优化、通信受限与动态场景下的鲁棒定位研究: Suitable for collaborative SLAM, trajectory graph optimization, and robust localization under communication constraints and dynamic scenes
+多机器人室内协同 SLAM 轨迹图基准数据集: Multi-robot indoor collaborative SLAM trajectory graph benchmark
+原始 ROS 2 bag 与标定文件位于外部数据存储，仓库仅含小型派生示例；数据存储的许可与代码仓库的 MIT 许可不同: Raw ROS 2 bags and calibration files are on the external data store; the repository holds only small derived examples, and the data store licence differs from the repository's MIT licence
+60 GHz 毫米波收发机（Sivers EVK06002，共享时钟，400 MHz 标称带宽，波束扫描）: 60 GHz mmWave transceivers (Sivers EVK06002, shared clock, 400 MHz nominal bandwidth, beam sweeping)
+芬兰坦佩雷大学 Kampusareena 室内平面楼层，45 个测量接收位置: Indoor flat floor at Kampusareena, Tampere University, Finland, 45 surveyed receiver positions
+来源未说明轨迹真值；提供 45 个接收位置的测量坐标（survey.csv）: Trajectory ground truth not stated; surveyed coordinates of 45 receiver positions are provided (survey.csv)
+适用于 60 GHz 毫米波无线电 SLAM 研究，可分析多径时延、到达/离开方位角与复增益，并比较不同路径提取结果: Suitable for 60 GHz mmWave radio SLAM research, enabling analysis of multipath delays, arrival/departure azimuths and complex gains, and comparison of path extraction results
+60 GHz 室内毫米波无线电 SLAM 数据集: 60 GHz indoor mmWave radio SLAM dataset
+接收机在每个波束扫描期间静止，且未记录俯仰角；弱分量可能是旁瓣、分裂峰或噪声，不应视为确认的物理反射体: The receiver is stationary during each beam sweep and no elevation was recorded; weak components may be sidelobes, split peaks or noise and should not be treated as confirmed physical reflectors

@@ -1,0 +1,17 @@
+name: MTG
+year: 2026
+venue: GitHub
+url: https://github.com/osayed11/MTG
+saturation: 2
+directions: [lio, vis, fusion, longterm, robust]
+sensor_tags: [LiDAR, 相机, IMU]
+platform: multi
+platform_label: 多机器人团队（2–10 台地面机器人）
+sensors: LiDAR、相机、IMU（ROS 2 记录，含标定文件）
+scenes: 25 段室内多机器人采集，覆盖相遇、共享视角、会合、车队规模、动态遮挡、通信与覆盖等场景
+ground_truth: OptiTrack 光学动捕参考位置，覆盖全部 25 段记录中的机器人轨迹
+why: 适用于多机器人协同 SLAM、轨迹图优化、通信受限与动态场景下的鲁棒定位研究
+detail:
+  tagline: 多机器人室内协同 SLAM 轨迹图基准数据集
+  tips: [原始 ROS 2 bag 与标定文件位于外部数据存储，仓库仅含小型派生示例；数据存储的许可与代码仓库的 MIT 许可不同]
+repo: osayed11/MTG

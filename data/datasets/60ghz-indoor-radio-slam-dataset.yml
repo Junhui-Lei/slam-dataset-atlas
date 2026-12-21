@@ -1,0 +1,17 @@
+name: 60GHz Indoor Radio SLAM Dataset
+year: 2026
+venue: GitHub
+url: https://github.com/BaiLiping/60GHz_Indoor_Data
+saturation: 2
+directions: [novel, robust]
+sensor_tags: [雷达]
+platform: hand
+platform_label: 手持 / 头戴
+sensors: 60 GHz 毫米波收发机（Sivers EVK06002，共享时钟，400 MHz 标称带宽，波束扫描）
+scenes: 芬兰坦佩雷大学 Kampusareena 室内平面楼层，45 个测量接收位置
+ground_truth: 来源未说明轨迹真值；提供 45 个接收位置的测量坐标（survey.csv）
+why: 适用于 60 GHz 毫米波无线电 SLAM 研究，可分析多径时延、到达/离开方位角与复增益，并比较不同路径提取结果
+detail:
+  tagline: 60 GHz 室内毫米波无线电 SLAM 数据集
+  tips: [接收机在每个波束扫描期间静止，且未记录俯仰角；弱分量可能是旁瓣、分裂峰或噪声，不应视为确认的物理反射体]
+repo: BaiLiping/60GHz_Indoor_Data

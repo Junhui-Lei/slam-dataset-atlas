@@ -1,0 +1,18 @@
+name: SPECTRA
+year: 2026
+venue: arXiv
+url: https://litis-spectra.univ-rouen.fr/
+saturation: 2
+directions: [vis, lio, fusion, novel]
+sensor_tags: [事件相机, 相机, LiDAR, GNSS, IMU]
+platform: car
+platform_label: 车载平台
+sensors: 双目事件相机、双目RGB相机、32线LiDAR、RTK辅助GNSS/INS
+scenes: 白天、黎明、夜间及隧道道路场景
+ground_truth: 轨迹以GNSS/INS为锚定参考；深度帧提供实测LiDAR稀疏真值及由其填充的稠密深度图
+why: 适用于双目事件相机深度估计、LiDAR里程计及多模态感知研究
+detail:
+  tagline: 双目事件相机多模态驾驶数据集
+  tips: [深度标签仅在LiDAR地图与实时扫描确认处提供，使用时需注意覆盖范围]
+  paper: https://arxiv.org/abs/2612.26043v1
+  citation: 'SPECTRA: A Stereo Event Camera Driving Dataset for Multimodal Perception'
