@@ -44,7 +44,7 @@ Choose a topic for more experiments or a dataset name for its profile.
 [Search the atlas](https://junhui-lei.github.io/slam-dataset-atlas/?lang=en#catalog) in English or Chinese. Filter by topic, sensor, platform and saturation. Sort by year, citations or GitHub stars. Check **Multiple platforms** for datasets recorded on several rigs.
 
 <!-- datasets:start -->
-**79 datasets** · Newest first within each platform. Dataset names link to official sources.
+**77 datasets** · Newest first within each platform. Dataset names link to official sources.
 
 <details>
 <summary><strong>Car</strong> · 18</summary>
@@ -126,11 +126,10 @@ Choose a topic for more experiments or a dataset name for its profile.
 </details>
 
 <details>
-<summary><strong>Handheld / wearable</strong> · 20</summary>
+<summary><strong>Handheld / wearable</strong> · 19</summary>
 
 | Dataset | Sensors | Trajectory reference | Saturation |
 |---|---|---|---|
-| [60GHz Indoor Radio SLAM Dataset](https://github.com/BaiLiping/60GHz_Indoor_Data)<br>2026 · GitHub | 60 GHz mmWave transceivers (Sivers EVK06002, shared clock, 400 MHz bandwidth; delay, arrival/departure azimuth and complex gain) | Trajectory ground truth not stated; surveyed coordinates of 45 receiver positions (survey.csv) and floor geometry are provided | Room to improve |
 | [Hilti-Trimble-Oxford](https://hilti-trimble-challenge.com/dataset-2026)<br>2026 · 2026 Challenge, arXiv | Insta360 ONE RS 1-Inch 360 dual fisheye with IMU, LiDAR–inertial SLAM for reference | LiDAR–inertial SLAM transformed to camera frame by joint calibration | Room to improve |
 | [Journey Dataset](https://journey.insait.ai)<br>2026 · arXiv | Egocentric video, 360° panoramas, GPS | GPS track covering about 430 km along the route; no higher-accuracy reference trajectory is stated | Room to improve |
 | [RTK-SLAM Dataset](https://rtk-slam-dataset.github.io/)<br>2026 · ISPRS Congress 2026 | Livox MID360 with IMU, 2 MP global-shutter camera, UM980 RTK | Static GNSS anchors and Leica TS16 control points, better than 1 cm | Room to improve |
@@ -154,12 +153,11 @@ Choose a topic for more experiments or a dataset name for its profile.
 </details>
 
 <details>
-<summary><strong>Multiple platforms</strong> · 15</summary>
+<summary><strong>Multiple platforms</strong> · 14</summary>
 
 | Dataset | Sensors | Trajectory reference | Saturation |
 |---|---|---|---|
 | [CAVERS](https://github.com/spaceuma/cavers)<br>2026 · RA-L | RealSense D435i (RGB-D + IMU), Optris PI640i thermal, Velodyne VLP-16 | 10 OptiTrack cameras at about 120 Hz, millimeter-level with some gaps | Room to improve |
-| [MTG](https://github.com/osayed11/MTG)<br>2026 · GitHub | LiDAR, cameras, IMU (ROS 2 recordings with calibration files) | OptiTrack optical motion-capture reference positions covering multi-robot trajectories in all 25 recordings | Room to improve |
 | [NeuROAM](https://neufieldrobotics.github.io/NeuROAM/)<br>2026 · arXiv | Stereo cameras, LiDAR, inertial measurements, inter-robot link statistics, shared GNSS-disciplined clock | Ground-truth trajectories in a common frame and 246 manually verified intra- and inter-robot revisits | Room to improve |
 | [ColoRadar+](https://arpg.colorado.edu/coloradarplus/)<br>2025 · Project page | Millimeter-wave radar, IMU, RGB-D. Full list unconfirmed. | Improved odometry claimed, method and coverage unconfirmed | Room to improve |
 | [FusionPortableV2](https://fusionportable.github.io/dataset/fusionportable_v2)<br>2025 · IJRR | LiDAR, stereo, stereo events, IMU, GNSS/INS, wheel speed / leg kinematics | Total station for handheld and quadruped, RTK-INS for vehicles, color maps | Room to improve |

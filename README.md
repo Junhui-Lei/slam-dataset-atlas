@@ -44,7 +44,7 @@
 [在线筛选](https://junhui-lei.github.io/slam-dataset-atlas/?lang=zh#catalog)支持中英文搜索，可组合选择研究方向、传感器、平台和饱和度，按年份、被引次数或 GitHub Star 排序。跨平台数据请看「多平台」分组。
 
 <!-- datasets:start -->
-**79 个数据集** · 按平台展开，组内按年份从新到旧排列。点击名称访问官方来源。
+**77 个数据集** · 按平台展开，组内按年份从新到旧排列。点击名称访问官方来源。
 
 <details>
 <summary><strong>汽车</strong> · 18</summary>
@@ -126,11 +126,10 @@
 </details>
 
 <details>
-<summary><strong>手持 / 头戴</strong> · 20</summary>
+<summary><strong>手持 / 头戴</strong> · 19</summary>
 
 | 数据集 | 传感器 | 轨迹参考 | 饱和度 |
 |---|---|---|---|
-| [60GHz Indoor Radio SLAM Dataset](https://github.com/BaiLiping/60GHz_Indoor_Data)<br>2026 · GitHub | 60 GHz 毫米波收发机（Sivers EVK06002，共享时钟，400 MHz 带宽，记录时延、到达/离开方位角与复增益） | 来源未说明轨迹真值；提供 45 个接收机位置的测量坐标（survey.csv）与楼层平面几何 | 空间较大 |
 | [Hilti-Trimble-Oxford](https://hilti-trimble-challenge.com/dataset-2026)<br>2026 · 2026 挑战赛，arXiv | Insta360 ONE RS 一英寸 360° 相机（双鱼眼）与内置 IMU；真值用激光惯性 SLAM 系统 | 激光惯性 SLAM 轨迹经联合标定转到相机坐标系 | 空间较大 |
 | [Journey Dataset](https://journey.insait.ai)<br>2026 · arXiv | 第一人称视频、360°全景相机、GPS | GPS 轨迹，覆盖约 430 km 路线；未说明更高精度参考轨迹 | 空间较大 |
 | [RTK-SLAM Dataset](https://rtk-slam-dataset.github.io/)<br>2026 · ISPRS Congress 2026 | Livox MID360（内置 IMU）、200 万像素全局快门相机、UM980 RTK 接收机 | 静态 GNSS 锚点 + Leica TS16 全站仪测控制点，优于 1 cm | 空间较大 |
@@ -154,12 +153,11 @@
 </details>
 
 <details>
-<summary><strong>多平台</strong> · 15</summary>
+<summary><strong>多平台</strong> · 14</summary>
 
 | 数据集 | 传感器 | 轨迹参考 | 饱和度 |
 |---|---|---|---|
 | [CAVERS](https://github.com/spaceuma/cavers)<br>2026 · RA-L | RealSense D435i（RGB-D + IMU）、Optris PI640i 热红外、Velodyne VLP-16 | 洞内 OptiTrack 动捕（10 台），约 120 Hz，毫米级；少数序列缺失 | 空间较大 |
-| [MTG](https://github.com/osayed11/MTG)<br>2026 · GitHub | LiDAR、相机、IMU（ROS 2 记录，含标定文件） | OptiTrack 光学动捕参考位置，覆盖全部 25 次记录的多机器人轨迹 | 空间较大 |
 | [NeuROAM](https://neufieldrobotics.github.io/NeuROAM/)<br>2026 · arXiv | 双目相机、LiDAR、惯性测量单元、机器人间链路统计，共享 GNSS 驯服时钟 | 提供统一坐标系下的真值轨迹，以及 246 个人工核验的机器人内/机器人间重访 | 空间较大 |
 | [ColoRadar+](https://arpg.colorado.edu/coloradarplus/)<br>2025 · 项目主页 | 毫米波雷达＋IMU＋RGB-D；完整通道待核 | 官方称改进里程计参考；生成方法与逐序列覆盖待核 | 空间较大 |
 | [FusionPortableV2](https://fusionportable.github.io/dataset/fusionportable_v2)<br>2025 · IJRR | LiDAR、双目相机、双目事件相机、IMU、GNSS/INS、轮速 / 腿部运动学 | 全站仪（手持、四足）/ RTK-INS（车辆）+ 彩色点云地图 | 空间较大 |

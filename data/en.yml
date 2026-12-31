@@ -2309,16 +2309,3 @@ GPS 轨迹，覆盖约 430 km 路线；未说明更高精度参考轨迹: GPS tr
 适用于双目事件相机深度估计、LiDAR 里程计、多模态感知与融合研究: Suitable for stereo event-based depth estimation, LiDAR odometry, and multimodal perception/fusion research
 双目事件相机驾驶多模态感知数据集: Stereo event camera driving dataset for multimodal perception
 深度标签仅在 LiDAR 地图得到实时扫描确认处提供，使用时需注意覆盖范围: Depth labels are provided only where the LiDAR map is confirmed by the live scan; note the coverage limitation
-多机器人团队（2–10 台地面机器人）: Multi-robot teams (2–10 ground robots)
-LiDAR、相机、IMU（ROS 2 记录，含标定文件）: LiDAR, cameras, IMU (ROS 2 recordings with calibration files)
-室内多机器人协同采集场景（相遇、共享视角、会合、动态遮挡、覆盖等）: Indoor multi-robot collaborative scenarios (encounters, shared views, rendezvous, dynamic obstruction, coverage)
-OptiTrack 光学动捕参考位置，覆盖全部 25 次记录的多机器人轨迹: OptiTrack optical motion-capture reference positions covering multi-robot trajectories in all 25 recordings
-适用于多机器人协同 SLAM、轨迹图优化、通信受限与动态场景鲁棒性研究: Suitable for multi-robot collaborative SLAM, trajectory graph optimization, communication-constrained and dynamic-scene robustness research
-多机器人协同 SLAM 轨迹图基准数据集: Multi-robot collaborative SLAM trajectory graph benchmark
-原始 ROS 2 bag 与标定文件位于外部数据存储，仓库仅含小型派生示例，且仓库 MIT 许可不覆盖记录数据: Raw ROS 2 bags and calibration files are on the external data store; the repo holds only small derived examples, and the MIT license does not cover the recordings
-60 GHz 毫米波收发机（Sivers EVK06002，共享时钟，400 MHz 带宽，记录时延、到达/离开方位角与复增益）: 60 GHz mmWave transceivers (Sivers EVK06002, shared clock, 400 MHz bandwidth; delay, arrival/departure azimuth and complex gain)
-芬兰坦佩雷大学 Kampusareena 室内平面楼层，45 个接收机位置: Indoor flat floor at Kampusareena, Tampere University, Finland, at 45 receiver positions
-来源未说明轨迹真值；提供 45 个接收机位置的测量坐标（survey.csv）与楼层平面几何: Trajectory ground truth not stated; surveyed coordinates of 45 receiver positions (survey.csv) and floor geometry are provided
-适用于 60 GHz 毫米波无线电 SLAM、多径时延/角度/增益建模与定位研究: Suitable for 60 GHz mmWave radio SLAM, multipath delay/angle/gain modeling and localization research
-60 GHz 室内毫米波无线电 SLAM 数据集: 60 GHz indoor mmWave radio SLAM dataset
-接收机在每次扫描期间静止，数据跨两天采集且本地时钟时间不提供运动间隔；弱分量可能是旁瓣、分裂峰或噪声，并非确认的物理反射体: The receiver is stationary during each sweep; recordings span two days and local clock times do not give motion intervals; weak components may be sidelobes, split peaks or noise rather than confirmed physical reflectors
