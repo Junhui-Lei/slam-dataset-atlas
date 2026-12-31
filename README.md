@@ -32,7 +32,7 @@
 | [事件相机](docs/research.zh.md#事件相机) | **[RPG Event-Camera](https://junhui-lei.github.io/slam-dataset-atlas/?lang=zh#ds=RPG%20Event-Camera)** · 快速转动时，对比事件与图像的跟踪误差。 |
 | [城市峡谷](docs/research.zh.md#城市峡谷) | **[UrbanNav](https://junhui-lei.github.io/slam-dataset-atlas/?lang=zh#ds=UrbanNav)** · 分别融合 GNSS 原始观测和位置解，比较定位误差。 |
 | [跨平台泛化](docs/research.zh.md#跨平台泛化) | **[FusionPortableV2](https://junhui-lei.github.io/slam-dataset-atlas/?lang=zh#ds=FusionPortableV2)** · 用同一套参数测试手持、四足和车载序列。 |
-| [辅助传感器](docs/research.zh.md#辅助传感器) | **[ADVIO](https://junhui-lei.github.io/slam-dataset-atlas/?lang=zh#ds=ADVIO)** · 在电梯里，比较有无气压计时的高度误差。 |
+| [辅助传感器](docs/research.zh.md#辅助传感器) | **[FoMo](https://fomo.norlab.ulaval.ca)** · 森林一整年的数据包含气压计等辅助传感器。 |
 | [手持 VIO](docs/research.zh.md#手持视觉惯性里程计) | **[TUM-VI](https://junhui-lei.github.io/slam-dataset-atlas/?lang=zh#ds=TUM-VI)** · 改变相机与 IMU 的时间偏差，观察轨迹误差。 |
 | [学习式 VO](docs/research.zh.md#视觉里程计泛化) | **[TartanAir](https://junhui-lei.github.io/slam-dataset-atlas/?lang=zh#ds=TartanAir)** · 在仿真中训练 VO，用真实序列测试泛化能力。 |
 | [神经建图](docs/research.zh.md#神经稠密建图) | **[Replica](https://junhui-lei.github.io/slam-dataset-atlas/?lang=zh#ds=Replica)** · 比较 NeRF 和 3DGS 的跟踪精度、重建质量与显存占用。 |
