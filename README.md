@@ -44,13 +44,14 @@
 [在线筛选](https://junhui-lei.github.io/slam-dataset-atlas/?lang=zh#catalog)支持中英文搜索，可组合选择研究方向、传感器、平台和饱和度，按年份、被引次数或 GitHub Star 排序。跨平台数据请看「多平台」分组。
 
 <!-- datasets:start -->
-**75 个数据集** · 按平台展开，组内按年份从新到旧排列。点击名称访问官方来源。
+**77 个数据集** · 按平台展开，组内按年份从新到旧排列。点击名称访问官方来源。
 
 <details>
-<summary><strong>汽车</strong> · 17</summary>
+<summary><strong>汽车</strong> · 18</summary>
 
 | 数据集 | 传感器 | 轨迹参考 | 饱和度 |
 |---|---|---|---|
+| [SPECTRA](https://litis-spectra.univ-rouen.fr/)<br>2026 · arXiv | 双目事件相机、双目 RGB 相机、32 线 LiDAR、RTK 辅助 GNSS/INS | 每条序列的轨迹锚定于 GNSS/INS；深度帧提供实测 LiDAR 稀疏真值、稠密深度图、逐像素支持图、运动物体层和双目视差 | 空间较大 |
 | [HeRCULES](https://sites.google.com/view/herculesdataset)<br>2025 · ICRA | Continental ARS548 4D 雷达、Navtech RAS6 旋转雷达、Aeva FMCW LiDAR、双目相机、IMU、RTK-GPS | RTK-GPS/INS，按每个传感器分别给出位姿 | 空间较大 |
 | [HeLiPR](https://sites.google.com/view/heliprdataset)<br>2024 · IJRR | Ouster 128 线、Velodyne 16 线、Livox Avia、Aeva FMCW LiDAR | 每个 LiDAR 的全局位姿（UTM） | 空间较大 |
 | [Boreas](https://www.boreas.utias.utoronto.ca/)<br>2023 · IJRR | 128 线 LiDAR、Navtech 雷达、相机、Applanix GNSS/INS | Applanix 后处理，厘米级 | 空间较大 |
@@ -152,11 +153,12 @@
 </details>
 
 <details>
-<summary><strong>多平台</strong> · 13</summary>
+<summary><strong>多平台</strong> · 14</summary>
 
 | 数据集 | 传感器 | 轨迹参考 | 饱和度 |
 |---|---|---|---|
 | [CAVERS](https://github.com/spaceuma/cavers)<br>2026 · RA-L | RealSense D435i（RGB-D + IMU）、Optris PI640i 热红外、Velodyne VLP-16 | 洞内 OptiTrack 动捕（10 台），约 120 Hz，毫米级；少数序列缺失 | 空间较大 |
+| [NeuROAM](https://neufieldrobotics.github.io/NeuROAM/)<br>2026 · arXiv | 双目相机、LiDAR、惯性测量单元、机器人间链路统计，共享 GNSS 驯服时钟 | 提供统一坐标系下的真值轨迹，以及 246 个人工核验的机器人内/机器人间重访 | 空间较大 |
 | [ColoRadar+](https://arpg.colorado.edu/coloradarplus/)<br>2025 · 项目主页 | 毫米波雷达＋IMU＋RGB-D；完整通道待核 | 官方称改进里程计参考；生成方法与逐序列覆盖待核 | 空间较大 |
 | [FusionPortableV2](https://fusionportable.github.io/dataset/fusionportable_v2)<br>2025 · IJRR | LiDAR、双目相机、双目事件相机、IMU、GNSS/INS、轮速 / 腿部运动学 | 全站仪（手持、四足）/ RTK-INS（车辆）+ 彩色点云地图 | 空间较大 |
 | [GEODE](https://thisparticle.github.io/geode/)<br>2025 · IJRR | 三种不同 LiDAR（VLP-16、OS1-64、Livox Avia）、双目、IMU | 动捕 / 全站仪 / RTK-INS / 地图定位（按场景） | 空间较大 |

@@ -2293,3 +2293,19 @@ GPS 轨迹，覆盖约 430 km 路线；未说明更高精度参考轨迹: GPS tr
 适用于水下稠密 SLAM、视觉与事件里程计、多传感器融合、退化鲁棒性及神经渲染/3DGS 研究: Suitable for underwater dense SLAM, visual and event-based odometry, multi-sensor fusion, degradation robustness, and neural rendering/3DGS research
 水下多场景多模态稠密 SLAM 数据集: Multi-scene multi-modal underwater dense SLAM dataset
 页面标注数据下载为“Coming soon”，当前仅提供 DevKit 与说明，获取数据前需确认开放状态: The page marks download as 'Coming soon'; only the DevKit and documentation are currently provided, so confirm availability before use
+
+# 2026-12-28
+五台异构机器人（多平台）: Five heterogeneous robots (multi-platform)
+双目相机、LiDAR、惯性测量单元、机器人间链路统计，共享 GNSS 驯服时钟: Stereo cameras, LiDAR, inertial measurements, inter-robot link statistics, shared GNSS-disciplined clock
+两栋建筑 14 层室内、28 次电梯乘坐及室外路线: 14 floors of two buildings, 28 elevator rides, and outdoor routes
+提供统一坐标系下的真值轨迹，以及 246 个人工核验的机器人内/机器人间重访: Ground-truth trajectories in a common frame and 246 manually verified intra- and inter-robot revisits
+适用于多机器人协同 SLAM、跨楼层感知歧义、退化环境鲁棒性及间歇通信下的协同建图研究: Suitable for multi-robot collaborative SLAM, cross-floor perceptual ambiguity, robustness in degenerate environments, and collaborative mapping under intermittent communication
+大规模异构多机器人 SLAM 与真实通信测量数据集: Large-scale heterogeneous multi-robot SLAM dataset with real communication measurements
+通信链路为实测统计，回放时需按原始时间戳处理间歇与带宽限制: Communication links are measured statistics; replay them with original timestamps to respect intermittency and bandwidth limits
+车载平台: Car-mounted platform
+双目事件相机、双目 RGB 相机、32 线 LiDAR、RTK 辅助 GNSS/INS: Stereo event cameras, stereo RGB cameras, 32-beam LiDAR, RTK-aided GNSS/INS
+白天、黎明、夜间及隧道道路场景: Daytime, dawn, nighttime, and tunnel driving scenes
+每条序列的轨迹锚定于 GNSS/INS；深度帧提供实测 LiDAR 稀疏真值、稠密深度图、逐像素支持图、运动物体层和双目视差: Per-sequence trajectory anchored to GNSS/INS; depth frames provide measured LiDAR sparse ground truth, dense depth maps, per-pixel support maps, moving-object layers, and stereo disparity
+适用于双目事件相机深度估计、LiDAR 里程计、多模态感知与融合研究: Suitable for stereo event-based depth estimation, LiDAR odometry, and multimodal perception/fusion research
+双目事件相机驾驶多模态感知数据集: Stereo event camera driving dataset for multimodal perception
+深度标签仅在 LiDAR 地图得到实时扫描确认处提供，使用时需注意覆盖范围: Depth labels are provided only where the LiDAR map is confirmed by the live scan; note the coverage limitation
