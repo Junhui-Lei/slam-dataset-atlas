@@ -1,0 +1,18 @@
+name: NeuROAM
+year: 2026
+venue: arXiv
+url: https://neufieldrobotics.github.io/NeuROAM/
+saturation: 2
+directions: [vis, lio, robust, fusion, longterm]
+sensor_tags: [相机, LiDAR, IMU, GNSS]
+platform: multi
+platform_label: 五台异构机器人（多平台）
+sensors: 双目相机、LiDAR、惯性测量单元、机器人间链路统计，共享 GNSS 驯服时钟
+scenes: 两栋建筑 14 层室内、28 次电梯乘坐及室外路线
+ground_truth: 提供统一坐标系下的真值轨迹，以及 246 个人工核验的机器人内/机器人间重访
+why: 适用于多机器人协同 SLAM、跨楼层感知歧义、退化环境鲁棒性及间歇通信下的协同建图研究
+detail:
+  tagline: 大规模异构多机器人 SLAM 与真实通信测量数据集
+  tips: [通信链路为实测统计，回放时需按原始时间戳处理间歇与带宽限制]
+  paper: https://arxiv.org/abs/2612.40204v1
+  citation: 'NeuROAM: A Dataset for Large-Scale, Heterogeneous, Multi-Robot SLAM with Real Communication Measurements'
